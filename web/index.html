@@ -221,6 +221,7 @@ const T={
  m_land_mata:['Compre a Ilha da Mata','Buy Forest Island','Compra la Isla del Bosque'],m_urucu:['Tenha uma caixa de uruçu','Get an uruçu box','Consigue una caja de uruçu'],m_star4:['Dê a 4ª estrela a uma colmeia','Give a hive its 4th star','Dale la 4ª estrella a una colmena'],
  m_mamang:['Tenha uma toca de mamangava','Get a carpenter bee nest','Consigue un nido de abejorro'],m_orq:['Tenha a casa das orquídeas','Get the orchid bee house','Consigue la casa de las orquídeas'],
  barT:['Barra rápida','Quick bar','Barra rápida'],barTxt:['Toque para fixar até 5 sementes na barra de baixo','Tap to pin up to 5 seeds to the bottom bar','Toca para fijar hasta 5 semillas en la barra de abajo'],barMax:['Máximo de 5! Tire um primeiro','Max 5! Remove one first','¡Máximo 5! Quita uno primero'],
+ adFail:['O vídeo não está disponível agora. Tente mais tarde!','The video is not available right now. Try again later!','El video no está disponible ahora. ¡Inténtalo más tarde!'],
  want:['Quero {n}!','I want {n}!','¡Quiero {n}!'],honeyOf:['Mel de {x}','{x} honey','Miel de {x}'],byeLater:['Volto depois!','See you later!','¡Vuelvo luego!'],
  needSp:['Esse cliente quer mel de {x}. Consiga uma caixa dessa abelha!','This customer wants {x} honey. Get a box of that bee!','Este cliente quiere miel de {x}. ¡Consigue una caja de esa abeja!'],
  giftD:['Vídeo do dia: ganhe potes de mel','Video of the day: get honey jars','Video del día: gana frascos de miel'],giftD2:['Mais um vídeo: mais potes e pontos','One more video: more jars and points','Otro video: más frascos y puntos'],full:['Cheia!','Full!','¡Llena!'],
@@ -718,7 +719,7 @@ function openBees(){const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[
     h+=`<div class="row${cnt[s]?'':' dim'}">${beeIcon(s)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(d.f[LG.indexOf(st.lang)])}${hk?' · '+esc(nm(HT[hk])):''}</div></div>${tag}</div>`}
   openSheet('bees',h+closeBtn())}
 function adsToday(){const dk=dkey(new Date());if(!st.ads||st.ads.d!==dk)st.ads={d:dk,n:0};return st.ads}
-let adBusy=false;function playAd(cb){if(adBusy)return;adBusy=true;const done=cb;cb=()=>{adBusy=false;done()};const o=$('#ad');o.classList.add('on');let n=3;$('#adN').textContent=n;const iv=setInterval(()=>{n--;$('#adN').textContent=n;if(n<=0){clearInterval(iv);o.classList.remove('on');cb()}},1000)}
+let adBusy=false;function playAd(cb){if(adBusy)return;adBusy=true;const done=cb;cb=()=>{adBusy=false;done()};if(window.NativeAds){if(BUS){BUS.mus.gain.value=0;BUS.amb.gain.value=0}window.NativeAds.show().then(ok=>{applyVol();if(ok)cb();else{adBusy=false;toast(t('adFail'))}});return}const o=$('#ad');o.classList.add('on');let n=3;$('#adN').textContent=n;const iv=setInterval(()=>{n--;$('#adN').textContent=n;if(n<=0){clearInterval(iv);o.classList.remove('on');cb()}},1000)}
 function openAds(){const a=adsToday(),left=3-a.n;let h=`<h2>${esc(t('bonus'))}</h2><div class="intro">${esc(t('adsTxt'))} ${esc(left>0?t('adsLeft',{n:left}):t('adsNone'))}</div>`;
   for(const k of['rain','fruit','turbo'])h+=`<div class="row"><div class="tx">${esc(t('b_'+k))}<div class="sub">${esc(t('b_'+k+'T'))}</div></div><button class="btn" data-act="ad" data-k="${k}" ${left>0?'':'disabled'}>▶ ${esc(t('watch'))}</button></div>`;
   openSheet('ads',h+closeBtn())}
