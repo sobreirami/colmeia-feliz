@@ -15,8 +15,8 @@ for (const [a, b] of swaps) {
   if (!html.includes(a)) throw new Error('Trecho não encontrado: ' + a);
   html = html.replace(a, b);
 }
-const unit = process.env.AD_UNIT_ID || 'ca-app-pub-3940256099942544/5224354917';
-const test = !process.env.AD_UNIT_ID;
+const unit = process.env.AD_UNIT_ID || 'ca-app-pub-8070947297751249/1661813756';
+const test = process.env.AD_TEST === '1';
 html = html.replace('<script src="lib/three.min.js"></script>', `<script>window.ADCFG=${JSON.stringify({ unit, test })}</script><script src="lib/three.min.js"></script><script src="lib/ads.js"></script>`);
 fs.writeFileSync(path.join(out, 'index.html'), html);
 require('esbuild').buildSync({ entryPoints: [path.join(root, 'src/ads.js')], bundle: true, format: 'iife', minify: true, outfile: path.join(out, 'lib/ads.js') });
