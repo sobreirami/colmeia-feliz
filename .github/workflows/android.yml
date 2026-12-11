@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,6 +28,11 @@ jobs:
         with:
           name: colmeia-feliz-apk-teste
           path: android/app/build/outputs/apk/debug/*.apk
+      - name: Publicar APK como release (baixa direto no celular)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk colmeia-feliz-teste-${{ github.run_number }}.apk
+          gh release create teste-${{ github.run_number }} colmeia-feliz-teste-${{ github.run_number }}.apk --prerelease --title "Teste ${{ github.run_number }}" --notes "APK de teste. Instale no Android permitindo apps de fontes desconhecidas."
       - name: AAB assinado para a Play Store
         if: ${{ env.HAS_KEY == 'true' }}
         working-directory: android
