@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
 .seed .n{position:absolute;top:2px;right:4px;background:#2fa84f;color:#fff;border-radius:9px;padding:0 6px;font-size:12px}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;white-space:nowrap}
-.bubble{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:2px 10px;font-size:20px;display:flex;align-items:center;gap:4px}
+.bubble{pointer-events:auto;cursor:pointer;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:2px 10px;font-size:20px;display:flex;align-items:center;gap:4px}
 .bubble svg{width:24px;height:24px}
 .hm{width:56px;height:12px;border-radius:7px;background:rgba(255,255,255,.8);border:2px solid var(--ink);overflow:hidden}
 .hm i{display:block;height:100%;background:linear-gradient(#ffd45c,#f0a020)}
@@ -184,7 +184,7 @@ button:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
 const $=s=>document.querySelector(s),V3=THREE.Vector3,rnd=(a,b)=>a+Math.random()*(b-a);
 const COIN='<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#ffcf3f" stroke="#c9850f" stroke-width="3"/></svg>';
 const JAR='<svg viewBox="0 0 32 32"><rect x="9" y="4" width="14" height="5" rx="2" fill="#e5534b"/><path d="M8 11h16v14a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#f5a623" stroke="#b96d00" stroke-width="2"/></svg>';
-const HCOL={eu:['#f5a623','#b96d00','#e5534b'],jatai:['#ffe066','#c9a200','#5ec8ff'],mandacaia:['#c8641e','#7a3a0c','#8be37a']};
+const HCOL={urucu:['#d98c2b','#8a4a10','#7da35a'],mirim:['#fff3b0','#c9a200','#ff8fb1'],eu:['#f5a623','#b96d00','#e5534b'],jatai:['#ffe066','#c9a200','#5ec8ff'],mandacaia:['#c8641e','#7a3a0c','#8be37a']};
 const JARS=sp=>{const c=HCOL[sp]||HCOL.eu;return `<svg viewBox="0 0 32 32"><rect x="9" y="4" width="14" height="5" rx="2" fill="${c[2]}"/><path d="M8 11h16v14a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/><path d="M12 14v8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>`};
 const FLAGI='<svg class="pin" viewBox="0 0 32 32"><ellipse cx="16" cy="24" rx="13" ry="6" fill="#7cc35a" stroke="#2f7a2f" stroke-width="2"/><path d="M15 23V5" stroke="#4a2c12" stroke-width="2.5"/><path d="M16 5l10 4-10 4z" fill="#ff6f61"/></svg>';
 const PLUSI='<svg class="pin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#fff8e6" stroke="#6b4226" stroke-width="2.5"/><path d="M16 9v14M9 16h14" stroke="#58b84c" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -214,6 +214,11 @@ const T={
  s_honey:['Colheitas','Harvests','Cosechas'],s_sell:['Potes vendidos','Jars sold','Frascos vendidos'],s_customer:['Clientes','Customers','Clientes'],s_plant:['Plantios','Planted','Plantados'],s_fruit:['Frutas','Fruits','Frutas'],s_bee:['Piruetas','Flips','Volteretas'],s_big:['Encomendas','Big orders','Pedidos'],s_days:['Dias jogados','Days played','Días jugados'],
  bigBack:['A encomenda expirou: seus potes voltaram','The order expired: your jars came back','El pedido expiró: tus frascos volvieron'],bigNext:['Próxima em {m} min','Next in {m} min','Siguiente en {m} min'],newT:['Novo','New','Nuevo'],
  natOnly:['Esta ilha é só para abelhas nativas sem ferrão','This island is only for native stingless bees','Esta isla es solo para abejas nativas sin aguijón'],muteAll:['Silenciar tudo','Mute all','Silenciar todo'],unmute:['Ligar o som','Sound on','Activar sonido'],
+ maxLvl:['Nível máximo! Você é uma lenda!','Max level! You are a legend!','¡Nivel máximo! ¡Eres una leyenda!'],d_mata:['6 espaços para abelhas raras e enfeites gigantes','6 spaces for rare bees and giant decorations','6 espacios para abejas raras y adornos gigantes'],
+ polB:['Polinizadora','Pollinator','Polinizadora'],pol_mamangava:['As mamangavas polinizam as árvores: frutas valem 50% a mais!','Carpenter bees pollinate trees: fruit is worth 50% more!','Los abejorros polinizan los árboles: ¡la fruta vale 50% más!'],
+ pol_orquidea:['As abelhas-das-orquídeas deixam as flores com +1 de néctar!','Orchid bees give every flower +1 nectar!','¡Las abejas de las orquídeas dan +1 de néctar a cada flor!'],
+ m_land_mata:['Compre a Ilha da Mata','Buy Forest Island','Compra la Isla del Bosque'],m_urucu:['Tenha uma caixa de uruçu','Get an uruçu box','Consigue una caja de uruçu'],m_star4:['Dê a 4ª estrela a uma colmeia','Give a hive its 4th star','Dale la 4ª estrella a una colmena'],
+ m_mamang:['Tenha uma toca de mamangava','Get a carpenter bee nest','Consigue un nido de abejorro'],m_orq:['Tenha a casa das orquídeas','Get the orchid bee house','Consigue la casa de las orquídeas'],
  want:['Quero {n}!','I want {n}!','¡Quiero {n}!'],honeyOf:['Mel de {x}','{x} honey','Miel de {x}'],byeLater:['Volto depois!','See you later!','¡Vuelvo luego!'],
  needSp:['Esse cliente quer mel de {x}. Consiga uma caixa dessa abelha!','This customer wants {x} honey. Get a box of that bee!','Este cliente quiere miel de {x}. ¡Consigue una caja de esa abeja!'],
  giftD:['Vídeo do dia: ganhe potes de mel','Video of the day: get honey jars','Video del día: gana frascos de miel'],giftD2:['Mais um vídeo: mais potes e pontos','One more video: more jars and points','Otro video: más frascos y puntos'],full:['Cheia!','Full!','¡Llena!'],
@@ -287,26 +292,33 @@ const SP={
  eu:{n:['Abelha-europeia','European honeybee','Abeja europea'],c:0xffc928,s:0x3b2412,size:.85,speed:3.2,f:['Vive com milhares de irmãs e dança para mostrar onde estão as flores.','Lives with thousands of sisters and dances to show where the flowers are.','Vive con miles de hermanas y baila para mostrar dónde están las flores.']},
  jatai:{n:['Jataí','Jataí','Jataí'],c:0xffd84a,s:0xffd84a,size:.6,speed:4.2,f:['Nativa do Brasil e sem ferrão. Faz uma portinha de cera na entrada da casa.','Native to Brazil and stingless. Builds a little wax door at its home.','Nativa de Brasil y sin aguijón. Hace una puertita de cera en su casa.']},
  mandacaia:{n:['Mandaçaia','Mandaçaia','Mandaçaia'],c:0x4a3220,s:0xffd23f,size:.8,speed:3,f:['Nativa e sem ferrão, com listras amarelas. Deixa uma abelha vigiando a porta.','Native and stingless, with yellow stripes. Keeps one bee guarding the door.','Nativa y sin aguijón, con rayas amarillas. Deja una abeja vigilando la puerta.']},
- mamangava:{soon:1,n:['Mamangava','Carpenter bee','Abejorro carpintero'],c:0x2b2b2b,s:0x2b2b2b,f:['Grandona e peluda, ajuda a polinizar o maracujá.','Big and fuzzy, it helps pollinate passion fruit.','Grande y peludo, ayuda a polinizar el maracuyá.']},
- urucu:{soon:1,n:['Uruçu','Uruçu','Uruçu'],c:0x7a4a2a,s:0xe8b84a,f:['Uma das maiores abelhas sem ferrão do Brasil.','One of the biggest stingless bees in Brazil.','Una de las abejas sin aguijón más grandes de Brasil.']},
- mirim:{soon:1,n:['Mirim','Mirim','Mirim'],c:0x3b2a1a,s:0x3b2a1a,f:['Pequenininha, menor que um grão de arroz.','Tiny, smaller than a grain of rice.','Pequeñita, más chica que un grano de arroz.']},
- orquidea:{soon:1,n:['Abelha-das-orquídeas','Orchid bee','Abeja de las orquídeas'],c:0x2fb68a,s:0x2f7fd6,f:['Brilha em verde e azul metálico e visita orquídeas.','Shines metallic green and blue and visits orchids.','Brilla en verde y azul metálico y visita orquídeas.']}};
+ mamangava:{size:1.15,speed:2.6,pol:1,n:['Mamangava','Carpenter bee','Abejorro carpintero'],c:0x2b2b2b,s:0x2b2b2b,f:['Grandona e peluda, ajuda a polinizar o maracujá.','Big and fuzzy, it helps pollinate passion fruit.','Grande y peludo, ayuda a polinizar el maracuyá.']},
+ urucu:{size:.95,speed:3,n:['Uruçu','Uruçu','Uruçu'],c:0x7a4a2a,s:0xe8b84a,f:['Uma das maiores abelhas sem ferrão do Brasil.','One of the biggest stingless bees in Brazil.','Una de las abejas sin aguijón más grandes de Brasil.']},
+ mirim:{size:.42,speed:4.6,n:['Mirim','Mirim','Mirim'],c:0x3b2a1a,s:0x3b2a1a,f:['Pequenininha, menor que um grão de arroz.','Tiny, smaller than a grain of rice.','Pequeñita, más chica que un grano de arroz.']},
+ orquidea:{size:.7,speed:5,pol:1,n:['Abelha-das-orquídeas','Orchid bee','Abeja de las orquídeas'],c:0x2fb68a,s:0x2f7fd6,f:['Brilha em verde e azul metálico e visita orquídeas.','Shines metallic green and blue and visits orchids.','Brilla en verde y azul metálico y visita orquídeas.']}};
 const HT={
  madeira:{n:['Caixa de madeira','Wooden hive','Caja de madera'],p:60,cap:12,jars:2,bees:2,sp:'eu',cols:[0xfff1c9,0xffd36b,0xffe9a8]},
  nativa:{n:['Caixa de jataí','Jataí box','Caja de jataí'],p:90,cap:10,jars:2,bees:3,sp:'jatai',box:0xc98b4f},
  mandacaia:{n:['Caixa de mandaçaia','Mandaçaia box','Caja de mandaçaia'],p:150,cap:16,jars:3,bees:3,sp:'mandacaia',box:0x8fb6c9},
- colorida:{n:['Colmeia colorida','Rainbow hive','Colmena de colores'],p:200,cap:20,jars:4,bees:3,sp:'eu',cols:[0xff9fbf,0x8fd3ff,0xa8e6a1]}};
+ colorida:{n:['Colmeia colorida','Rainbow hive','Colmena de colores'],p:200,cap:20,jars:4,bees:3,sp:'eu',cols:[0xff9fbf,0x8fd3ff,0xa8e6a1]},
+ urucu:{n:['Caixa de uruçu','Uruçu box','Caja de uruçu'],lvl:21,p:260,cap:18,jars:3,bees:3,sp:'urucu',box:0x7da35a},
+ mirim:{n:['Caixa de mirim','Mirim box','Caja de mirim'],lvl:23,p:320,cap:14,jars:3,bees:5,sp:'mirim',box:0xe8c9a0},
+ mamangava:{n:['Toca de mamangava','Carpenter bee nest','Nido de abejorro'],lvl:26,p:500,cap:1,jars:0,bees:2,sp:'mamangava',pol:1,box:0x5a3a1e},
+ orqbox:{n:['Casa das orquídeas','Orchid bee house','Casa de las orquídeas'],lvl:29,p:700,cap:1,jars:0,bees:3,sp:'orquidea',pol:1,box:0x2fb68a}};
 const LANDS={
  apiario:{n:['Ilha do Apiário','Apiary Island','Isla del Colmenar'],c:new V3(18,0,-4),r:6.5,p:120},
  jardim:{n:['Ilha das Flores','Flower Island','Isla de las Flores'],c:new V3(-3,0,-19),r:6.5,p:250},
  prado:{n:['Ilha do Prado','Meadow Island','Isla de la Pradera'],c:new V3(-20,0,-3),r:7.5,p:400,lvl:6},
  meliponario:{n:['Ilha das Nativas','Native Bee Island','Isla de las Nativas'],c:new V3(3,0,20),r:6.5,p:600,lvl:9},
  frutas:{n:['Ilha das Frutas','Fruit Island','Isla de las Frutas'],c:new V3(15,0,-22),r:6.5,p:800,lvl:12},
- praca:{n:['Ilha da Praça','Plaza Island','Isla de la Plaza'],c:new V3(-17,0,17),r:6.5,p:300,lvl:8}};
+ praca:{n:['Ilha da Praça','Plaza Island','Isla de la Plaza'],c:new V3(-17,0,17),r:6.5,p:300,lvl:8},
+ mata:{n:['Ilha da Mata','Forest Island','Isla del Bosque'],c:new V3(22,0,14),r:6.5,p:1500,lvl:21}};
 const DECO={banco:{n:['Banquinho','Little bench','Banquito'],p:150,lvl:8,at:0},casinha:{n:['Casinha de passarinho','Birdhouse','Casita de pájaros'],p:300,lvl:9,at:1},balanco:{n:['Balanço','Swing','Columpio'],p:350,lvl:10,at:2},
  postes:{n:['Postes de luz','Lamp posts','Farolas'],p:450,lvl:11,at:3},arco:{n:['Arco de flores','Flower arch','Arco de flores'],p:600,lvl:12,at:4},estatua:{n:['Estátua de abelha','Bee statue','Estatua de abeja'],p:900,lvl:13,at:5},
+ casaArv:{n:['Casa na árvore','Treehouse','Casa del árbol'],p:5000,lvl:22,land:'mata',pos:new V3(0,0,-4.4)},lago:{n:['Lago dos patinhos','Duck pond','Estanque de patitos'],p:6500,lvl:24,land:'mata',pos:new V3(-4,0,3.4)},
+ torre:{n:['Torre de favo','Honeycomb tower','Torre de panal'],p:8000,lvl:27,land:'mata',pos:new V3(4,0,3.4)},trofeu:{n:['Troféu gigante','Giant trophy','Trofeo gigante'],p:12000,lvl:30,land:'mata',pos:new V3(0,0,4.6)},
  chafariz:{n:['Chafariz','Fountain','Fuente'],p:1300,lvl:14,at:8},moinho:{n:['Moinho de vento','Windmill','Molino de viento'],p:1800,lvl:16,at:6},balao:{n:['Balão de ar quente','Hot air balloon','Globo aerostático'],p:2500,lvl:18,at:7},arcoiris:{n:['Arco-íris','Rainbow','Arcoíris'],p:4000,lvl:20,at:9}};
-const UPP=[1.5,3,6],capOf=h=>HT[h.type].cap+2*(h.lv|0),jarsOf=h=>HT[h.type].jars+(h.lv|0),upPrice=h=>Math.round(HT[h.type].p*UPP[h.lv|0]/5)*5;
+const UPP=[1.5,3,6,10],maxStar=()=>lvlOf(st.xp).L>=25?4:3,capOf=h=>HT[h.type].cap+2*(h.lv|0),jarsOf=h=>HT[h.type].jars+(h.lv|0),upPrice=h=>Math.round(HT[h.type].p*UPP[h.lv|0]/5)*5;
 const EXP={campo:{n:['Mais 3 canteiros','3 more flower beds','3 canteros más'],p:80,at:new V3(-2.1,0,4.8)},pomar:{n:['Espaço para mais 1 árvore','Room for 1 more tree','Espacio para 1 árbol más'],p:120,at:new V3(6.4,0,-1.2)}};
 const SKIN=[0xffdcbf,0xedb98f,0xc98d5e,0x8a573a,0x5e3a24],HAIR=[0x5a3a1e,0x1f1a17,0xe8b84a,0xc0532d,0xff8fb1,0x5ec8ff,0xf2f2f2];
 const W={
@@ -334,14 +346,17 @@ const MAIN=[
  {ev:'land_apiario',own:'land_apiario',n:1,rw:{u:'nativa'}},{ev:'hive',own:'hive',n:1,rw:{u:'lavanda'}},{ev:'seed',n:3,rw:{u:'land_jardim'}},
  {ev:'land_jardim',own:'land_jardim',n:1,rw:{u:'macieira'}},{ev:'tree',own:'tree',n:1,rw:{u:'colorida',c:15}},{ev:'fruit',n:3,rw:{u:'mandacaia'}},{ev:'hive',own:'hive',n:3,rw:{c:80,item:'veu_am'}},
  {ev:'upgrade',own:'upg',n:1,rw:{c:50}},{ev:'land_praca',own:'land_praca',n:1,rw:{c:100}},{ev:'deco',own:'deco',n:1,rw:{c:80}},{ev:'big',own:'troph',n:1,rw:{c:150}},
- {ev:'special',n:10,rw:{c:150}},{ev:'upgrade',own:'upg',n:5,rw:{c:200}},{ev:'deco',own:'deco',n:4,rw:{c:300}},{ev:'big',own:'troph',n:3,rw:{c:500}}];
-const RANKS=[[1,['Semente','Seed','Semilla']],[3,['Broto','Sprout','Brote']],[5,['Flor','Flower','Flor']],[8,['Colmeia','Hive','Colmena']],[12,['Favo de Ouro','Golden Comb','Panal de Oro']],[16,['Lenda do Mel','Honey Legend','Leyenda de la Miel']],[20,['Estrela do Mel','Honey Star','Estrella de la Miel']]];
-const XP={upgrade:15,deco:20,big:40,land_praca:20,gift:20,special:3,plant:2,honey:5,sell:2,seed:2,tree:5,fruit:3,hive:10,land_apiario:20,land_jardim:20,customer:2,bee:1};
+ {ev:'special',n:10,rw:{c:150}},{ev:'upgrade',own:'upg',n:5,rw:{c:200}},{ev:'deco',own:'deco',n:4,rw:{c:300}},{ev:'big',own:'troph',n:3,rw:{c:500}},
+ {ev:'land_mata',own:'land_mata',n:1,rw:{c:300}},{ev:'hive',tx:'m_urucu',own:'sp_urucu',n:1,rw:{c:300}},{ev:'special',n:40,rw:{c:400}},{ev:'upgrade',tx:'m_star4',own:'star4',n:1,rw:{c:500}},
+ {ev:'hive',tx:'m_mamang',own:'sp_mamangava',n:1,rw:{c:600}},{ev:'big',own:'troph',n:8,rw:{c:800}},{ev:'deco',own:'deco',n:12,rw:{c:1000}},{ev:'hive',tx:'m_orq',own:'sp_orquidea',n:1,rw:{c:1500}}];
+const RANKS=[[1,['Semente','Seed','Semilla']],[3,['Broto','Sprout','Brote']],[5,['Flor','Flower','Flor']],[8,['Colmeia','Hive','Colmena']],[12,['Favo de Ouro','Golden Comb','Panal de Oro']],[16,['Lenda do Mel','Honey Legend','Leyenda de la Miel']],[20,['Estrela do Mel','Honey Star','Estrella de la Miel']],[25,['Coração da Colmeia','Heart of the Hive','Corazón de la Colmena']],[30,['Lenda Dourada','Golden Legend','Leyenda Dorada']]];
+const XP={land_mata:40,upgrade:15,deco:20,big:40,land_praca:20,gift:20,special:3,plant:2,honey:5,sell:2,seed:2,tree:5,fruit:3,hive:10,land_apiario:20,land_jardim:20,customer:2,bee:1};
 const need=L=>40+L*40;
-function lvlOf(x){let L=1;while(x>=need(L)){x-=need(L);L++}return{L,x,n:need(L)}}
+const MAXL=30;function lvlOf(x){let L=1;while(L<MAXL&&x>=need(L)){x-=need(L);L++}return{L,x:L>=MAXL?need(L):x,n:need(L),max:L>=MAXL}}
 const rankOf=L=>{let r=RANKS[0][1];for(const[q,n]of RANKS)if(L>=q)r=n;return{n:r}};
 const DPOOL=[{ev:'plant',n:4},{ev:'honey',n:2},{ev:'sell',n:4},{ev:'bee',n:5},{ev:'seed',n:2},{ev:'customer',n:3}];
-const WPOOL=[{ev:'sell',n:60},{ev:'honey',n:25},{ev:'plant',n:40},{ev:'customer',n:30},{ev:'seed',n:20}];
+const WPOOL=[{ev:'sell',n:120},{ev:'honey',n:50},{ev:'plant',n:70},{ev:'customer',n:50},{ev:'seed',n:35},{ev:'fruit',n:40}];
+const wRw=()=>60+lvlOf(st.xp).L*4;
 const nameOf=k=>{if(k.startsWith('land_'))return nm(LANDS[k.slice(5)]);const o=FL[k]||TR[k]||HT[k];if(o)return nm(o);for(const c in W)if(W[c][k])return nm(W[c][k]);return k};
 const questOf=k=>{const i=MAIN.findIndex(m=>m.rw.u===k||m.rw.u2===k||m.rw.item===k);return i<0?'':' '+(i+1)};
 
@@ -355,11 +370,11 @@ st=DEF();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.plots))st=Object.assign(DEF(),s);
   else{const o=JSON.parse(localStorage.getItem('colmeia-feliz-proto-v1'));if(o&&Array.isArray(o.plots)){st.coins=o.coins|0;st.jars=o.jars|0;st.hives[0].honey=o.honey|0;o.plots.forEach((p,i)=>{if(p&&FL[p])st.plots[i]={t:p,at:now()-FL[p].grow*1000}})}}}catch(e){}
 if(!Array.isArray(st.deco))st.deco=[];if(!st.owned.includes('nenhuma'))st.owned.push('nenhuma');st.trophy=st.trophy|0;
-if(!st.jt||typeof st.jt!=='object')st.jt={eu:st.jars|0,jatai:0,mandacaia:0};for(const k of['eu','jatai','mandacaia'])st.jt[k]=st.jt[k]|0;
-const HSP=['eu','jatai','mandacaia'],syncJars=()=>{st.jars=HSP.reduce((a,k)=>a+st.jt[k],0)};syncJars();
+if(!st.jt||typeof st.jt!=='object')st.jt={eu:st.jars|0,jatai:0,mandacaia:0};for(const k of['eu','jatai','mandacaia','urucu','mirim'])st.jt[k]=st.jt[k]|0;
+const HSP=['eu','jatai','mandacaia','urucu','mirim'],syncJars=()=>{st.jars=HSP.reduce((a,k)=>a+st.jt[k],0)};syncJars();
 function addJar(sp,n){st.cust1=1;st.jt[HSP.includes(sp)?sp:'eu']+=n;syncJars()}
 const save=()=>{st.seen=now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const unl=k=>{if(st.unl.includes(k))return true;const o=FL[k]||TR[k];return !!(o&&o.lvl&&lvlOf(st.xp).L>=o.lvl)};const lvlReq=k=>{const o=FL[k]||TR[k];return o&&o.lvl};
+const unl=k=>{if(st.unl.includes(k))return true;const o=FL[k]||TR[k]||HT[k];return !!(o&&o.lvl&&lvlOf(st.xp).L>=o.lvl)};const lvlReq=k=>{const o=FL[k]||TR[k]||HT[k];return o&&o.lvl};
 while(st.plots.length<27)st.plots.push(null);while(st.trees.length<11)st.trees.push(null);if(!st.look.char)st.look.char='humano';if(!st.owned.includes('humano'))st.owned.push('humano');
 for(let i=0;i<st.main.i&&i<MAIN.length;i++)for(const u of[MAIN[i].rw.u,MAIN[i].rw.u2])if(u&&!st.unl.includes(u))st.unl.push(u);
 
@@ -421,7 +436,7 @@ for(const id in LANDS){const L=LANDS[id],g=island(L.c,L.r);g.userData={kind:'lan
   for(let i=0;i<16;i++){const a=rnd(0,6.28),d=rnd(0,L.r*.8);ov.add(mesh(SPH,M(i%2?0x3f8f3a:0x4fa845),Math.cos(a)*d,.3,Math.sin(a)*d,rnd(.6,1),rnd(.5,.8),rnd(.6,1)))}
   ov.add(mesh(CYL,M(0x8a5a33),0,1,L.r*.55,.08,2,.08));ov.add(mesh(BOX,M(0xc98b4f),0,1.8,L.r*.55,1.4,.8,.1));
   const deco=new THREE.Group();g.add(deco);
-  if(id==='apiario'){bush(deco,-4.5,-2.5,0xb58ae6);bush(deco,4.6,-2.2,0xb58ae6);bush(deco,-4,3.4,0xffd23f);decoTree(deco,0,-5,.9)}else if(id==='jardim'){bush(deco,4.8,2.5);bush(deco,-4.9,2.4,0xffffff);decoTree(deco,5,-4,.8)}else if(id==='prado'){bush(deco,-5.2,3.6,0xffd23f);bush(deco,5,3.8,0xffffff);decoTree(deco,-4.6,-4.4,.9);decoTree(deco,4.8,-4.2,.8)}else if(id==='meliponario'){bush(deco,-4.2,-2.5,0xffd84a);bush(deco,4.2,-2.6,0xff8fb1);decoTree(deco,0,-4.6,1);decoTree(deco,-4.5,2.6,.8)}else if(id==='praca'){bush(deco,-5.3,-2.8,0xff8fb1);bush(deco,5.3,-2.6,0xffd23f);bush(deco,0,5.5,0xffffff)}else{bush(deco,-4.6,-3.6,0xff9a1f);decoTree(deco,4.6,1.4,.7)}
+  if(id==='apiario'){bush(deco,-4.5,-2.5,0xb58ae6);bush(deco,4.6,-2.2,0xb58ae6);bush(deco,-4,3.4,0xffd23f);decoTree(deco,0,-5,.9)}else if(id==='jardim'){bush(deco,4.8,2.5);bush(deco,-4.9,2.4,0xffffff);decoTree(deco,5,-4,.8)}else if(id==='prado'){bush(deco,-5.2,3.6,0xffd23f);bush(deco,5,3.8,0xffffff);decoTree(deco,-4.6,-4.4,.9);decoTree(deco,4.8,-4.2,.8)}else if(id==='meliponario'){bush(deco,-4.2,-2.5,0xffd84a);bush(deco,4.2,-2.6,0xff8fb1);decoTree(deco,0,-4.6,1);decoTree(deco,-4.5,2.6,.8)}else if(id==='mata'){bush(deco,-5.2,-2.5,0xffd84a);bush(deco,5.2,-2.5,0xff8fb1);decoTree(deco,-3.6,-4.3,1.1);decoTree(deco,3.6,-4.3,1.2);decoTree(deco,-5,1,.9)}else if(id==='praca'){bush(deco,-5.3,-2.8,0xff8fb1);bush(deco,5.3,-2.6,0xffd23f);bush(deco,0,5.5,0xffffff)}else{bush(deco,-4.6,-3.6,0xff9a1f);decoTree(deco,4.6,1.4,.7)}
   const lab=document.createElement('div');lab.className='lb sign';lab.addEventListener('click',()=>{ac();pinTap('l'+id,()=>landTap(id))});$('#labels').appendChild(lab);
   landRT[id]={g,ov,deco,lab,bridge:null}}
 function buildBridge(id,anim){const L=LANDS[id],dir=L.c.clone().setY(0).normalize(),a=dir.clone().multiplyScalar(8.5),b=L.c.clone().sub(dir.clone().multiplyScalar(L.r-.5)),len=a.distanceTo(b);
@@ -446,14 +461,18 @@ function buildDeco(k){const g=new THREE.Group(),W1=0xc98b4f,W2=0x8a5a33;
   else if(k==='chafariz'){g.add(mesh(CYL,M(0xd8d2c8),0,.25,0,1.3,.5,1.3));g.add(mesh(CYL,M(0x6cc6ff,{roughness:.1}),0,.47,0,1.15,.06,1.15));g.add(mesh(CYL,M(0xd8d2c8),0,.9,0,.18,.9,.18));g.add(mesh(CYL,M(0xd8d2c8),0,1.35,0,.55,.15,.55));const w=mesh(SPH,M(0x9be0ff,{transparent:true,opacity:.7}),0,1.6,0,.25,.35,.25);g.add(w);g.userData.water=w}
   else if(k==='moinho'){g.add(mesh(CYL,M(0xf2e6d0),0,1.2,0,.6,2.4,.6));const r=mesh(new THREE.ConeGeometry(.75,.7,16),M(0xd9774a),0,2.75,0);g.add(r);const bl=new THREE.Group();bl.position.set(0,2.2,.65);for(let i=0;i<4;i++){const b=mesh(BOX,M(0xfff8e6),0,.7,0,.25,1.4,.04);const h=new THREE.Group();h.rotation.z=i*Math.PI/2;h.add(b);bl.add(h)}g.add(bl);g.userData.blades=bl}
   else if(k==='balao'){const b=new THREE.Group();b.position.y=4;b.add(mesh(SPH,M(0xff6f61),0,1,0,1,1.15,1));for(let i=0;i<6;i++){const s=mesh(SPH,M(0xffd23f),0,1,0,1.01,1.16,.18);s.rotation.y=i/6*Math.PI;b.add(s)}b.add(mesh(BOX,M(W1),0,-.55,0,.6,.4,.6));for(const x of[-.25,.25])for(const z of[-.25,.25])b.add(mesh(CYL,M(0xe8d2a0),x,-.1,z,.01,.6,.01));g.add(b);g.userData.float=b}
+  else if(k==='casaArv'){g.add(mesh(CYL,M(W2),0,1.2,0,.3,2.4,.3));g.add(mesh(BOX,M(W1),0,2.4,0,1.8,.15,1.6));g.add(mesh(BOX,M(0xffe27a),0,2.95,0,1.1,.9,1));const rf=mesh(new THREE.ConeGeometry(.95,.7,4),M(0xd9774a),0,3.75,0);rf.rotation.y=Math.PI/4;g.add(rf);g.add(mesh(BOX,M(0x3b2412),0,2.85,.51,.3,.5,.02));[[0,4,.3,1.1],[.8,3.6,-.5,.8],[-.8,3.7,-.4,.8]].forEach(([a,b,c,r])=>g.add(mesh(SPH,M(0x58b84c),a,b,c,r)));for(let i=0;i<6;i++)g.add(mesh(BOX,M(W2),.95,.3+i*.35,.5,.5,.05,.06))}
+  else if(k==='lago'){g.add(mesh(CYL,M(0x6cc6ff,{roughness:.15}),0,.04,0,1.7,.06,1.4));for(let i=0;i<12;i++){const a=i/12*6.28;g.add(mesh(SPH,M(0xb8b2a8),Math.cos(a)*1.75,.06,Math.sin(a)*1.45,.22,.13,.22))}const dk=new THREE.Group();for(const a of[0,Math.PI]){const d=new THREE.Group();d.position.set(Math.cos(a)*.8,.15,Math.sin(a)*.6);d.add(mesh(SPH,M(0xffe066),0,0,0,.22,.16,.3));d.add(mesh(SPH,M(0xffe066),0,.2,.2,.13));d.add(mesh(SPH,M(0xff9a1f),0,.18,.33,.06,.03,.07));dk.add(d)}g.add(dk);g.userData.ducks=dk}
+  else if(k==='torre'){for(let i=0;i<5;i++)g.add(mesh(new THREE.CylinderGeometry(1,1,1,6),M(i%2?0xffc93c:0xf5a800,{roughness:.4}),0,.35+i*.7,0,.9-i*.12,.68,.9-i*.12));g.add(mesh(SPH,M(0xffd23f,{metalness:.5,roughness:.3}),0,3.9,0,.35,.3,.42))}
+  else if(k==='trofeu'){const G=M(0xffd23f,{metalness:.7,roughness:.25});g.add(mesh(BOX,M(0x8a5a33),0,.3,0,1.2,.6,1.2));g.add(mesh(CYL,G,0,.9,0,.18,.6,.18));g.add(mesh(SPH,G,0,1.7,0,.75,.65,.75));g.add(mesh(CYL,G,0,2.2,0,.78,.12,.78));for(const x of[-1,1]){const h=mesh(new THREE.TorusGeometry(.35,.07,8,16),G,x*.8,1.8,0);g.add(h)}}
   else if(k==='arcoiris'){[0xff6f61,0xff9a1f,0xffd23f,0x8be37a,0x5ec8ff,0xc79bff].forEach((c,i)=>g.add(mesh(new THREE.TorusGeometry(4.2-i*.22,.12,8,40,Math.PI),M(c),0,0,0)))}
   return g}
-const decoRT={};function placeDeco(k,anim){if(decoRT[k])return;const g=buildDeco(k),c=LANDS.praca.c;g.position.copy(c).add(DSLOT[DECO[k].at]);g.lookAt(c.x,0,c.z);if(k==='arcoiris'){g.position.copy(c).add(DSLOT[9]);g.rotation.set(0,0,0)}if(k==='balao'){g.rotation.set(0,0,0)}S.add(g);decoRT[k]=g;
+const decoRT={};function placeDeco(k,anim){if(decoRT[k])return;const d=DECO[k],g=buildDeco(k),c=LANDS[d.land||'praca'].c;g.position.copy(c).add(d.pos||DSLOT[d.at]);if(!d.pos)g.lookAt(c.x,0,c.z);if(k==='arcoiris'){g.position.copy(c).add(DSLOT[9]);g.rotation.set(0,0,0)}if(k==='balao'){g.rotation.set(0,0,0)}S.add(g);decoRT[k]=g;
   if(anim){g.scale.setScalar(.01);tween(.9,q=>g.scale.setScalar(Math.max(.01,elastic(q))));burst(g.position.clone().setY(1.5),[0xff6f61,0xffd23f,0x8be37a,0x5ec8ff],30,4)}}
-function decoTick(time){for(const k in decoRT){const u=decoRT[k].userData;if(u.swing)u.swing.rotation.x=Math.sin(time*2)*.35;if(u.blades)u.blades.rotation.z=time*.8;if(u.float)u.float.position.y=4+Math.sin(time*.8)*.3;if(u.water)u.water.scale.y=.3+Math.abs(Math.sin(time*3))*.15}}
-function buyDeco(k){const d=DECO[k];if(!d||st.deco.includes(k))return;if(!st.land.praca){sfx.no();toast(t('needPraca'));return}if(lvlOf(st.xp).L<d.lvl){sfx.no();toast(t('need',{x:t('lvlN',{n:d.lvl})}));return}if(!pay(d.p))return;
-  st.deco.push(k);closeSheet();placeDeco(k,true);camGoal={t:LANDS.praca.c.clone().setY(.6),z:1.1};sfx.fanfare();ev('deco');ui()}
-function upHive(hi){const h=st.hives[hi];if(!h||(h.lv|0)>=3)return;if(!pay(upPrice(h)))return;const wasFull=h.honey>=capOf(h);h.lv=(h.lv|0)+1;if(wasFull)h.honey=capOf(h);hiveLvVis(hi);const o=hiveRT[hi];squash(o.b,.2);burst(o.topW,[0xffd23f,0xffffff],24,3);camGoal={t:o.g.position.clone().setY(.6),z:1.3};closeSheet();sfx.fanfare();ev('upgrade');ui()}
+function decoTick(time){for(const k in decoRT){const u=decoRT[k].userData;if(u.swing)u.swing.rotation.x=Math.sin(time*2)*.35;if(u.blades)u.blades.rotation.z=time*.8;if(u.float)u.float.position.y=4+Math.sin(time*.8)*.3;if(u.ducks)u.ducks.rotation.y=time*.4;if(u.water)u.water.scale.y=.3+Math.abs(Math.sin(time*3))*.15}}
+function buyDeco(k){const d=DECO[k];if(!d||st.deco.includes(k))return;const dl=d.land||'praca';if(!st.land[dl]){sfx.no();toast(t('need',{x:nm(LANDS[dl])}));return}if(lvlOf(st.xp).L<d.lvl){sfx.no();toast(t('need',{x:t('lvlN',{n:d.lvl})}));return}if(!pay(d.p))return;
+  st.deco.push(k);closeSheet();placeDeco(k,true);camGoal={t:LANDS[dl].c.clone().setY(.6),z:1.1};sfx.fanfare();ev('deco');ui()}
+function upHive(hi){const h=st.hives[hi];if(!h||HT[h.type].pol||(h.lv|0)>=maxStar())return;if(!pay(upPrice(h)))return;const wasFull=h.honey>=capOf(h);h.lv=(h.lv|0)+1;if(wasFull)h.honey=capOf(h);hiveLvVis(hi);const o=hiveRT[hi];squash(o.b,.2);burst(o.topW,[0xffd23f,0xffffff],24,3);camGoal={t:o.g.position.clone().setY(.6),z:1.3};closeSheet();sfx.fanfare();ev('upgrade');ui()}
 // encomendas grandes
 const BIGH=24*3600e3;
 function bigCheck(){const L=lvlOf(st.xp).L;if(L<5)return;const T=now();if(st.big&&st.big.done){if(T<st.big.next)return}else if(st.big&&st.big.until>T)return;else if(st.big){for(const k in st.big.got)addJar(k,st.big.got[k]|0);if(Object.keys(st.big.got).length)toast(t('bigBack'))}
@@ -513,6 +532,7 @@ function syncPlants(pop){st.plots.forEach((p,i)=>{const r=plantRT[i];if(!p){if(r
 const MAINHIVE=new V3(3.3,0,-1.9);
 const slotPos=[],slotLand=[];[-1.3,1.7].forEach(z=>[-2.3,0,2.3].forEach(x=>{slotPos.push(LANDS.apiario.c.clone().add(new V3(x,0,z)));slotLand.push('apiario')}));
 [-1.2,1.8].forEach(z=>[-1.8,1.8].forEach(x=>{slotPos.push(LANDS.meliponario.c.clone().add(new V3(x,0,z)));slotLand.push('meliponario')}));
+[-.9,1.7].forEach(z=>[-2.2,0,2.2].forEach(x=>{slotPos.push(LANDS.mata.c.clone().add(new V3(x,0,z)));slotLand.push('mata')}));
 const slotG=slotPos.map((p,s)=>{const g=new THREE.Group();g.position.copy(p);g.userData={kind:'slot',s};g.add(mesh(CYL,M(0xc9a06a),0,.05,0,.95,.1,.95));S.add(g);
   const el=document.createElement('div');el.className='lb plus';el.textContent='+';el.addEventListener('click',()=>{ac();openHiveShop(s)});$('#labels').appendChild(el);g.userData.el=el;return g});
 function buildHive(type){const d=HT[type],g=new THREE.Group(),b=new THREE.Group();g.add(b);const drips=[];let entr,top;
@@ -525,7 +545,7 @@ function buildHive(type){const d=HT[type],g=new THREE.Group(),b=new THREE.Group(
   return{g,b,drips,entr,top}}
 const hiveRT=[];
 const beesOf=h=>h.s<0?3:HT[h.type].bees;
-function hiveLvVis(hi){const o=hiveRT[hi],h=st.hives[hi];if(!o)return;if(o.lvG)o.b.remove(o.lvG);const g=new THREE.Group();for(let k=0;k<(h.lv|0);k++)g.add(mesh(SPH,M(0xffd23f,{metalness:.4,roughness:.3}),-.45+k*.45,o.top+.12,0,.16));o.b.add(g);o.lvG=g}
+function hiveLvVis(hi){const o=hiveRT[hi],h=st.hives[hi];if(!o)return;if(o.lvG)o.b.remove(o.lvG);const g=new THREE.Group();for(let k=0;k<(h.lv|0);k++)g.add(mesh(SPH,M(0xffd23f,{metalness:.4,roughness:.3}),-.45+k*.45-(h.lv>3?.22:0),o.top+.12,0,.16));o.b.add(g);o.lvG=g}
 function addHiveRT(hi,fresh){const h=st.hives[hi],o=buildHive(h.type),p=h.s<0?MAINHIVE:slotPos[h.s];o.g.position.copy(p);o.g.rotation.y=.6;o.g.userData={kind:'hive',hi};S.add(o.g);o.g.updateMatrixWorld(true);
   o.home=o.g.localToWorld(o.entr.clone().add(new V3(0,0,.2)));o.topW=o.g.localToWorld(new V3(0,o.top+.3,0));
   const el=document.createElement('div');el.className='lb';$('#labels').appendChild(el);o.el=el;o.st='';hiveRT[hi]=o;o.top=o.top||2;hiveLvVis(hi);
@@ -544,13 +564,13 @@ function makeCust(kind){const g=new THREE.Group();g.userData={kind:'cust'};const
     if(bun){const e=mesh(SPH,M(body),s*.16,2,0,.1,.4,.08);e.rotation.z=s*.15;g.add(e);g.add(mesh(SPH,M(inner),s*.16,2,.05,.05,.3,.04))}else{g.add(mesh(SPH,M(body),s*.3,1.76,0,.15));g.add(mesh(SPH,M(inner),s*.3,1.76,.07,.08))}
     g.add(mesh(SPH,M(0x1d130b),s*.14,1.52,.37,.05));g.add(mesh(SPH,M(0xff9db0),s*.26,1.36,.31,.07,.05,.03))}
   g.add(mesh(SPH,M(light),0,1.33,.36,.17,.13,.12));g.add(mesh(SPH,M(0x1d130b),0,1.39,.47,.05));g.scale.setScalar(.85);return g}
-const CPOS=new V3(1.95,0,.7),CSTART=new V3(5.5,0,1.8),CSLOT=[CPOS,new V3(2.95,0,1.05),new V3(3.95,0,1.4)];
-const custs=CSLOT.map(()=>{const el=document.createElement('div');el.className='lb bubble';el.style.display='none';$('#labels').appendChild(el);return {g:null,want:null,state:'none',el,t:0}});
+const CPOS=new V3(1.95,0,.7),CSTART=new V3(5.5,0,1.8),CSLOT=[CPOS,new V3(3.2,0,1.15),new V3(4.45,0,1.6)];
+const custs=CSLOT.map((_,ci)=>{const el=document.createElement('div');el.className='lb bubble';el.style.display='none';el.addEventListener('click',()=>{ac();sell(ci)});$('#labels').appendChild(el);return {g:null,want:null,state:'none',el,t:0}});
 const cust=custs[0];let custT=0;
 
 // abelhas
 function stripeTex(base,band){const c=document.createElement('canvas');c.width=8;c.height=64;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,8,64);x.fillStyle=band;for(const y of[22,36,50])x.fillRect(0,y,8,7);return new THREE.CanvasTexture(c)}
-const beeMats={eu:new THREE.MeshStandardMaterial({map:stripeTex('#ffc928','#3b2412'),roughness:.55}),jatai:M(0xffd84a,{roughness:.5}),mandacaia:new THREE.MeshStandardMaterial({map:stripeTex('#4a3220','#ffd23f'),roughness:.55})};
+const beeMats={eu:new THREE.MeshStandardMaterial({map:stripeTex('#ffc928','#3b2412'),roughness:.55}),jatai:M(0xffd84a,{roughness:.5}),mandacaia:new THREE.MeshStandardMaterial({map:stripeTex('#4a3220','#ffd23f'),roughness:.55}),urucu:new THREE.MeshStandardMaterial({map:stripeTex('#7a4a2a','#e8b84a'),roughness:.55}),mirim:M(0x3b2a1a,{roughness:.5}),mamangava:M(0x2b2b2b,{roughness:.8}),orquidea:M(0x2fb68a,{metalness:.6,roughness:.25})};
 const wingMat=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.75,side:THREE.DoubleSide,roughness:.2});
 const hitMat=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
 const bees=[];
@@ -635,13 +655,13 @@ function shake(id){const el=$(id);el.classList.remove('shake');void el.offsetWid
 const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function pick(pool,key,n){let h=7;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;const a=pool.slice(),o=[];while(o.length<n&&a.length){h=(h*1103515245+12345)>>>0;o.push(Object.assign({p:0,c:false},a.splice(h%a.length,1)[0]))}return o}
 function periods(){const d=new Date(),dk=dkey(d),m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));const wk='w'+dkey(m);
-  if(st.daily.key!==dk){st.stats=st.stats||{};st.stats.days=(st.stats.days|0)+1}if(st.daily.key!==dk)st.daily={key:dk,list:pick(DPOOL,dk,3),b:false};if(st.weekly.key!==wk)st.weekly={key:wk,list:pick(WPOOL,wk,3),b:false}}
-const mtxt=m=>t('m_'+m.ev,{n:m.n});
+  if(st.daily.key!==dk){st.stats=st.stats||{};st.stats.days=(st.stats.days|0)+1}if(st.daily.key!==dk)st.daily={key:dk,list:pick(DPOOL,dk,3),b:false};if(st.weekly.key!==wk){const L=lvlOf(st.xp).L,l=pick(WPOOL,wk,3);l.forEach(q=>q.n=Math.round(q.n*(1+L/6)/5)*5);st.weekly={key:wk,list:l,b:false}}}
+const mtxt=m=>t(m.tx||('m_'+m.ev),{n:m.n});
 function ev(name,n=1){st.stats=st.stats||{};st.stats[name]=(st.stats[name]|0)+n;const before=lvlOf(st.xp).L;let xp=(XP[name]||0)*n;if(name==='bee'){const dk=dkey(new Date());if(!st.beeDay||st.beeDay.d!==dk)st.beeDay={d:dk,n:0};if(st.beeDay.n>=5)xp=0;st.beeDay.n++}st.xp+=xp;const af=lvlOf(st.xp).L;if(af>before){let c=0;for(let L=before+1;L<=af;L++)c+=10+L*2;st.coins+=c;setTimeout(()=>{sfx.fanfare();const nw=[];for(const src of[FL,TR,DECO,LANDS])for(const k in src)if(src[k].lvl>before&&src[k].lvl<=af)nw.push(nm(src[k]));toast(t('lvlUp',{n:af,x:nm(rankOf(af))})+'  +'+c+(nw.length?' · '+t('newT')+': '+nw.join(', '):''));burst(AV.pos.clone().setY(2.5),[0x7cc35a,0xffd23f,0xffffff],30,4,.09);shake('#pLvl')},400)}const m=MAIN[st.main.i];if(m&&m.ev===name)st.main.p+=n;for(const L of[st.daily,st.weekly])for(const q of L.list)if(q.ev===name&&!q.c)q.p+=n;save();misUI()}
 function give(rw){const out=[];if(rw.c){st.coins+=rw.c;out.push('+'+rw.c)}for(const u of[rw.u,rw.u2])if(u&&!unl(u)){st.unl.push(u);out.push(t('unlocked',{x:nameOf(u)}))}
   if(rw.item&&!st.owned.includes(rw.item)){st.owned.push(rw.item);out.push(t('unlocked',{x:nameOf(rw.item)}))}
   sfx.fanfare();burst(AV.pos.clone().setY(2.5),[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],26,3.5,.08);toast(out.join('  '));save();ui();landsUI()}
-function syncMain(){const m=MAIN[st.main.i];if(!m||!m.own)return;const o=m.own,v=o==='troph'?st.trophy:o==='upg'?st.hives.reduce((a,h)=>a+(h.lv|0),0):o==='deco'?st.deco.length:o==='hive'?st.hives.length-1:o==='tree'?st.trees.filter(Boolean).length:o.startsWith('land_')?(st.land[o.slice(5)]?1:0):0;st.main.p=Math.max(st.main.p,v)}
+function syncMain(){const m=MAIN[st.main.i];if(!m||!m.own)return;const o=m.own,v=o.startsWith('sp_')?(hasSp(o.slice(3))?1:0):o==='star4'?st.hives.filter(h=>(h.lv|0)>=4).length:o==='troph'?st.trophy:o==='upg'?st.hives.reduce((a,h)=>a+(h.lv|0),0):o==='deco'?st.deco.length:o==='hive'?st.hives.length-1:o==='tree'?st.trees.filter(Boolean).length:o.startsWith('land_')?(st.land[o.slice(5)]?1:0):0;st.main.p=Math.max(st.main.p,v)}
 const claimable=()=>{syncMain();if(st.big&&!st.big.done&&Object.keys(st.big.want).every(k=>(st.big.got[k]|0)+st.jt[k]>=st.big.want[k])&&st.big.until>now())return true;const m=MAIN[st.main.i];if(m&&st.main.p>=m.n)return true;for(const L of[st.daily,st.weekly]){if(L.list.some(q=>!q.c&&q.p>=q.n))return true;if(!L.b&&L.list.length&&L.list.every(q=>q.c))return true}return false};
 function misUI(){syncMain();const m=MAIN[st.main.i],tr=$('#track');
   if(!m){tr.textContent=t('allMain');tr.classList.remove('ready')}
@@ -660,7 +680,7 @@ function qrow(txt,p,n,rw,btn){return `<div class="row"><div class="tx">${esc(txt
 function openMis(){periods();const m=MAIN[st.main.i];let h=`<h2>${esc(t('missions'))}</h2><h3>${esc(t('main'))}</h3>`;
   h+=m?qrow(mtxt(m),st.main.p,m.n,rwTxt(m.rw),`<button class="btn" data-act="cm" ${st.main.p>=m.n?'':'disabled'}>${esc(t('claim'))}</button>`):`<div class="row">${esc(t('allMain'))}</div>`;
   for(const [L,lab,ck,bk,brw] of [[st.daily,'daily','cd','cdb',{c:40}],[st.weekly,'weekly','cw','cwb',st.owned.includes('coroa')?{c:60}:{item:'coroa'}]]){h+=`<h3>${esc(t(lab))}</h3>`;
-    L.list.forEach((q,i)=>{h+=qrow(mtxt(q),q.p,q.n,COIN+(lab==='daily'?15:60),q.c?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${ck}" data-i="${i}" ${q.p>=q.n?'':'disabled'}>${esc(t('claim'))}</button>`)});
+    L.list.forEach((q,i)=>{h+=qrow(mtxt(q),q.p,q.n,COIN+(lab==='daily'?15:wRw()),q.c?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${ck}" data-i="${i}" ${q.p>=q.n?'':'disabled'}>${esc(t('claim'))}</button>`)});
     if(lab==='daily'){const g=st.daily.g|0;h+=`<div class="row">${JAR}<div class="tx">${esc(t(g?'giftD2':'giftD'))}<div class="sub">${g?JAR+'+3 · +20 ⭐':JAR+'+3'}</div></div>${g>=2?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${g?'gift2':'gift'}">▶ ${esc(t('watch'))}</button>`}</div>`}
     const all=L.list.length&&L.list.every(q=>q.c);h+=`<div class="row"><div class="tx">${esc(t(lab==='daily'?'bonusD':'bonusW'))}<div class="sub">${rwTxt(brw)}</div></div>${L.b?(lab==='daily'&&!L.ad?`<button class="btn" data-act="dblchest">▶ ${esc(t('dbl'))}</button>`:`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`):`<button class="btn" data-act="${bk}" ${all?'':'disabled'}>${esc(t('claim'))}</button>`}</div>`}
   h+=bigHTML();openSheet('mis',h+closeBtn())}
@@ -675,16 +695,16 @@ function freeSlot(){for(let s=0;s<slotPos.length;s++)if(st.land[slotLand[s]]&&!s
 function openShop(){const tabs=['seeds','trees','hives','up','deco','lands','clothes'];let h=`<h2>${esc(t('shop'))}</h2><div class="tabs">${tabs.map(k=>`<button data-act="stab" data-k="${k}" aria-pressed="${k===sTab}">${esc(t('t'+k))}</button>`).join('')}</div>`;
   if(sTab==='seeds'||sTab==='trees'){const src=sTab==='seeds'?FL:TR;for(const k in src){const o=src[k],price=sTab==='seeds'?o.cost*2:o.cost,n=st.seeds[k]||0;
     h+=`<div class="row${unl(k)?'':' dim'}">${seedIcon(k)}<div class="tx">${esc(nm(o))}<div class="sub">${esc(t(sTab==='seeds'?'pack':'sapling'))}${n?' · '+esc(t('have',{n})):''}</div></div>${unl(k)?`<button class="btn" data-act="bseed" data-k="${k}">${COIN}${price}</button>`:lockBtn(k)}</div>`}}
-  else if(sTab==='hives'){for(const k in HT){const d=HT[k];h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="bhive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}}
-  else if(sTab==='up'){h+=`<div class="intro">${esc(t('upIntro'))}</div>`;st.hives.forEach((x,hi)=>{const lv=x.lv|0,d=HT[x.type];h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))} ${'★'.repeat(lv)}${'☆'.repeat(3-lv)}<div class="sub">${JAR}${jarsOf(x)}${lv<3?' → '+(jarsOf(x)+1):''} · ${esc(t('perHarvest'))}</div></div>${lv<3?`<button class="btn" data-act="bup" data-k="${hi}">${COIN}${upPrice(x)}</button>`:`<span class="st">${esc(t('maxLv'))}</span>`}</div>`})}
-  else if(sTab==='deco'){const L=lvlOf(st.xp).L;h+=`<div class="intro">${esc(t('decoIntro'))}</div>`;for(const k in DECO){const d=DECO[k],own=st.deco.includes(k),ok=L>=d.lvl&&st.land.praca;h+=`<div class="row${own||ok?'':' dim'}"><svg viewBox="0 0 32 32"><path d="M16 4l3 7 7 .6-5.4 4.6 1.7 7L16 19.5 9.7 23.2l1.7-7L6 11.6l7-.6z" fill="#ffd23f" stroke="#c98500" stroke-width="2"/></svg><div class="tx">${esc(nm(d))}<div class="sub">${esc(t('lvlN',{n:d.lvl}))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:ok?`<button class="btn" data-act="bdeco" data-k="${k}">${COIN}${d.p}</button>`:`<span class="st no">${LOCK}${esc(st.land.praca?t('lvlN',{n:d.lvl}):nm(LANDS.praca))}</span>`}</div>`}}
+  else if(sTab==='hives'){for(const k in HT){const d=HT[k];h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${d.pol?'🌸 '+esc(t('polB')):esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="bhive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}}
+  else if(sTab==='up'){h+=`<div class="intro">${esc(t('upIntro'))}</div>`;st.hives.forEach((x,hi)=>{const lv=x.lv|0,d=HT[x.type],mx=maxStar();if(d.pol)return;h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))} ${'★'.repeat(lv)}${'☆'.repeat(Math.max(0,mx-lv))}<div class="sub">${JAR}${jarsOf(x)}${lv<mx?' → '+(jarsOf(x)+1):''} · ${esc(t('perHarvest'))}</div></div>${lv<mx?`<button class="btn" data-act="bup" data-k="${hi}">${COIN}${upPrice(x)}</button>`:`<span class="st">${esc(t('maxLv'))}</span>`}</div>`})}
+  else if(sTab==='deco'){const L=lvlOf(st.xp).L;h+=`<div class="intro">${esc(t('decoIntro'))}</div>`;for(const k in DECO){const d=DECO[k],own=st.deco.includes(k),dl=d.land||'praca',ok=L>=d.lvl&&st.land[dl];h+=`<div class="row${own||ok?'':' dim'}"><svg viewBox="0 0 32 32"><path d="M16 4l3 7 7 .6-5.4 4.6 1.7 7L16 19.5 9.7 23.2l1.7-7L6 11.6l7-.6z" fill="#ffd23f" stroke="#c98500" stroke-width="2"/></svg><div class="tx">${esc(nm(d))}<div class="sub">${esc(t('lvlN',{n:d.lvl}))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:ok?`<button class="btn" data-act="bdeco" data-k="${k}">${COIN}${d.p}</button>`:`<span class="st no">${LOCK}${esc(st.land[dl]?t('lvlN',{n:d.lvl}):nm(LANDS[dl]))}</span>`}</div>`}}
   else if(sTab==='lands'){h+=`<div class="intro">${esc(t('expIntro'))}</div>`;for(const id in EXP){const x=EXP[id],own=st.land[id];h+=`<div class="row"><svg viewBox="0 0 40 40"><rect x="3" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="15" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="27" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><path d="M20 30v8M16 34h8" stroke="#2fa84f" stroke-width="3"/></svg><div class="tx">${esc(nm(x))}<div class="sub">${esc(t('d_'+id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:`<button class="btn" data-act="bexp" data-k="${id}">${COIN}${x.p}</button>`}</div>`}
   for(const id in LANDS){const L=LANDS[id],own=st.land[id],ok=landOk(id);h+=`<div class="row${ok||own?'':' dim'}"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#8fd16a"/><path d="M5 23l15 14 15-14" fill="#b9824f"/><circle cx="14" cy="17" r="4" fill="#58b84c"/><circle cx="26" cy="18" r="3" fill="#ffd23f"/></svg><div class="tx">${esc(nm(L))}<div class="sub">${esc(t('d_'+id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:ok?`<button class="btn" data-act="bland" data-k="${id}">${COIN}${L.p}</button>`:`<span class="st no">${LOCK}${esc(landNeed(id))}</span>`}</div>`}}
   else{h+=`<p>${esc(t('warTxt'))}</p><button class="btn" data-act="owar">${esc(t('openWar'))}</button>`}
   openSheet('shop',h+closeBtn())}
 function openInv(){const lv=lvlOf(st.xp);let h=`<h2>${esc(t('inv'))}</h2><div class="row"><svg viewBox="0 0 32 32"><path d="M16 3l3.8 8 8.7 1-6.4 6 1.7 8.6L16 22.4 8.2 26.6 9.9 18 3.5 12l8.7-1z" fill="#7cc35a" stroke="#2f7a2f" stroke-width="2"/></svg><div class="tx">${esc(t('lvl',{n:lv.L}))} · ${esc(nm(rankOf(lv.L)))}<div class="sub">${esc(t('xpTo',{a:lv.x,b:lv.n}))}</div><div class="pb"><i style="width:${lv.x/lv.n*100}%"></i></div></div></div><h3>${esc(t('coinsJars'))}</h3><div class="chips"><span class="chip">${COIN}${st.coins}</span>${HSP.filter(k=>st.jt[k]>0||k==='eu').map(k=>`<span class="chip">${JARS(k)}${esc(t('honeyOf',{x:nm(SP[k])}))} ×${st.jt[k]}</span>`).join('')}</div>`;
   const sd=Object.keys(st.seeds).filter(k=>st.seeds[k]>0&&(FL[k]||TR[k]));h+=`<h3>${esc(t('tseeds'))}</h3><div class="chips">${sd.length?sd.map(k=>`<span class="chip">${seedIcon(k)}${esc(nm(FL[k]||TR[k]))} ×${st.seeds[k]}</span>`).join(''):esc(t('none'))}</div>`;
-  h+=`<h3>${esc(t('thives'))}</h3>`;st.hives.forEach(x=>{const d=HT[x.type];h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${esc(t('honeyIn',{a:x.honey,b:capOf(x)}))}${x.lv?' · '+'★'.repeat(x.lv):''}</div><div class="pb"><i style="width:${x.honey/capOf(x)*100}%"></i></div></div></div>`});
+  h+=`<h3>${esc(t('thives'))}</h3>`;st.hives.forEach(x=>{const d=HT[x.type];h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${d.pol?'🌸 '+esc(t('polB')):esc(t('honeyIn',{a:x.honey,b:capOf(x)}))}${x.lv?' · '+'★'.repeat(x.lv):''}</div><div class="pb"><i style="width:${x.honey/capOf(x)*100}%"></i></div></div></div>`});
   const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[s]=(cnt[s]||0)+beesOf(x)});h+=`<h3>${esc(t('beesCount'))}</h3><div class="chips">${Object.keys(cnt).map(s=>`<span class="chip">${beeIcon(s)}${esc(nm(SP[s]))} ×${cnt[s]}</span>`).join('')}</div>`;
   h+=`<h3>${esc(t('bigT'))}</h3><div class="chips"><span class="chip">🏆 ×${st.trophy}</span><span class="chip">${esc(t('decoN',{n:st.deco.length}))}</span></div>`;const tr=st.trees.filter(Boolean);h+=`<h3>${esc(t('ttrees'))}</h3><div class="chips">${tr.length?tr.map(x=>`<span class="chip">${seedIcon(x.t)}${esc(nm(TR[x.t]))}</span>`).join(''):esc(t('none'))}</div>`;
   h+=`<h3>${esc(t('tlands'))}</h3><div class="chips">${Object.keys(LANDS).filter(id=>st.land[id]).map(id=>`<span class="chip">${esc(nm(LANDS[id]))}</span>`).join('')||esc(t('none'))}</div>`;
@@ -692,7 +712,7 @@ function openInv(){const lv=lvlOf(st.xp);let h=`<h2>${esc(t('inv'))}</h2><div cl
 function openBees(){const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[s]=(cnt[s]||0)+beesOf(x)});let h=`<h2>${esc(t('beesT'))}</h2><p>${esc(t('beesTxt'))}</p>`;
   for(const s in SP){const d=SP[s],hk=Object.keys(HT).find(k=>HT[k].sp===s);let tag;
     if(cnt[s])tag=`<span class="st">${esc(t('have',{n:cnt[s]}))}</span>`;else if(d.soon)tag=`<span class="st no">${esc(t('soon'))}</span>`;
-    else if(hk&&unl(hk))tag=`<button class="btn" data-act="gohive">${esc(t('inShop'))}</button>`;else tag=`<span class="st no">${LOCK}${esc(t('quest')+questOf(hk))}</span>`;
+    else if(hk&&unl(hk))tag=`<button class="btn" data-act="gohive">${esc(t('inShop'))}</button>`;else tag=`<span class="st no">${LOCK}${esc(lvlReq(hk)?t('lvlN',{n:lvlReq(hk)}):t('quest')+questOf(hk))}</span>`;
     h+=`<div class="row${cnt[s]?'':' dim'}">${beeIcon(s)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(d.f[LG.indexOf(st.lang)])}${hk?' · '+esc(nm(HT[hk])):''}</div></div>${tag}</div>`}
   openSheet('bees',h+closeBtn())}
 function adsToday(){const dk=dkey(new Date());if(!st.ads||st.ads.d!==dk)st.ads={d:dk,n:0};return st.ads}
@@ -705,11 +725,11 @@ function boost(k){const T=now();if(k==='rain'){st.plots.forEach(p=>{if(p&&stageF
   else if(k==='turbo')st.turbo=T+120000;
   syncPlants(true);sfx.fanfare();burst(AV.pos.clone().setY(2.5),[0x8fd3ff,0xffd23f,0x8be37a],30,4);save();ui()}
 function openHiveShop(s){sheetCtx=s;let h=`<h2>${esc(t('hiveShop'))}</h2>`;const natOnly=slotLand[s]==='meliponario';if(natOnly)h+=`<div class="intro">${esc(t('natOnly'))}</div>`;
-  for(const k in HT){const d=HT[k];if(natOnly&&d.sp==='eu')continue;h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="hive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}
+  for(const k in HT){const d=HT[k];if(natOnly&&d.sp==='eu')continue;h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${d.pol?'🌸 '+esc(t('polB')):esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="hive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}
   openSheet('hive',h+closeBtn('later'))}
 function openLand(id){sheetCtx=id;const L=LANDS[id];openSheet('land',`<h2>${esc(t('buyLand',{x:nm(L)}))}</h2><p>${esc(t('landTxt'))} ${esc(t('d_'+id))}.</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('later'))}</button><button class="btn" data-act="land">${esc(t('buy'))} ${COIN}${L.p}</button></div>`)}
 function openLvl(){if(!prevCam)prevCam={t:TGT.clone(),z:cam.zoom};AV.state='pose';camGoal={t:AV.pos.clone().add(new V3(0,-.35,0)),z:VB/2.5};const lv=lvlOf(st.xp),S=st.stats||{};
-  let h=`<h2>${esc(t('lvl',{n:lv.L}))} · ${esc(nm(rankOf(lv.L)))}</h2><div class="row"><div class="tx">${esc(t('toNext',{n:lv.n-lv.x,l:lv.L+1}))}<div class="pb"><i style="width:${lv.x/lv.n*100}%"></i></div><div class="sub">${esc(t('nextRw'))}: ${COIN}${10+(lv.L+1)*2}</div></div></div>`;
+  let h=`<h2>${esc(t('lvl',{n:lv.L}))} · ${esc(nm(rankOf(lv.L)))}</h2><div class="row"><div class="tx">${esc(lv.max?t('maxLvl'):t('toNext',{n:lv.n-lv.x,l:lv.L+1}))}<div class="pb"><i style="width:${lv.x/lv.n*100}%"></i></div><div class="sub">${esc(t('nextRw'))}: ${COIN}${10+(lv.L+1)*2}</div></div></div>`;
   const up=[];for(const k in LANDS)if(LANDS[k].lvl>lv.L)up.push([LANDS[k].lvl,FLAGI,nm(LANDS[k])]);for(const k in DECO)if(DECO[k].lvl>lv.L)up.push([DECO[k].lvl,'⭐',nm(DECO[k])]);for(const k in FL)if(FL[k].lvl>lv.L)up.push([FL[k].lvl,seedIcon(k),nm(FL[k])]);for(const k in TR)if(TR[k].lvl>lv.L)up.push([TR[k].lvl,seedIcon(k),nm(TR[k])]);up.sort((a,b)=>a[0]-b[0]);
   if(up.length){h+=`<h3>${esc(t('soonLv'))}</h3>`;up.slice(0,5).forEach(([L,ic,n])=>{h+=`<div class="row">${ic.startsWith('<')?ic:`<span style="font-size:24px">${ic}</span>`}<div class="tx">${esc(n)}<div class="sub">${LOCK}${esc(t('lvlN',{n:L}))}</div></div></div>`})}
   h+=`<h3>${esc(t('titles'))}</h3><div class="chips">${RANKS.map(([L,n])=>`<span class="chip" style="${lv.L>=L?'':'opacity:.45'}">${lv.L>=L?'✅':LOCK} ${esc(nm({n}))} · ${L}</span>`).join('')}</div>`;
@@ -733,7 +753,7 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='dblchest'){if(st.daily.ad)return;b.disabled=true;playAd(()=>{if(st.daily.ad)return;st.daily.ad=true;give({c:40});misUI()})}
   else if(a==='lockd'){sfx.no();toast(t('needQuest'))}
   else if(a==='cm'){syncMain();const m=MAIN[st.main.i];if(m&&st.main.p>=m.n){st.main.i++;st.main.p=0;give(m.rw);misUI()}}
-  else if(a==='cd'||a==='cw'){const L=a==='cd'?st.daily:st.weekly,q=L.list[i];if(q&&!q.c&&q.p>=q.n){q.c=true;give({c:a==='cd'?15:60});misUI()}}
+  else if(a==='cd'||a==='cw'){const L=a==='cd'?st.daily:st.weekly,q=L.list[i];if(q&&!q.c&&q.p>=q.n){q.c=true;give({c:a==='cd'?15:wRw()});misUI()}}
   else if(a==='cdb'||a==='cwb'){const L=a==='cdb'?st.daily:st.weekly;if(!L.b&&L.list.every(q=>q.c)){L.b=true;give(a==='cdb'?{c:40}:st.owned.includes('coroa')?{c:60}:{item:'coroa'});misUI()}}
   else if(a==='hive')buyHive(sheetCtx,k);
   else if(a==='land')buyLand(sheetCtx);
@@ -781,9 +801,9 @@ function treeTap(i){const p=st.trees[i],at=treePos[i].clone().setY(3.4);
     const ts=now();st.trees[i]={t:sel,at:ts,cyc:ts+d.grow*1000*tsv()};syncPlants();
     const g=treeRT[i].g;g.scale.setScalar(.01);tween(.9,k=>g.scale.setScalar(Math.max(.01,elastic(k))));sfx.plant();burst(treePos[i].clone().setY(.4),[0x8a5a33,0x9bdc72],12,2,.08);ev('tree');ui();return}
   const sg=stageT(p);wiggle(treeRT[i]&&treeRT[i].g);
-  if(sg==='fruto'){const d=TR[p.t];st.coins+=d.val;p.cyc=now();syncPlants();sfx.coin();burst(at,[d.fruit,0x58b84c],16,2.5,.1);floatTxt('+'+d.val,at,COIN);ev('fruit');ui()}
+  if(sg==='fruto'){const d=TR[p.t],vv=hasSp('mamangava')?Math.round(d.val*1.5):d.val;st.coins+=vv;p.cyc=now();syncPlants();sfx.coin();burst(at,[d.fruit,0x58b84c],16,2.5,.1);floatTxt('+'+vv,at,COIN);ev('fruit');ui()}
   else if(sg==='flor')sfx.chime();else{sfx.drop();floatTxt(t('growing'),at,SPROUT)}}
-function hiveTap(hi){const h=st.hives[hi],o=hiveRT[hi],d=HT[h.type];squash(o.b,.12);
+function hiveTap(hi){const h=st.hives[hi],o=hiveRT[hi],d=HT[h.type];squash(o.b,.12);if(d.pol){sfx.chime();burst(o.topW,[0xff8fb1,0xffd23f,0x8be37a],14,2.5);toast(t('pol_'+d.sp));return}
   if(h.honey<capOf(h)){sfx.drop();floatTxt(t('of',{a:h.honey,b:capOf(h)}),o.topW,HONEYI);return}
   const nj=jarsOf(h);h.honey=0;addJar(d.sp,nj);sfx.honey();burst(o.topW,[0xffc928,0xf0a020,0xffe08a],18,3,.1);floatTxt(t('jarsPlus',{n:nj}),o.topW,JARS(d.sp));ev('honey');ui()}
 const hivePrice=k=>Math.round(HT[k].p*(1+.25*(st.hives.length-1))/5)*5;
@@ -793,18 +813,19 @@ function buyLand(id){if(st.land[id]||!landOk(id))return;if(!pay(LANDS[id].p))ret
   buildBridge(id,true);camGoal={t:LANDS[id].c.clone().setY(.6),z:1};sfx.fanfare();ev('land_'+id);ui()}
 function landTap(id){if(st.land[id])return;if(!landOk(id)){sfx.no();toast(t('need',{x:landNeed(id)}));return}openLand(id)}
 function openExp(id){if(st.land[id])return;sheetCtx=id;const x=EXP[id];openSheet('land',`<h2>${esc(nm(x))}</h2><p>${esc(t('d_'+id))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('later'))}</button><button class="btn" data-act="bexp" data-k="${id}">${esc(t('buy'))} ${COIN}${x.p}</button></div>`)}
-const SPPRICE={eu:6,jatai:10,mandacaia:9},custMax=()=>{const L=lvlOf(st.xp).L;return L<3?1:L<6?2:3};
+const SPPRICE={eu:6,jatai:10,mandacaia:9,urucu:12,mirim:14},custMax=()=>{const L=lvlOf(st.xp).L;return L<3?1:L<6?2:3};
+const hasSp=k=>st.hives.some(h=>HT[h.type].sp===k);
 const ownedSp=()=>[...new Set(st.hives.map(h=>HT[h.type].sp))].filter(k=>HSP.includes(k));
 const canServe=c=>c.want&&(c.want.sp?st.jt[c.want.sp]>0:st.jars>0);
 function sell(ci){let c=ci!=null?custs[ci]:null;if(!c||c.state!=='wait'){const w=custs.filter(x=>x.state==='wait');c=w.find(canServe)||w[0]}
   if(!c){squash(shop,.06);return}const top=c.g.position.clone().setY(2.3);shop.localToWorld(top);const g=c.g,wt=c.want;
   if(!canServe(c)){sfx.no();floatTxt(t('want',{n:wt.n}),top,JARS(wt.sp||'eu'));tween(.5,k=>g.rotation.y=-.5+Math.sin(k*Math.PI*4)*(1-k)*.5);if(wt.sp&&!ownedSp().includes(wt.sp))toast(t('needSp',{x:nm(SP[wt.sp])}));return}
-  let n=0,pay=0,nat=0;if(wt.sp){n=Math.min(wt.n,st.jt[wt.sp]);st.jt[wt.sp]-=n;pay=n*SPPRICE[wt.sp];if(wt.sp!=='eu')nat=n}else{let left=wt.n;for(const k of['eu','mandacaia','jatai']){const q=Math.min(left,st.jt[k]);st.jt[k]-=q;left-=q;n+=q;pay+=q*(k==='eu'?JARP:SPPRICE[k]);if(k!=='eu')nat+=q}}
+  let n=0,pay=0,nat=0;if(wt.sp){n=Math.min(wt.n,st.jt[wt.sp]);st.jt[wt.sp]-=n;pay=n*SPPRICE[wt.sp];if(wt.sp!=='eu')nat=n}else{let left=wt.n;for(const k of['eu','mandacaia','jatai','urucu','mirim']){const q=Math.min(left,st.jt[k]);st.jt[k]-=q;left-=q;n+=q;pay+=q*(k==='eu'?JARP:SPPRICE[k]);if(k!=='eu')nat+=q}}
   syncJars();st.coins+=pay;sfx.coin();sfx.giggle();burst(top,[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],24,3.5,.08);floatTxt('+'+pay,top,COIN);
   custLeave(c);ev('sell',n);ev('customer');if(nat)ev('special',nat);ui()}
 function custLeave(c,sad){c.state='leave';const g=c.g;tween(.6,k=>{g.position.y=sad?0:Math.sin(k*Math.PI)*.8;g.rotation.y=-.5+k*Math.PI*(sad?1:2)},()=>{const a=g.position.clone();tween(1,k=>{g.position.lerpVectors(a,CSTART,k);g.position.y=Math.abs(Math.sin(k*Math.PI*4))*.35},()=>{shop.remove(g);c.g=null;c.want=null;c.state='none'})})}
 function newWant(){const L=lvlOf(st.xp).L,own=ownedSp(),r=Math.random();
-  if(L>=4&&r<.12&&!custs.some(c=>c.state!=='none'&&c.want&&c.want.sp)){const no=HSP.filter(k=>!own.includes(k));if(no.length)return {sp:no[Math.floor(Math.random()*no.length)],n:1+Math.floor(Math.random()*2),dream:1}}
+  if(L>=4&&r<.12&&!custs.some(c=>c.state!=='none'&&c.want&&c.want.sp)){const no=HSP.filter(k=>!own.includes(k)&&Object.keys(HT).some(h=>HT[h].sp===k&&(unl(h)||(lvlReq(h)||99)<=L+2)));if(no.length)return {sp:no[Math.floor(Math.random()*no.length)],n:1+Math.floor(Math.random()*2),dream:1}}
   const nat=own.filter(k=>k!=='eu'),spec=custs.some(c=>c.state!=='none'&&c.want&&c.want.sp);if(!spec&&L>=2&&r<(nat.length?.4:.2)){const pool=nat.length?nat:own;const sp=pool[Math.floor(Math.random()*pool.length)];return {sp,n:1+Math.floor(Math.random()*Math.min(4,1+L/4))}}
   return {sp:null,n:1+Math.floor(Math.random()*Math.min(8,2+L/2))}}
 function newCust(){const i=custs.findIndex(c=>c.state==='none');if(i<0)return;const c=custs[i],g=makeCust(Math.random()<.5?'urso':'coelho');g.userData.ci=i;g.position.copy(CSTART);g.rotation.y=-.5;shop.add(g);c.g=g;c.want=newWant();c.state='come';c.t=0;const to=CSLOT[i];
@@ -812,17 +833,17 @@ function newCust(){const i=custs.findIndex(c=>c.state==='none');if(i<0)return;co
 function custTick(dt){custT+=dt;const busy=custs.filter(c=>c.state!=='none').length;if((st.cust1||st.jars>0)&&busy<custMax()&&custT>2.5&&!custs.some(c=>c.state==='come')){custT=0;newCust()}
   for(const c of custs)if(c.state==='wait'&&c.want.sp){c.t+=dt;if(c.t>60&&st.jt[c.want.sp]<1){floatTxt(t('byeLater'),c.g.position.clone().setY(2.3).applyMatrix4(shop.matrixWorld),null);custLeave(c,1)}}}
 function custUI(show){for(const c of custs){if(show&&c.g&&c.state==='wait'){const k=(c.want.sp||'any')+c.want.n;if(c.el.dataset.w!==k){c.el.dataset.w=k;c.el.innerHTML=JARS(c.want.sp||'eu')+'× '+c.want.n+(c.want.sp?`<small style="font-size:12px;margin-left:2px">${esc(nm(SP[c.want.sp]))}</small>`:'')}
-    const q=place(c.el,shop.localToWorld(tmp.copy(c.g.position).setY(2.25)));c.el.style.display='';occ.push([q[0],q[1],90,34])}else c.el.style.display='none'}}
+    const q=place(c.el,shop.localToWorld(tmp.copy(c.g.position).setY(2.25+custs.indexOf(c)*.6)));c.el.style.display='';occ.push([q[0],q[1],90,34])}else c.el.style.display='none'}}
 
 /* ---------- abelhas: comportamento ---------- */
 const NEC={};
-function necOf(k,i){const key=k+i;const max=k==='f'?FL[st.plots[i].t].nec:5;let o=NEC[key];if(!o||o.t0!==(k==='f'?st.plots[i].at:st.trees[i].cyc))o=NEC[key]={n:max,max,last:now(),t0:k==='f'?st.plots[i].at:st.trees[i].cyc};return o}
+function necOf(k,i){const key=k+i;const max=k==='f'?FL[st.plots[i].t].nec+(hasSp('orquidea')?1:0):5;let o=NEC[key];if(!o||o.t0!==(k==='f'?st.plots[i].at:st.trees[i].cyc))o=NEC[key]={n:max,max,last:now(),t0:k==='f'?st.plots[i].at:st.trees[i].cyc};return o}
 function necTick(){const T=now();for(const k in NEC){const o=NEC[k];if(o.n>=o.max){o.last=T;continue}if(T-o.last>=REG*1000*tsv()){o.n++;o.last=T}}}
 function targets(){const o=[];st.plots.forEach((p,i)=>{if(p&&(!plotLand[i]||st.land[plotLand[i]])&&stageF(p)===3&&necOf('f',i).n>0)o.push(['f',i])});st.trees.forEach((p,i)=>{if(p&&stageT(p)==='flor'&&necOf('t',i).n>0)o.push(['t',i])});return o}
 function tgPos(b){const[k,i]=b.tg;return k==='f'?plotPos[i].clone().setY(FL[st.plots[i].t].h+.55):treePos[i].clone().add(b.off)}
 const tgOk=b=>{if(!b.tg)return false;const[k,i]=b.tg;return k==='f'?!!st.plots[i]&&stageF(st.plots[i])===3:!!st.trees[i]&&stageT(st.trees[i])==='flor'};
 function flyTo(b,to,state){b.from.copy(b.g.position);b.to.copy(to);b.ctrl.copy(b.from).lerp(to,.5);b.ctrl.y+=rnd(1.2,2.4);b.ctrl.x+=rnd(-1.5,1.5);b.ctrl.z+=rnd(-1.5,1.5);b.t=0;b.dur=Math.max(1.2,b.from.distanceTo(to)/(b.speed*(now()<(st.turbo||0)?2:1)));b.state=state}
-function decide(b){const h=st.hives[b.hi],tg=targets();if(h.honey>=capOf(h)||!tg.length){b.state='idle';return}
+function decide(b){const h=st.hives[b.hi],tg=targets();if((h.honey>=capOf(h)&&!HT[h.type].pol)||!tg.length){b.state='idle';return}
   b.tg=tg[Math.floor(Math.random()*tg.length)];const p=FIB[Math.floor(Math.random()*12)];b.off.set(p.x*1.4,2.3+p.y*1.1,p.z*1.4);flyTo(b,tgPos(b),'toFlower')}
 const bz=(a,c,d,k,o)=>{const u=1-k;return o.set(u*u*a.x+2*u*k*c.x+k*k*d.x,u*u*a.y+2*u*k*c.y+k*k*d.y,u*u*a.z+2*u*k*c.z+k*k*d.z)};
 const tmp=new V3(),ahead=new V3();
@@ -831,8 +852,8 @@ function updBee(b,dt,time){const home=hiveRT[b.hi].home;
   if(b.spin>0){b.spin=Math.max(0,b.spin-dt*1.4);b.inner.rotation.z=b.spin>0?(1-b.spin)*Math.PI*2:0}
   b.inner.position.y=Math.sin(time*4+b.ang)*.08;
   if(b.state==='toFlower'||b.state==='toHome'){b.t=Math.min(1,b.t+dt/b.dur);const e=b.t*b.t*(3-2*b.t);bz(b.from,b.ctrl,b.to,e,b.g.position);bz(b.from,b.ctrl,b.to,Math.min(1,e+.03),ahead);if(e<.97)b.g.lookAt(ahead);
-    if(b.t>=1){if(b.state==='toFlower'){if(!tgOk(b)){decide(b);return}const nc=necOf(b.tg[0],b.tg[1]);if(nc.n<1){decide(b);return}nc.n--;b.state='atFlower';b.wait=rnd(.9,1.4);const[k,i]=b.tg;wiggle(k==='f'?plantRT[i]&&plantRT[i].g:treeRT[i]&&treeRT[i].g);burst(b.g.position.clone(),[0xffe36b,0xffffff],6,1,.05)}
-      else{const h=st.hives[b.hi];h.honey=Math.min(capOf(h),h.honey+b.carry);b.carry=0;b.bag.visible=false;sfx.pop();squash(hiveRT[b.hi].b,.05);save();b.state='rest';b.wait=2.5}}}
+    if(b.t>=1){if(b.state==='toFlower'){if(!tgOk(b)){decide(b);return}const nc=necOf(b.tg[0],b.tg[1]),pol=HT[st.hives[b.hi].type].pol;if(nc.n<1&&!pol){decide(b);return}if(!pol)nc.n--;b.state='atFlower';b.wait=rnd(.9,1.4);const[k,i]=b.tg;wiggle(k==='f'?plantRT[i]&&plantRT[i].g:treeRT[i]&&treeRT[i].g);burst(b.g.position.clone(),[0xffe36b,0xffffff],6,1,.05)}
+      else{const h=st.hives[b.hi];if(!HT[h.type].pol)h.honey=Math.min(capOf(h),h.honey+b.carry);b.carry=0;b.bag.visible=false;sfx.pop();squash(hiveRT[b.hi].b,.05);save();b.state='rest';b.wait=2.5}}}
   else if(b.state==='atFlower'){if(!tgOk(b)){decide(b);return}b.wait-=dt;const c=tgPos(b);b.g.position.set(c.x+Math.cos(time*3+b.ang)*.25,c.y,c.z+Math.sin(time*3+b.ang)*.25);
     if(b.wait<=0){b.carry=b.tg[0]==='f'?FL[st.plots[b.tg[1]].t].pollen:2;b.bag.visible=true;flyTo(b,home,'toHome')}}
   else if(b.state==='rest'){b.wait-=dt;if(b.wait<=0)decide(b)}
@@ -887,7 +908,7 @@ $('#sheet').addEventListener('input',e=>{const k=e.target.dataset&&e.target.data
 $('#rst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=t('sure');return}try{localStorage.removeItem(KEY);localStorage.removeItem('colmeia-feliz-proto-v1')}catch(_){}location.reload()});
 
 /* ---------- início ---------- */
-function offGain(){let n=0;if(!st.seen)return 0;const el=(now()-st.seen)/1000;for(const h of st.hives){const half=capOf(h);if(h.honey<half){const a=Math.min(half-h.honey,Math.floor(el/(30*tsv())));h.honey+=a;n+=a}}return n}
+function offGain(){let n=0;if(!st.seen)return 0;const el=(now()-st.seen)/1000;for(const h of st.hives){const half=capOf(h);if(!HT[h.type].pol&&h.honey<half){const a=Math.min(half-h.honey,Math.floor(el/(30*tsv())));h.honey+=a;n+=a}}return n}
 let offAdd=offGain();
 function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.replace('<svg','<svg style="width:28px;height:28px;vertical-align:-7px"')} ${esc(t('offline',{n}))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('done'))}</button>${adsToday().n<3?`<button class="btn" data-act="dblaway" data-k="${n}">▶ ${esc(t('dbl'))}</button>`:''}</div>`)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(AC)AC.suspend().catch(()=>{});return}if(AC)AC.resume().catch(()=>{});if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
@@ -908,8 +929,8 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   plantRT.forEach((r,i)=>{if(r)r.g.rotation.z=Math.sin(time*1.5+i)*.04});
   if(started)custTick(dt);decoTick(time);
   const show=started&&!sheetKind;occ=[];
-  st.hives.forEach((h,i)=>{const o=hiveRT[i],cap=capOf(h),full=h.honey>=cap;o.b.rotation.z=full?Math.sin(time*6)*.02:0;o.drips.forEach(d=>d.visible=full);
-    const s=full?'f':'b'+h.honey;if(o.st!==s){o.st=s;o.el.innerHTML=full?`<div class="badge">${esc(t('full'))}</div>`:`<div class="hm"><i style="width:${h.honey/cap*100}%"></i></div>`}
+  st.hives.forEach((h,i)=>{const o=hiveRT[i],cap=capOf(h),full=!HT[h.type].pol&&h.honey>=cap;o.b.rotation.z=full?Math.sin(time*6)*.02:0;o.drips.forEach(d=>d.visible=full);
+    const s=HT[h.type].pol?'p':full?'f':'b'+h.honey;if(o.st!==s){o.st=s;o.el.innerHTML=s==='p'?`<div class="badge" style="background:#ff8fb1">🌸 ${esc(t('polB'))}</div>`:full?`<div class="badge">${esc(t('full'))}</div>`:`<div class="hm"><i style="width:${h.honey/cap*100}%"></i></div>`}
     o.el.style.display=show?'':'none';if(show){const q=place(o.el,o.topW);occ.push([q[0],q[1],60,26])}});
   custUI(show);
   treeLbl.forEach((e,i)=>{const v=show&&TR[sel]&&!st.trees[i]&&(!treeLand[i]||st.land[treeLand[i]]);if(!v)e.style.display='none';else placeC(e,tmp.copy(treePos[i]).setY(1.2),40,40)});
