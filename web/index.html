@@ -204,6 +204,11 @@ const T={
  shop:['Loja','Shop','Tienda'],inv:['Meus recursos','My stuff','Mis recursos'],beesT:['Abelhas','Bees','Abejas'],
  noCoins:['Faltam moedas','Not enough coins','Faltan monedas'],
  jarsPlus:['+{n} potes','+{n} jars','+{n} frascos'],seedsPlus:['+{n} sementes','+{n} seeds','+{n} semillas'],
+ tup:['Melhorias','Upgrades','Mejoras'],tdeco:['Enfeites','Decor','Adornos'],upIntro:['Melhore suas colmeias: cada estrela dá mais potes por colheita.','Upgrade your hives: each star gives more jars per harvest.','Mejora tus colmenas: cada estrella da más frascos por cosecha.'],perHarvest:['potes por colheita','jars per harvest','frascos por cosecha'],maxLv:['Máximo!','Max!','¡Máximo!'],
+ decoIntro:['Enfeite a Ilha da Praça! Novos enfeites aparecem quando você sobe de nível.','Decorate Plaza Island! New decorations appear as you level up.','¡Decora la Isla de la Plaza! Aparecen adornos nuevos al subir de nivel.'],needPraca:['Primeiro compre a Ilha da Praça','First buy Plaza Island','Primero compra la Isla de la Plaza'],decoN:['{n} enfeites','{n} decorations','{n} adornos'],
+ d_praca:['Lugar para enfeites','A place for decorations','Lugar para adornos'],bigT:['Encomenda grande','Big order','Pedido grande'],bigTxt:['O mercado da cidade quer muito mel! Faltam {h} h.','The town market wants lots of honey! {h} h left.','¡El mercado del pueblo quiere mucha miel! Quedan {h} h.'],
+ deliver:['Entregar','Deliver','Entregar'],reward:['Prêmio','Reward','Premio'],bigNone:['Você não tem esse mel agora','You don\'t have that honey right now','No tienes esa miel ahora'],bigPart:['Entregou {n} potes!','Delivered {n} jars!','¡Entregaste {n} frascos!'],bigDone:['Encomenda completa! +{n} e um troféu!','Order complete! +{n} and a trophy!','¡Pedido completo! +{n} y un trofeo!'],bigWait:['Encomenda entregue! Logo chega outra.','Order delivered! Another one is coming soon.','¡Pedido entregado! Pronto llega otro.'],
+ m_upgrade:['Melhore colmeias {n} vez(es)','Upgrade hives {n} time(s)','Mejora colmenas {n} vez(es)'],m_deco:['Tenha {n} enfeite(s)','Own {n} decoration(s)','Ten {n} adorno(s)'],m_big:['Complete {n} encomenda(s) grande(s)','Complete {n} big order(s)','Completa {n} pedido(s) grande(s)'],m_special:['Venda {n} potes de mel especial','Sell {n} special honey jars','Vende {n} frascos de miel especial'],m_land_praca:['Compre a Ilha da Praça','Buy Plaza Island','Compra la Isla de la Plaza'],
  want:['Quero {n}!','I want {n}!','¡Quiero {n}!'],honeyOf:['Mel de {x}','{x} honey','Miel de {x}'],byeLater:['Volto depois!','See you later!','¡Vuelvo luego!'],
  needSp:['Esse cliente quer mel de {x}. Consiga uma caixa dessa abelha!','This customer wants {x} honey. Get a box of that bee!','Este cliente quiere miel de {x}. ¡Consigue una caja de esa abeja!'],
  giftD:['Vídeo do dia: ganhe potes de mel','Video of the day: get honey jars','Video del día: gana frascos de miel'],giftD2:['Mais um vídeo: mais potes e pontos','One more video: more jars and points','Otro video: más frascos y puntos'],full:['Cheia!','Full!','¡Llena!'],
@@ -282,7 +287,12 @@ const LANDS={
  jardim:{n:['Ilha das Flores','Flower Island','Isla de las Flores'],c:new V3(-3,0,-19),r:6.5,p:250},
  prado:{n:['Ilha do Prado','Meadow Island','Isla de la Pradera'],c:new V3(-20,0,-3),r:7.5,p:400,lvl:6},
  meliponario:{n:['Ilha das Nativas','Native Bee Island','Isla de las Nativas'],c:new V3(3,0,20),r:6.5,p:600,lvl:9},
- frutas:{n:['Ilha das Frutas','Fruit Island','Isla de las Frutas'],c:new V3(15,0,-22),r:6.5,p:800,lvl:12}};
+ frutas:{n:['Ilha das Frutas','Fruit Island','Isla de las Frutas'],c:new V3(15,0,-22),r:6.5,p:800,lvl:12},
+ praca:{n:['Ilha da Praça','Plaza Island','Isla de la Plaza'],c:new V3(-17,0,17),r:6.5,p:500,lvl:8}};
+const DECO={banco:{n:['Banquinho','Little bench','Banquito'],p:150,lvl:8,at:0},casinha:{n:['Casinha de passarinho','Birdhouse','Casita de pájaros'],p:300,lvl:9,at:1},balanco:{n:['Balanço','Swing','Columpio'],p:350,lvl:10,at:2},
+ postes:{n:['Postes de luz','Lamp posts','Farolas'],p:450,lvl:11,at:3},arco:{n:['Arco de flores','Flower arch','Arco de flores'],p:600,lvl:12,at:4},estatua:{n:['Estátua de abelha','Bee statue','Estatua de abeja'],p:900,lvl:13,at:5},
+ chafariz:{n:['Chafariz','Fountain','Fuente'],p:1300,lvl:14,at:8},moinho:{n:['Moinho de vento','Windmill','Molino de viento'],p:1800,lvl:16,at:6},balao:{n:['Balão de ar quente','Hot air balloon','Globo aerostático'],p:2500,lvl:18,at:7},arcoiris:{n:['Arco-íris','Rainbow','Arcoíris'],p:4000,lvl:20,at:9}};
+const UPP=[1.5,3,6],capOf=h=>HT[h.type].cap+2*(h.lv|0),jarsOf=h=>HT[h.type].jars+(h.lv|0),upPrice=h=>Math.round(HT[h.type].p*UPP[h.lv|0]/5)*5;
 const EXP={campo:{n:['Mais 3 canteiros','3 more flower beds','3 canteros más'],p:80,at:new V3(-2.1,0,4.8)},pomar:{n:['Espaço para mais 1 árvore','Room for 1 more tree','Espacio para 1 árbol más'],p:120,at:new V3(6.4,0,-1.2)}};
 const SKIN=[0xffdcbf,0xedb98f,0xc98d5e,0x8a573a],HAIR=[0x5a3a1e,0x1f1a17,0xe8b84a,0xc0532d];
 const W={
@@ -300,9 +310,11 @@ const W={
 const MAIN=[
  {ev:'plant',n:3,rw:{c:10}},{ev:'honey',n:1,rw:{u:'girassol',u2:'laranjeira'}},{ev:'sell',n:3,rw:{c:10,u:'land_apiario'}},
  {ev:'land_apiario',own:'land_apiario',n:1,rw:{u:'nativa'}},{ev:'hive',own:'hive',n:1,rw:{u:'lavanda'}},{ev:'seed',n:3,rw:{u:'land_jardim'}},
- {ev:'land_jardim',own:'land_jardim',n:1,rw:{u:'macieira'}},{ev:'tree',own:'tree',n:1,rw:{u:'colorida',c:15}},{ev:'fruit',n:3,rw:{u:'mandacaia'}},{ev:'hive',own:'hive',n:3,rw:{c:80,item:'veu_am'}}];
-const RANKS=[[1,['Semente','Seed','Semilla']],[3,['Broto','Sprout','Brote']],[5,['Flor','Flower','Flor']],[8,['Colmeia','Hive','Colmena']],[12,['Favo de Ouro','Golden Comb','Panal de Oro']],[16,['Lenda do Mel','Honey Legend','Leyenda de la Miel']]];
-const XP={gift:20,special:3,plant:2,honey:5,sell:2,seed:2,tree:5,fruit:3,hive:10,land_apiario:20,land_jardim:20,customer:2,bee:1};
+ {ev:'land_jardim',own:'land_jardim',n:1,rw:{u:'macieira'}},{ev:'tree',own:'tree',n:1,rw:{u:'colorida',c:15}},{ev:'fruit',n:3,rw:{u:'mandacaia'}},{ev:'hive',own:'hive',n:3,rw:{c:80,item:'veu_am'}},
+ {ev:'upgrade',own:'upg',n:1,rw:{c:50}},{ev:'land_praca',own:'land_praca',n:1,rw:{c:100}},{ev:'deco',own:'deco',n:1,rw:{c:80}},{ev:'big',n:1,rw:{c:150}},
+ {ev:'special',n:10,rw:{c:150}},{ev:'upgrade',own:'upg',n:5,rw:{c:200}},{ev:'deco',own:'deco',n:4,rw:{c:300}},{ev:'big',n:3,rw:{c:500}}];
+const RANKS=[[1,['Semente','Seed','Semilla']],[3,['Broto','Sprout','Brote']],[5,['Flor','Flower','Flor']],[8,['Colmeia','Hive','Colmena']],[12,['Favo de Ouro','Golden Comb','Panal de Oro']],[16,['Lenda do Mel','Honey Legend','Leyenda de la Miel']],[20,['Estrela do Mel','Honey Star','Estrella de la Miel']]];
+const XP={upgrade:15,deco:20,big:40,land_praca:20,gift:20,special:3,plant:2,honey:5,sell:2,seed:2,tree:5,fruit:3,hive:10,land_apiario:20,land_jardim:20,customer:2,bee:1};
 const need=L=>40+L*40;
 function lvlOf(x){let L=1;while(x>=need(L)){x-=need(L);L++}return{L,x,n:need(L)}}
 const rankOf=L=>{let r=RANKS[0][1];for(const[q,n]of RANKS)if(L>=q)r=n;return{n:r}};
@@ -316,10 +328,11 @@ const KEY='colmeia-feliz-v2',now=()=>Date.now(),JARP=5,REG=15; const tsv=()=>st.
 const DEF=()=>({lang:LG.includes((navigator.language||'pt').slice(0,2))?(navigator.language||'pt').slice(0,2):'pt',coins:20,jars:0,seeds:{},plots:Array(27).fill(null),trees:Array(11).fill(null),
  hives:[{s:-1,type:'madeira',honey:0}],land:{apiario:false,jardim:false,campo:false,pomar:false,prado:false,meliponario:false,frutas:false},unl:['margarida','madeira'],
  xp:0,look:{char:'humano',skin:0,hair:0,hat:'veu',suit:'apic_branco',gloves:'couro',acc:'nenhum'},owned:['veu','apic_branco','couro','nenhum','humano'],
- main:{i:0,p:0},daily:{key:'',list:[],b:false},weekly:{key:'',list:[],b:false},jt:{eu:0,jatai:0,mandacaia:0}});
+ main:{i:0,p:0},daily:{key:'',list:[],b:false},weekly:{key:'',list:[],b:false},jt:{eu:0,jatai:0,mandacaia:0},deco:[],big:null,trophy:0});
 st=DEF();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.plots))st=Object.assign(DEF(),s);
   else{const o=JSON.parse(localStorage.getItem('colmeia-feliz-proto-v1'));if(o&&Array.isArray(o.plots)){st.coins=o.coins|0;st.jars=o.jars|0;st.hives[0].honey=o.honey|0;o.plots.forEach((p,i)=>{if(p&&FL[p])st.plots[i]={t:p,at:now()-FL[p].grow*1000}})}}}catch(e){}
+if(!Array.isArray(st.deco))st.deco=[];st.trophy=st.trophy|0;
 if(!st.jt||typeof st.jt!=='object')st.jt={eu:st.jars|0,jatai:0,mandacaia:0};for(const k of['eu','jatai','mandacaia'])st.jt[k]=st.jt[k]|0;
 const HSP=['eu','jatai','mandacaia'],syncJars=()=>{st.jars=HSP.reduce((a,k)=>a+st.jt[k],0)};syncJars();
 function addJar(sp,n){st.cust1=1;st.jt[HSP.includes(sp)?sp:'eu']+=n;syncJars()}
@@ -380,7 +393,7 @@ for(const id in LANDS){const L=LANDS[id],g=island(L.c,L.r);g.userData={kind:'lan
   for(let i=0;i<16;i++){const a=rnd(0,6.28),d=rnd(0,L.r*.8);ov.add(mesh(SPH,M(i%2?0x3f8f3a:0x4fa845),Math.cos(a)*d,.3,Math.sin(a)*d,rnd(.6,1),rnd(.5,.8),rnd(.6,1)))}
   ov.add(mesh(CYL,M(0x8a5a33),0,1,L.r*.55,.08,2,.08));ov.add(mesh(BOX,M(0xc98b4f),0,1.8,L.r*.55,1.4,.8,.1));
   const deco=new THREE.Group();g.add(deco);
-  if(id==='apiario'){bush(deco,-4.5,-2.5,0xb58ae6);bush(deco,4.6,-2.2,0xb58ae6);bush(deco,-4,3.4,0xffd23f);decoTree(deco,0,-5,.9)}else if(id==='jardim'){bush(deco,4.8,2.5);bush(deco,-4.9,2.4,0xffffff);decoTree(deco,5,-4,.8)}else if(id==='prado'){bush(deco,-5.2,3.6,0xffd23f);bush(deco,5,3.8,0xffffff);decoTree(deco,-4.6,-4.4,.9);decoTree(deco,4.8,-4.2,.8)}else if(id==='meliponario'){bush(deco,-4.2,-2.5,0xffd84a);bush(deco,4.2,-2.6,0xff8fb1);decoTree(deco,0,-4.6,1);decoTree(deco,-4.5,2.6,.8)}else{bush(deco,-4.6,-3.6,0xff9a1f);decoTree(deco,4.6,1.4,.7)}
+  if(id==='apiario'){bush(deco,-4.5,-2.5,0xb58ae6);bush(deco,4.6,-2.2,0xb58ae6);bush(deco,-4,3.4,0xffd23f);decoTree(deco,0,-5,.9)}else if(id==='jardim'){bush(deco,4.8,2.5);bush(deco,-4.9,2.4,0xffffff);decoTree(deco,5,-4,.8)}else if(id==='prado'){bush(deco,-5.2,3.6,0xffd23f);bush(deco,5,3.8,0xffffff);decoTree(deco,-4.6,-4.4,.9);decoTree(deco,4.8,-4.2,.8)}else if(id==='meliponario'){bush(deco,-4.2,-2.5,0xffd84a);bush(deco,4.2,-2.6,0xff8fb1);decoTree(deco,0,-4.6,1);decoTree(deco,-4.5,2.6,.8)}else if(id==='praca'){bush(deco,-5.3,-2.8,0xff8fb1);bush(deco,5.3,-2.6,0xffd23f);bush(deco,0,5.5,0xffffff)}else{bush(deco,-4.6,-3.6,0xff9a1f);decoTree(deco,4.6,1.4,.7)}
   const lab=document.createElement('div');lab.className='lb sign';lab.addEventListener('click',()=>{ac();pinTap('l'+id,()=>landTap(id))});$('#labels').appendChild(lab);
   landRT[id]={g,ov,deco,lab,bridge:null}}
 function buildBridge(id,anim){const L=LANDS[id],dir=L.c.clone().setY(0).normalize(),a=dir.clone().multiplyScalar(8.5),b=L.c.clone().sub(dir.clone().multiplyScalar(L.r-.5)),len=a.distanceTo(b);
@@ -392,6 +405,40 @@ function buildBridge(id,anim){const L=LANDS[id],dir=L.c.clone().setY(0).normaliz
 // placas de expansão no sítio
 const expRT={};for(const id in EXP){const g=new THREE.Group();g.position.copy(EXP[id].at);g.add(mesh(CYL,M(0x8a5a33),0,.6,0,.07,1.2,.07));g.add(mesh(BOX,M(0xc98b4f),0,1.15,0,1.1,.55,.08));S.add(g);
   const el=document.createElement('div');el.className='lb sign';el.addEventListener('click',()=>{ac();pinTap('e'+id,()=>openExp(id))});$('#labels').appendChild(el);expRT[id]={g,el}}
+
+// decorações da praça
+const DSLOT=[...Array(8)].map((_,k)=>{const a=k/8*Math.PI*2+.2;return new V3(Math.cos(a)*3.7,0,Math.sin(a)*3.7)});DSLOT.push(new V3(0,0,0),new V3(0,0,-4.6));
+function buildDeco(k){const g=new THREE.Group(),W1=0xc98b4f,W2=0x8a5a33;
+  if(k==='banco'){g.add(mesh(BOX,M(W1),0,.5,0,1.6,.12,.55));g.add(mesh(BOX,M(W1),0,.9,-.25,1.6,.4,.1));for(const x of[-.65,.65])g.add(mesh(BOX,M(W2),x,.25,0,.1,.5,.5))}
+  else if(k==='casinha'){g.add(mesh(CYL,M(W2),0,.9,0,.07,1.8,.07));g.add(mesh(BOX,M(0xff9fbf),0,2,0,.6,.55,.55));const r=mesh(new THREE.ConeGeometry(.5,.4,4),M(0x5ec8ff),0,2.48,0);r.rotation.y=Math.PI/4;g.add(r);g.add(mesh(SPH,M(0x3b2412),0,2.02,.28,.1,.1,.03))}
+  else if(k==='balanco'){for(const x of[-.8,.8]){const p=mesh(CYL,M(W2),x,1,0,.07,2,.07);g.add(p)}g.add(mesh(CYL,M(W2),0,2,0,.06,1.7,.06).rotateZ(Math.PI/2));const sw=new THREE.Group();sw.position.y=2;sw.add(mesh(CYL,M(0xe8d2a0),-.25,-.6,0,.015,1.2,.015));sw.add(mesh(CYL,M(0xe8d2a0),.25,-.6,0,.015,1.2,.015));sw.add(mesh(BOX,M(0xff6f61),0,-1.2,0,.65,.08,.3));g.add(sw);g.userData.swing=sw}
+  else if(k==='postes'){for(const x of[-.7,.7]){g.add(mesh(CYL,M(0x3b4a5a),x,1,0,.06,2,.06));g.add(mesh(SPH,M(0xfff1a8,{emissive:0xffd45c,emissiveIntensity:.8}),x,2.1,0,.2))}}
+  else if(k==='arco'){const a=mesh(new THREE.TorusGeometry(1,.12,8,24,Math.PI),M(0x58b84c),0,0,0);g.add(a);for(let i=0;i<9;i++){const q=i/8*Math.PI;g.add(mesh(SPH,M([0xff8fb1,0xffd23f,0xffffff][i%3]),Math.cos(q),Math.sin(q),.05,.14))}}
+  else if(k==='estatua'){g.add(mesh(BOX,M(0xd8d2c8),0,.35,0,.9,.7,.9));g.add(mesh(SPH,M(0xffd23f,{metalness:.5,roughness:.3}),0,1.15,0,.42,.36,.52));for(const z of[-.15,.15])g.add(mesh(SPH,M(0x3b2412),0,1.15,z,.43,.37,.06));for(const x of[-1,1])g.add(mesh(SPH,M(0xffffff,{transparent:true,opacity:.8}),x*.32,1.5,-.1,.28,.08,.18))}
+  else if(k==='chafariz'){g.add(mesh(CYL,M(0xd8d2c8),0,.25,0,1.3,.5,1.3));g.add(mesh(CYL,M(0x6cc6ff,{roughness:.1}),0,.47,0,1.15,.06,1.15));g.add(mesh(CYL,M(0xd8d2c8),0,.9,0,.18,.9,.18));g.add(mesh(CYL,M(0xd8d2c8),0,1.35,0,.55,.15,.55));const w=mesh(SPH,M(0x9be0ff,{transparent:true,opacity:.7}),0,1.6,0,.25,.35,.25);g.add(w);g.userData.water=w}
+  else if(k==='moinho'){g.add(mesh(CYL,M(0xf2e6d0),0,1.2,0,.6,2.4,.6));const r=mesh(new THREE.ConeGeometry(.75,.7,16),M(0xd9774a),0,2.75,0);g.add(r);const bl=new THREE.Group();bl.position.set(0,2.2,.65);for(let i=0;i<4;i++){const b=mesh(BOX,M(0xfff8e6),0,.7,0,.25,1.4,.04);const h=new THREE.Group();h.rotation.z=i*Math.PI/2;h.add(b);bl.add(h)}g.add(bl);g.userData.blades=bl}
+  else if(k==='balao'){const b=new THREE.Group();b.position.y=4;b.add(mesh(SPH,M(0xff6f61),0,1,0,1,1.15,1));for(let i=0;i<6;i++){const s=mesh(SPH,M(0xffd23f),0,1,0,1.01,1.16,.18);s.rotation.y=i/6*Math.PI;b.add(s)}b.add(mesh(BOX,M(W1),0,-.55,0,.6,.4,.6));for(const x of[-.25,.25])for(const z of[-.25,.25])b.add(mesh(CYL,M(0xe8d2a0),x,-.1,z,.01,.6,.01));g.add(b);g.userData.float=b}
+  else if(k==='arcoiris'){[0xff6f61,0xff9a1f,0xffd23f,0x8be37a,0x5ec8ff,0xc79bff].forEach((c,i)=>g.add(mesh(new THREE.TorusGeometry(4.2-i*.22,.12,8,40,Math.PI),M(c),0,0,0)))}
+  return g}
+const decoRT={};function placeDeco(k,anim){if(decoRT[k])return;const g=buildDeco(k),c=LANDS.praca.c;g.position.copy(c).add(DSLOT[DECO[k].at]);g.lookAt(c.x,0,c.z);if(k==='arcoiris'){g.position.copy(c).add(DSLOT[9]);g.rotation.set(0,0,0)}if(k==='balao'){g.rotation.set(0,0,0)}S.add(g);decoRT[k]=g;
+  if(anim){g.scale.setScalar(.01);tween(.9,q=>g.scale.setScalar(Math.max(.01,elastic(q))));burst(g.position.clone().setY(1.5),[0xff6f61,0xffd23f,0x8be37a,0x5ec8ff],30,4)}}
+function decoTick(time){for(const k in decoRT){const u=decoRT[k].userData;if(u.swing)u.swing.rotation.x=Math.sin(time*2)*.35;if(u.blades)u.blades.rotation.z=time*.8;if(u.float)u.float.position.y=4+Math.sin(time*.8)*.3;if(u.water)u.water.scale.y=.3+Math.abs(Math.sin(time*3))*.15}}
+function buyDeco(k){const d=DECO[k];if(!d||st.deco.includes(k))return;if(!st.land.praca){sfx.no();toast(t('needPraca'));return}if(lvlOf(st.xp).L<d.lvl){sfx.no();toast(t('need',{x:t('lvlN',{n:d.lvl})}));return}if(!pay(d.p))return;
+  st.deco.push(k);closeSheet();placeDeco(k,true);camGoal={t:LANDS.praca.c.clone().setY(.6),z:1.1};sfx.fanfare();ev('deco');ui()}
+function upHive(hi){const h=st.hives[hi];if(!h||(h.lv|0)>=3)return;if(!pay(upPrice(h)))return;h.lv=(h.lv|0)+1;hiveLvVis(hi);const o=hiveRT[hi];squash(o.b,.2);burst(o.topW,[0xffd23f,0xffffff],24,3);camGoal={t:o.g.position.clone().setY(.6),z:1.3};closeSheet();sfx.fanfare();ev('upgrade');ui()}
+// encomendas grandes
+const BIGH=24*3600e3;
+function bigCheck(){const L=lvlOf(st.xp).L;if(L<5)return;const T=now();if(st.big&&st.big.until>T)return;if(st.big&&!st.big.done&&st.big.until<=T)st.big=null;if(st.big&&st.big.done&&T<st.big.next)return;
+  const own=ownedSp(),want={},tot=Math.round(12+L*1.5);own.forEach((k,i)=>{want[k]=Math.max(2,Math.round(tot*(k==='eu'?.5:.5/(own.length-1||1))*(own.length===1?2:1)))});
+  const val=Object.keys(want).reduce((a,k)=>a+want[k]*SPPRICE[k],0);st.big={want,got:{},until:T+BIGH/(6/tsv()),c:Math.round(val*1.6/5)*5,xp:1,done:false};save()}
+function bigDeliver(){const b=st.big;if(!b||b.done)return;let moved=0;for(const k in b.want){const q=Math.min(b.want[k]-(b.got[k]|0),st.jt[k]);if(q>0){st.jt[k]-=q;b.got[k]=(b.got[k]|0)+q;moved+=q}}syncJars();
+  if(!moved){sfx.no();toast(t('bigNone'));return}
+  if(Object.keys(b.want).every(k=>(b.got[k]|0)>=b.want[k])){b.done=true;b.next=now()+3600e3/(6/tsv());st.coins+=b.c;st.trophy++;sfx.fanfare();burst(AV.pos.clone().setY(2.5),[0xffd23f,0xff6f61,0x8be37a],40,5);toast(t('bigDone',{n:b.c}));ev('big')}else{sfx.coin();toast(t('bigPart',{n:moved}))}save();ui();misUI()}
+function bigHTML(){bigCheck();const b=st.big;if(!b)return lvlOf(st.xp).L<5?`<h3>${esc(t('bigT'))}</h3><div class="row dim"><div class="tx">${LOCK}${esc(t('lvlN',{n:5}))}</div></div>`:'';
+  if(b.done)return `<h3>${esc(t('bigT'))}</h3><div class="row"><div class="tx">🏆 ${esc(t('bigWait'))}</div></div>`;
+  const hrs=Math.max(0,Math.ceil((b.until-now())/3600e3*(6/tsv())));
+  let h=`<h3>${esc(t('bigT'))}</h3><div class="row"><div class="tx">${esc(t('bigTxt',{h:hrs}))}`;for(const k in b.want){const g=b.got[k]|0;h+=`<div class="sub">${JARS(k)} ${esc(nm(SP[k]))}: ${g}/${b.want[k]}</div><div class="pb"><i style="width:${g/b.want[k]*100}%"></i></div>`}
+  return h+`<div class="sub">${esc(t('reward'))}: ${COIN}${b.c} · 🏆</div></div><button class="btn" data-act="bigdo">${esc(t('deliver'))}</button></div>`}
 // canteiros e covas de árvore
 const plotPos=[],plotLand=[];
 [-.6,1.2,3].forEach(z=>[-3.9,-2.1,-.3].forEach(x=>{plotPos.push(new V3(x,0,z));plotLand.push(null)}));
@@ -449,9 +496,10 @@ function buildHive(type){const d=HT[type],g=new THREE.Group(),b=new THREE.Group(
   return{g,b,drips,entr,top}}
 const hiveRT=[];
 const beesOf=h=>h.s<0?3:HT[h.type].bees;
+function hiveLvVis(hi){const o=hiveRT[hi],h=st.hives[hi];if(!o)return;if(o.lvG)o.b.remove(o.lvG);const g=new THREE.Group();for(let k=0;k<(h.lv|0);k++)g.add(mesh(SPH,M(0xffd23f,{metalness:.4,roughness:.3}),-.45+k*.45,o.top+.12,0,.16));o.b.add(g);o.lvG=g}
 function addHiveRT(hi,fresh){const h=st.hives[hi],o=buildHive(h.type),p=h.s<0?MAINHIVE:slotPos[h.s];o.g.position.copy(p);o.g.rotation.y=.6;o.g.userData={kind:'hive',hi};S.add(o.g);o.g.updateMatrixWorld(true);
   o.home=o.g.localToWorld(o.entr.clone().add(new V3(0,0,.2)));o.topW=o.g.localToWorld(new V3(0,o.top+.3,0));
-  const el=document.createElement('div');el.className='lb';$('#labels').appendChild(el);o.el=el;o.st='';hiveRT[hi]=o;
+  const el=document.createElement('div');el.className='lb';$('#labels').appendChild(el);o.el=el;o.st='';hiveRT[hi]=o;o.top=o.top||2;hiveLvVis(hi);
   if(fresh){o.g.scale.setScalar(.01);tween(.8,k=>o.g.scale.setScalar(Math.max(.01,elastic(k))))}
   for(let k=0;k<beesOf(h);k++)makeBee(hi,k)}
 
@@ -555,8 +603,8 @@ function ev(name,n=1){const before=lvlOf(st.xp).L;let xp=(XP[name]||0)*n;if(name
 function give(rw){const out=[];if(rw.c){st.coins+=rw.c;out.push('+'+rw.c)}for(const u of[rw.u,rw.u2])if(u&&!unl(u)){st.unl.push(u);out.push(t('unlocked',{x:nameOf(u)}))}
   if(rw.item&&!st.owned.includes(rw.item)){st.owned.push(rw.item);out.push(t('unlocked',{x:nameOf(rw.item)}))}
   sfx.fanfare();burst(AV.pos.clone().setY(2.5),[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],26,3.5,.08);toast(out.join('  '));save();ui();landsUI()}
-function syncMain(){const m=MAIN[st.main.i];if(!m||!m.own)return;const o=m.own,v=o==='hive'?st.hives.length-1:o==='tree'?st.trees.filter(Boolean).length:o.startsWith('land_')?(st.land[o.slice(5)]?1:0):0;st.main.p=Math.max(st.main.p,v)}
-const claimable=()=>{syncMain();if(!(st.daily.g|0)&&st.daily.key)return true;const m=MAIN[st.main.i];if(m&&st.main.p>=m.n)return true;for(const L of[st.daily,st.weekly]){if(L.list.some(q=>!q.c&&q.p>=q.n))return true;if(!L.b&&L.list.length&&L.list.every(q=>q.c))return true}return false};
+function syncMain(){const m=MAIN[st.main.i];if(!m||!m.own)return;const o=m.own,v=o==='upg'?st.hives.reduce((a,h)=>a+(h.lv|0),0):o==='deco'?st.deco.length:o==='hive'?st.hives.length-1:o==='tree'?st.trees.filter(Boolean).length:o.startsWith('land_')?(st.land[o.slice(5)]?1:0):0;st.main.p=Math.max(st.main.p,v)}
+const claimable=()=>{syncMain();if(st.big&&!st.big.done&&Object.keys(st.big.want).some(k=>(st.big.got[k]|0)<st.big.want[k]&&st.jt[k]>0)&&st.big.until>now())return true;if(!(st.daily.g|0)&&st.daily.key)return true;const m=MAIN[st.main.i];if(m&&st.main.p>=m.n)return true;for(const L of[st.daily,st.weekly]){if(L.list.some(q=>!q.c&&q.p>=q.n))return true;if(!L.b&&L.list.length&&L.list.every(q=>q.c))return true}return false};
 function misUI(){syncMain();const m=MAIN[st.main.i],tr=$('#track');
   if(!m){tr.textContent=t('allMain');tr.classList.remove('ready')}
   else if(st.main.p>=m.n){tr.textContent=t('ready');tr.classList.add('ready')}
@@ -577,7 +625,7 @@ function openMis(){periods();const m=MAIN[st.main.i];let h=`<h2>${esc(t('mission
     L.list.forEach((q,i)=>{h+=qrow(mtxt(q),q.p,q.n,COIN+(lab==='daily'?15:60),q.c?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${ck}" data-i="${i}" ${q.p>=q.n?'':'disabled'}>${esc(t('claim'))}</button>`)});
     if(lab==='daily'){const g=st.daily.g|0;h+=`<div class="row">${JAR}<div class="tx">${esc(t(g?'giftD2':'giftD'))}<div class="sub">${g?JAR+'+3 · +20 XP':JAR+'+3'}</div></div>${g>=2?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${g?'gift2':'gift'}">▶ ${esc(t('watch'))}</button>`}</div>`}
     const all=L.list.length&&L.list.every(q=>q.c);h+=`<div class="row"><div class="tx">${esc(t(lab==='daily'?'bonusD':'bonusW'))}<div class="sub">${rwTxt(brw)}</div></div>${L.b?(lab==='daily'&&!L.ad?`<button class="btn" data-act="dblchest">▶ ${esc(t('dbl'))}</button>`:`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`):`<button class="btn" data-act="${bk}" ${all?'':'disabled'}>${esc(t('claim'))}</button>`}</div>`}
-  openSheet('mis',h+closeBtn())}
+  h+=bigHTML();openSheet('mis',h+closeBtn())}
 function beeIcon(sp){const d=SP[sp];return `<svg viewBox="0 0 40 40"><ellipse cx="14" cy="12" rx="7" ry="5" fill="#fff" stroke="#4a2c12" stroke-width="1.5"/><ellipse cx="26" cy="12" rx="7" ry="5" fill="#fff" stroke="#4a2c12" stroke-width="1.5"/><ellipse cx="20" cy="24" rx="11" ry="9" fill="${hex(d.c)}" stroke="#4a2c12" stroke-width="2"/>${d.s!==d.c?`<path d="M16 16v16M24 16v16" stroke="${hex(d.s)}" stroke-width="3"/>`:''}<circle cx="13" cy="22" r="2" fill="#1d130b"/></svg>`}
 function hiveIcon(type){const d=HT[type],c=d.box?[d.box,d.box,0xa4693a]:d.cols;return `<svg viewBox="0 0 36 36"><rect x="6" y="6" width="24" height="5" rx="1" fill="#d9774a"/>${c.map((x,k)=>`<rect x="8" y="${11+k*7}" width="20" height="7" fill="${hex(x)}" stroke="#4a2c12" stroke-width="1"/>`).join('')}</svg>`}
 function seedIcon(k){const f=FL[k],tr=TR[k];
@@ -585,19 +633,21 @@ function seedIcon(k){const f=FL[k],tr=TR[k];
   if(k==='lavanda')return `<svg viewBox="0 0 40 40"><path d="M20 38V14" stroke="#4f9a3a" stroke-width="3"/>${[6,11,16,21].map((y,i)=>`<circle cx="${i%2?23:17}" cy="${y}" r="4.5" fill="${hex(i%2?f.petal:f.center)}"/>`).join('')}</svg>`;
   return `<svg viewBox="0 0 40 40">${Array.from({length:10},(_,i)=>`<ellipse cx="20" cy="9" rx="4" ry="8" fill="${hex(f.petal)}" stroke="#d9c9a0" stroke-width="1" transform="rotate(${i*36} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="7" fill="${hex(f.center)}"/></svg>`}
 function freeSlot(){for(let s=0;s<slotPos.length;s++)if(st.land[slotLand[s]]&&!st.hives.some(h=>h.s===s))return s;return -1}
-function openShop(){const tabs=['seeds','trees','hives','lands','clothes'];let h=`<h2>${esc(t('shop'))}</h2><div class="tabs">${tabs.map(k=>`<button data-act="stab" data-k="${k}" aria-pressed="${k===sTab}">${esc(t('t'+k))}</button>`).join('')}</div>`;
+function openShop(){const tabs=['seeds','trees','hives','up','deco','lands','clothes'];let h=`<h2>${esc(t('shop'))}</h2><div class="tabs">${tabs.map(k=>`<button data-act="stab" data-k="${k}" aria-pressed="${k===sTab}">${esc(t('t'+k))}</button>`).join('')}</div>`;
   if(sTab==='seeds'||sTab==='trees'){const src=sTab==='seeds'?FL:TR;for(const k in src){const o=src[k],price=sTab==='seeds'?o.cost*2:o.cost,n=st.seeds[k]||0;
     h+=`<div class="row${unl(k)?'':' dim'}">${seedIcon(k)}<div class="tx">${esc(nm(o))}<div class="sub">${esc(t(sTab==='seeds'?'pack':'sapling'))}${n?' · '+esc(t('have',{n})):''}</div></div>${unl(k)?`<button class="btn" data-act="bseed" data-k="${k}">${COIN}${price}</button>`:lockBtn(k)}</div>`}}
   else if(sTab==='hives'){for(const k in HT){const d=HT[k];h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="bhive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}}
+  else if(sTab==='up'){h+=`<div class="intro">${esc(t('upIntro'))}</div>`;st.hives.forEach((x,hi)=>{const lv=x.lv|0,d=HT[x.type];h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))} ${'★'.repeat(lv)}${'☆'.repeat(3-lv)}<div class="sub">${JAR}${jarsOf(x)}${lv<3?' → '+(jarsOf(x)+1):''} · ${esc(t('perHarvest'))}</div></div>${lv<3?`<button class="btn" data-act="bup" data-k="${hi}">${COIN}${upPrice(x)}</button>`:`<span class="st">${esc(t('maxLv'))}</span>`}</div>`})}
+  else if(sTab==='deco'){const L=lvlOf(st.xp).L;h+=`<div class="intro">${esc(t('decoIntro'))}</div>`;for(const k in DECO){const d=DECO[k],own=st.deco.includes(k),ok=L>=d.lvl&&st.land.praca;h+=`<div class="row${own||ok?'':' dim'}"><svg viewBox="0 0 32 32"><path d="M16 4l3 7 7 .6-5.4 4.6 1.7 7L16 19.5 9.7 23.2l1.7-7L6 11.6l7-.6z" fill="#ffd23f" stroke="#c98500" stroke-width="2"/></svg><div class="tx">${esc(nm(d))}<div class="sub">${esc(t('lvlN',{n:d.lvl}))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:ok?`<button class="btn" data-act="bdeco" data-k="${k}">${COIN}${d.p}</button>`:`<span class="st no">${LOCK}${esc(st.land.praca?t('lvlN',{n:d.lvl}):nm(LANDS.praca))}</span>`}</div>`}}
   else if(sTab==='lands'){h+=`<div class="intro">${esc(t('expIntro'))}</div>`;for(const id in EXP){const x=EXP[id],own=st.land[id];h+=`<div class="row"><svg viewBox="0 0 40 40"><rect x="3" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="15" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="27" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><path d="M20 30v8M16 34h8" stroke="#2fa84f" stroke-width="3"/></svg><div class="tx">${esc(nm(x))}<div class="sub">${esc(t('d_'+id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:`<button class="btn" data-act="bexp" data-k="${id}">${COIN}${x.p}</button>`}</div>`}
   for(const id in LANDS){const L=LANDS[id],own=st.land[id],ok=landOk(id);h+=`<div class="row${ok||own?'':' dim'}"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#8fd16a"/><path d="M5 23l15 14 15-14" fill="#b9824f"/><circle cx="14" cy="17" r="4" fill="#58b84c"/><circle cx="26" cy="18" r="3" fill="#ffd23f"/></svg><div class="tx">${esc(nm(L))}<div class="sub">${esc(t('d_'+id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:ok?`<button class="btn" data-act="bland" data-k="${id}">${COIN}${L.p}</button>`:`<span class="st no">${LOCK}${esc(landNeed(id))}</span>`}</div>`}}
   else{h+=`<p>${esc(t('warTxt'))}</p><button class="btn" data-act="owar">${esc(t('openWar'))}</button>`}
   openSheet('shop',h+closeBtn())}
 function openInv(){const lv=lvlOf(st.xp);let h=`<h2>${esc(t('inv'))}</h2><div class="row"><svg viewBox="0 0 32 32"><path d="M16 3l3.8 8 8.7 1-6.4 6 1.7 8.6L16 22.4 8.2 26.6 9.9 18 3.5 12l8.7-1z" fill="#7cc35a" stroke="#2f7a2f" stroke-width="2"/></svg><div class="tx">${esc(t('lvl',{n:lv.L}))} · ${esc(nm(rankOf(lv.L)))}<div class="sub">${esc(t('xpTo',{a:lv.x,b:lv.n}))}</div><div class="pb"><i style="width:${lv.x/lv.n*100}%"></i></div></div></div><h3>${esc(t('coinsJars'))}</h3><div class="chips"><span class="chip">${COIN}${st.coins}</span>${HSP.filter(k=>st.jt[k]>0||k==='eu').map(k=>`<span class="chip">${JARS(k)}${esc(t('honeyOf',{x:nm(SP[k])}))} ×${st.jt[k]}</span>`).join('')}</div>`;
   const sd=Object.keys(st.seeds).filter(k=>st.seeds[k]>0&&(FL[k]||TR[k]));h+=`<h3>${esc(t('tseeds'))}</h3><div class="chips">${sd.length?sd.map(k=>`<span class="chip">${seedIcon(k)}${esc(nm(FL[k]||TR[k]))} ×${st.seeds[k]}</span>`).join(''):esc(t('none'))}</div>`;
-  h+=`<h3>${esc(t('thives'))}</h3>`;st.hives.forEach(x=>{const d=HT[x.type];h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${esc(t('honeyIn',{a:x.honey,b:d.cap}))}</div><div class="pb"><i style="width:${x.honey/d.cap*100}%"></i></div></div></div>`});
+  h+=`<h3>${esc(t('thives'))}</h3>`;st.hives.forEach(x=>{const d=HT[x.type];h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${esc(t('honeyIn',{a:x.honey,b:capOf(x)}))}${x.lv?' · '+'★'.repeat(x.lv):''}</div><div class="pb"><i style="width:${x.honey/capOf(x)*100}%"></i></div></div></div>`});
   const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[s]=(cnt[s]||0)+beesOf(x)});h+=`<h3>${esc(t('beesCount'))}</h3><div class="chips">${Object.keys(cnt).map(s=>`<span class="chip">${beeIcon(s)}${esc(nm(SP[s]))} ×${cnt[s]}</span>`).join('')}</div>`;
-  const tr=st.trees.filter(Boolean);h+=`<h3>${esc(t('ttrees'))}</h3><div class="chips">${tr.length?tr.map(x=>`<span class="chip">${seedIcon(x.t)}${esc(nm(TR[x.t]))}</span>`).join(''):esc(t('none'))}</div>`;
+  h+=`<h3>${esc(t('bigT'))}</h3><div class="chips"><span class="chip">🏆 ×${st.trophy}</span><span class="chip">${esc(t('decoN',{n:st.deco.length}))}</span></div>`;const tr=st.trees.filter(Boolean);h+=`<h3>${esc(t('ttrees'))}</h3><div class="chips">${tr.length?tr.map(x=>`<span class="chip">${seedIcon(x.t)}${esc(nm(TR[x.t]))}</span>`).join(''):esc(t('none'))}</div>`;
   h+=`<h3>${esc(t('tlands'))}</h3><div class="chips">${Object.keys(LANDS).filter(id=>st.land[id]).map(id=>`<span class="chip">${esc(nm(LANDS[id]))}</span>`).join('')||esc(t('none'))}</div>`;
   h+=`<h3>${esc(t('tclothes'))}</h3><div class="chips"><span class="chip">${esc(t('clothesOwned',{n:st.owned.filter(k=>k!=='nenhum'&&k!=='humano').length}))}</span></div>`;openSheet('inv',h+closeBtn())}
 function openBees(){const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[s]=(cnt[s]||0)+beesOf(x)});let h=`<h2>${esc(t('beesT'))}</h2><p>${esc(t('beesTxt'))}</p>`;
@@ -626,7 +676,7 @@ function openWar(){if(!prevCam)prevCam={t:TGT.clone(),z:cam.zoom};if(!pvLook)pvL
     h+=`<button class="it" data-act="wi" data-k="${k}" aria-pressed="${L[wTab]===k}"><i style="background:${hex(o.c)}"></i>${esc(nm(o))}${o.bk?`<span class="tag">${esc(t('bk'))}</span>`:''}<small>${own?'✓':COIN+o.p}</small></button>`}
   h+=`</div>`;const pk=L[wTab];if(W[wTab]&&W[wTab][pk]&&!st.owned.includes(pk)){const o=W[wTab][pk];h+=`<div class="buybar"><span>${esc(nm(o))}</span><button class="btn" data-act="wbuy">${esc(t('buy'))} ${COIN}${o.p}</button></div>`}
   openSheet('war',h+closeBtn())}
-const BUYS=['bseed','bhive','bland','bexp','hive','land','wbuy'];
+const BUYS=['bseed','bhive','bland','bexp','hive','land','wbuy','bup','bdeco'];
 const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;ac();const a=b.dataset.act,i=+b.dataset.i,k=b.dataset.k;
   if(BUYS.includes(a)&&b.dataset.cf&&Date.now()-(+b.dataset.cft||0)<400)return;
   if(BUYS.includes(a)&&!b.dataset.cf){b.dataset.cf='1';b.dataset.cft=Date.now();const o=b.innerHTML;b.innerHTML=esc(t('confirm'))+' '+o;b.classList.add('cf');sfx.pop();setTimeout(()=>{if(b.isConnected){delete b.dataset.cf;b.innerHTML=o;b.classList.remove('cf')}},3000);return}
@@ -645,6 +695,9 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='bseed'){const price=FL[k]?FL[k].cost*2:TR[k].cost;if(!pay(price))return;st.seeds[k]=(st.seeds[k]||0)+(FL[k]?3:1);sel=k;sfx.coin();toast(t('bought'));save();ui();openShop()}
   else if(a==='bhive'){if(!slotLand.some(l=>st.land[l])){sfx.no();toast(t('needApiary'));return}const s=freeSlot();if(s<0){sfx.no();toast(t('noSlot'));return}buyHive(s,k);if(st.hives.some(h=>h.s===s))camGoal={t:slotPos[s].clone().setY(.6),z:1.3}}
   else if(a==='bland')buyLand(k);
+  else if(a==='bup')upHive(+k);
+  else if(a==='bdeco')buyDeco(k);
+  else if(a==='bigdo')bigDeliver();
   else if(a==='bexp'){if(st.land[k])return;if(!pay(EXP[k].p))return;st.land[k]=true;closeSheet();landsUI();camGoal={t:EXP[k].at.clone().setY(.6),z:1.4};sfx.fanfare();burst(EXP[k].at.clone().setY(1),[0x8be37a,0xffd23f,0xffffff],26,3.5);ev('expand');save();ui()}
   else if(a==='owar'){closeSheet();openWar()}
   else if(a==='gohive'){sTab='hives';openShop()}
@@ -684,8 +737,8 @@ function treeTap(i){const p=st.trees[i],at=treePos[i].clone().setY(3.4);
   if(sg==='fruto'){const d=TR[p.t];st.coins+=d.val;p.cyc=now();syncPlants();sfx.coin();burst(at,[d.fruit,0x58b84c],16,2.5,.1);floatTxt('+'+d.val,at,COIN);ev('fruit');ui()}
   else if(sg==='flor')sfx.chime();else{sfx.drop();floatTxt(t('growing'),at,SPROUT)}}
 function hiveTap(hi){const h=st.hives[hi],o=hiveRT[hi],d=HT[h.type];squash(o.b,.12);
-  if(h.honey<d.cap){sfx.drop();floatTxt(t('of',{a:h.honey,b:d.cap}),o.topW,HONEYI);return}
-  h.honey=0;addJar(d.sp,d.jars);sfx.honey();burst(o.topW,[0xffc928,0xf0a020,0xffe08a],18,3,.1);floatTxt(t('jarsPlus',{n:d.jars}),o.topW,JARS(d.sp));ev('honey');ui()}
+  if(h.honey<capOf(h)){sfx.drop();floatTxt(t('of',{a:h.honey,b:capOf(h)}),o.topW,HONEYI);return}
+  const nj=jarsOf(h);h.honey=0;addJar(d.sp,nj);sfx.honey();burst(o.topW,[0xffc928,0xf0a020,0xffe08a],18,3,.1);floatTxt(t('jarsPlus',{n:nj}),o.topW,JARS(d.sp));ev('honey');ui()}
 const hivePrice=k=>Math.round(HT[k].p*(1+.25*(st.hives.length-1))/5)*5;
 function buyHive(s,k){if(st.hives.some(h=>h.s===s)||!unl(k))return;if(!pay(hivePrice(k)))return;st.hives.push({s,type:k,honey:0});addHiveRT(st.hives.length-1,true);closeSheet();sfx.plant();burst(slotPos[s].clone().setY(1),[0xffd23f,0xffffff,0x8be37a],20,3);ev('hive');ui()}
 function buyLand(id){if(st.land[id]||!landOk(id))return;if(!pay(LANDS[id].p))return;st.land[id]=true;closeSheet();const r=landRT[id];
@@ -722,7 +775,7 @@ function targets(){const o=[];st.plots.forEach((p,i)=>{if(p&&(!plotLand[i]||st.l
 function tgPos(b){const[k,i]=b.tg;return k==='f'?plotPos[i].clone().setY(FL[st.plots[i].t].h+.55):treePos[i].clone().add(b.off)}
 const tgOk=b=>{if(!b.tg)return false;const[k,i]=b.tg;return k==='f'?!!st.plots[i]&&stageF(st.plots[i])===3:!!st.trees[i]&&stageT(st.trees[i])==='flor'};
 function flyTo(b,to,state){b.from.copy(b.g.position);b.to.copy(to);b.ctrl.copy(b.from).lerp(to,.5);b.ctrl.y+=rnd(1.2,2.4);b.ctrl.x+=rnd(-1.5,1.5);b.ctrl.z+=rnd(-1.5,1.5);b.t=0;b.dur=Math.max(1.2,b.from.distanceTo(to)/(b.speed*(now()<(st.turbo||0)?2:1)));b.state=state}
-function decide(b){const h=st.hives[b.hi],tg=targets();if(h.honey>=HT[h.type].cap||!tg.length){b.state='idle';return}
+function decide(b){const h=st.hives[b.hi],tg=targets();if(h.honey>=capOf(h)||!tg.length){b.state='idle';return}
   b.tg=tg[Math.floor(Math.random()*tg.length)];const p=FIB[Math.floor(Math.random()*12)];b.off.set(p.x*1.4,2.3+p.y*1.1,p.z*1.4);flyTo(b,tgPos(b),'toFlower')}
 const bz=(a,c,d,k,o)=>{const u=1-k;return o.set(u*u*a.x+2*u*k*c.x+k*k*d.x,u*u*a.y+2*u*k*c.y+k*k*d.y,u*u*a.z+2*u*k*c.z+k*k*d.z)};
 const tmp=new V3(),ahead=new V3();
@@ -732,7 +785,7 @@ function updBee(b,dt,time){const home=hiveRT[b.hi].home;
   b.inner.position.y=Math.sin(time*4+b.ang)*.08;
   if(b.state==='toFlower'||b.state==='toHome'){b.t=Math.min(1,b.t+dt/b.dur);const e=b.t*b.t*(3-2*b.t);bz(b.from,b.ctrl,b.to,e,b.g.position);bz(b.from,b.ctrl,b.to,Math.min(1,e+.03),ahead);if(e<.97)b.g.lookAt(ahead);
     if(b.t>=1){if(b.state==='toFlower'){if(!tgOk(b)){decide(b);return}const nc=necOf(b.tg[0],b.tg[1]);if(nc.n<1){decide(b);return}nc.n--;b.state='atFlower';b.wait=rnd(.9,1.4);const[k,i]=b.tg;wiggle(k==='f'?plantRT[i]&&plantRT[i].g:treeRT[i]&&treeRT[i].g);burst(b.g.position.clone(),[0xffe36b,0xffffff],6,1,.05)}
-      else{const h=st.hives[b.hi];h.honey=Math.min(HT[h.type].cap,h.honey+b.carry);b.carry=0;b.bag.visible=false;sfx.pop();squash(hiveRT[b.hi].b,.05);save();b.state='rest';b.wait=2.5}}}
+      else{const h=st.hives[b.hi];h.honey=Math.min(capOf(h),h.honey+b.carry);b.carry=0;b.bag.visible=false;sfx.pop();squash(hiveRT[b.hi].b,.05);save();b.state='rest';b.wait=2.5}}}
   else if(b.state==='atFlower'){if(!tgOk(b)){decide(b);return}b.wait-=dt;const c=tgPos(b);b.g.position.set(c.x+Math.cos(time*3+b.ang)*.25,c.y,c.z+Math.sin(time*3+b.ang)*.25);
     if(b.wait<=0){b.carry=b.tg[0]==='f'?FL[st.plots[b.tg[1]].t].pollen:2;b.bag.visible=true;flyTo(b,home,'toHome')}}
   else if(b.state==='rest'){b.wait-=dt;if(b.wait<=0)decide(b)}
@@ -783,11 +836,11 @@ $('#snd').addEventListener('click',()=>{ac();muted=!muted;$('#snd').setAttribute
 $('#rst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=t('sure');return}try{localStorage.removeItem(KEY);localStorage.removeItem('colmeia-feliz-proto-v1')}catch(_){}location.reload()});
 
 /* ---------- início ---------- */
-function offGain(){let n=0;if(!st.seen)return 0;const el=(now()-st.seen)/1000;for(const h of st.hives){const half=HT[h.type].cap;if(h.honey<half){const a=Math.min(half-h.honey,Math.floor(el/(30*tsv())));h.honey+=a;n+=a}}return n}
+function offGain(){let n=0;if(!st.seen)return 0;const el=(now()-st.seen)/1000;for(const h of st.hives){const half=capOf(h);if(h.honey<half){const a=Math.min(half-h.honey,Math.floor(el/(30*tsv())));h.honey+=a;n+=a}}return n}
 let offAdd=offGain();
 function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.replace('<svg','<svg style="width:28px;height:28px;vertical-align:-7px"')} ${esc(t('offline',{n}))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('done'))}</button>${adsToday().n<3?`<button class="btn" data-act="dblaway" data-k="${n}">▶ ${esc(t('dbl'))}</button>`:''}</div>`)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();return}if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
-periods();st.hives.forEach((h,i)=>addHiveRT(i,false));syncPlants();buildAvatar();landsUI();ui();applyLang();
+periods();st.hives.forEach((h,i)=>addHiveRT(i,false));st.deco.forEach(k=>DECO[k]&&placeDeco(k,false));syncPlants();buildAvatar();landsUI();ui();applyLang();
 let tick=0,time=0,ptick=0;const clock=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());time+=dt;
   if(!started)theta+=dt*.06;
@@ -802,9 +855,9 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   for(const q of parts)if(q.life>0){q.life-=dt;q.v.y-=q.gr*dt;q.m.position.addScaledVector(q.v,dt);if(q.life<=0)q.m.visible=false}
   for(const c of clouds){c.userData.a+=dt*.012;c.position.x=-2+Math.cos(c.userData.a)*c.userData.r;c.position.z=-2+Math.sin(c.userData.a)*c.userData.r}
   plantRT.forEach((r,i)=>{if(r)r.g.rotation.z=Math.sin(time*1.5+i)*.04});
-  if(started)custTick(dt);
+  if(started)custTick(dt);decoTick(time);
   const show=started&&!sheetKind;occ=[];
-  st.hives.forEach((h,i)=>{const o=hiveRT[i],cap=HT[h.type].cap,full=h.honey>=cap;o.b.rotation.z=full?Math.sin(time*6)*.02:0;o.drips.forEach(d=>d.visible=full);
+  st.hives.forEach((h,i)=>{const o=hiveRT[i],cap=capOf(h),full=h.honey>=cap;o.b.rotation.z=full?Math.sin(time*6)*.02:0;o.drips.forEach(d=>d.visible=full);
     const s=full?'f':'b'+h.honey;if(o.st!==s){o.st=s;o.el.innerHTML=full?`<div class="badge">${esc(t('full'))}</div>`:`<div class="hm"><i style="width:${h.honey/cap*100}%"></i></div>`}
     o.el.style.display=show?'':'none';if(show){const q=place(o.el,o.topW);occ.push([q[0],q[1],60,26])}});
   custUI(show);
