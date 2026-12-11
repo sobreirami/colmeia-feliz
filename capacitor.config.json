@@ -1,0 +1,6 @@
+{
+  "appId": "com.colmeiafeliz.app",
+  "appName": "Colmeia Feliz",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
