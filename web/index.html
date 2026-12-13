@@ -869,7 +869,7 @@ function misUI(){syncMain();const m=MAIN[st.main.i],tr=$('#track');
 /* ---------- painéis ---------- */
 let pvLook=null,sheetKind='',sheetCtx=null,wTab='char',sTab='seeds',prevCam=null;
 function openSheet(kind,html){const keep=sheetKind===kind?$('#sheet').scrollTop:0;sheetKind=kind;const sh=$('#sheet');sh.innerHTML=html;sh.scrollTop=keep;sh.classList.toggle('war',kind==='war'||kind==='lvl');sh.className=sh.className.replace(/\bsh-\w+/g,'').trim();sh.classList.add('sh-'+kind);sh.classList.add('on');$('#back').classList.toggle('clear',kind==='war');$('#back').style.display='block'}
-function closeSheet(){if(sheetKind==='war'){pvLook=null;buildAvatar()}if((sheetKind==='war'||sheetKind==='lvl')&&prevCam){camGoal={t:prevCam.t,z:prevCam.z};prevCam=null;AV.state='idle';AV.wait=1}sheetKind='';$('#sheet').classList.remove('on');$('#back').style.display='none'}
+function closeSheet(){if(sheetKind==='war'||pvLook){pvLook=null;buildAvatar()}if(prevCam){camGoal={t:prevCam.t,z:prevCam.z};prevCam=null;AV.state='idle';AV.wait=1}sheetKind='';$('#sheet').classList.remove('on');$('#back').style.display='none'}
 const rwTxt=rw=>[rw.c?COIN+rw.c:'',rw.u?esc(nameOf(rw.u)):'',rw.u2?esc(nameOf(rw.u2)):'',rw.item?esc(nameOf(rw.item)):''].filter(Boolean).join(' · ');
 const closeBtn=k=>`<div class="acts"><button class="btn alt" data-act="close">${esc(t(k||'done'))}</button></div>`;
 const lockBtn=k=>`<button class="btn alt" data-act="lockd">${LOCK}${esc(lvlReq(k)?t('lvlN',{n:lvlReq(k)}):t('quest')+questOf(k))}</button>`;
@@ -939,7 +939,7 @@ function openWar(){if(!prevCam)prevCam={t:TGT.clone(),z:cam.zoom};if(!pvLook)pvL
   else for(const k in W[wTab]){const o=W[wTab][k],own=st.owned.includes(k);if(o.mis&&!own){h+=`<button class="it" data-act="lockd"><i style="background:#ddd"></i>${esc(nm(o))}<small>${LOCK}${esc(k==='coroa'?t('weekly'):t('quest')+questOf(k))}</small></button>`;continue}
     h+=`<button class="it" data-act="wi" data-k="${k}" aria-pressed="${L[wTab]===k}"><i style="background:${hex(o.c)}"></i>${esc(nm(o))}${o.bk?`<span class="tag">${esc(t('bk'))}</span>`:''}<small>${own?'✓':COIN+o.p}</small></button>`}
   h+=`</div>`;const pk=L[wTab];if(W[wTab]&&W[wTab][pk]&&!st.owned.includes(pk)){const o=W[wTab][pk];h+=`<div class="buybar"><span>${esc(nm(o))}</span><button class="btn" data-act="wbuy">${esc(t('buy'))} ${COIN}${o.p}</button></div>`}
-  openSheet('war',h+closeBtn())}
+  openSheet('war',h+shareBtn()+closeBtn())}
 const BUYS=['bseed','bhive','bland','bexp','hive','land','wbuy','bup','bdeco','hhire'];
 const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;ac();const a=b.dataset.act,i=+b.dataset.i,k=b.dataset.k;
   if(BUYS.includes(a)&&b.dataset.cf&&Date.now()-(+b.dataset.cft||0)<400)return;
@@ -1111,7 +1111,7 @@ tool('#bMis',openMis);tool('#bAds',openAds);tool('#track',openMis);tool('#bShop'
 $('#pCoins').addEventListener('click',()=>{ac();sfx.pop();openInv()});$('#pJars').addEventListener('click',()=>{ac();sfx.pop();openJars()});$('#pLvl').addEventListener('click',()=>{ac();sfx.pop();openLvl()});
 $('#snd').addEventListener('click',()=>{ac();openCfg()});
 function openCfg(){const v=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});const row=(k,ic)=>`<div class="row"><span style="font-size:26px">${ic}</span><div class="tx">${esc(t('v_'+k))}<input type="range" min="0" max="100" value="${Math.round(v[k]*100)}" data-vol="${k}" style="width:100%;height:34px;accent-color:#f0a020"></div></div>`;
-  openSheet('cfg',`<h2>${esc(t('settings'))}</h2><button class="btn${v.m?'':' alt'}" data-act="mute" style="width:100%;margin-bottom:8px">${v.m?'🔇':'🔊'} ${esc(t(v.m?'unmute':'muteAll'))}</button>${row('mus','🎵')}${row('amb','🐝')}${row('sfx','👆')}`+shareBtn()+closeBtn())}
+  openSheet('cfg',`<h2>${esc(t('settings'))}</h2><button class="btn${v.m?'':' alt'}" data-act="mute" style="width:100%;margin-bottom:8px">${v.m?'🔇':'🔊'} ${esc(t(v.m?'unmute':'muteAll'))}</button>${row('mus','🎵')}${row('amb','🐝')}${row('sfx','👆')}`+closeBtn())}
 $('#sheet').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.vol;if(!k)return;st.vol=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});st.vol[k]=(+e.target.value)/100;applyVol();save();if(k==='sfx')sfx.pop()});
 $('#rst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=t('sure');return}try{localStorage.removeItem(KEY);localStorage.removeItem('colmeia-feliz-proto-v1')}catch(_){}location.reload()});
 
