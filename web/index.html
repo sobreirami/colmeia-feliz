@@ -121,7 +121,8 @@ button:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
 .it{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:14px;border:3px solid transparent;background:#fff;font-size:13px;text-align:center}
 .it i{width:36px;height:36px;border-radius:50%;border:2px solid rgba(0,0,0,.15)}
 .it[aria-pressed=true]{border-color:#2fa84f;background:#eaffe8}
-.it .tag{font-size:11px;background:#fff1c9;border-radius:6px;padding:0 5px;color:#9a6a2a}
+.it .jic{display:inline-block;width:22px;height:22px;vertical-align:middle}.jic.big{width:42px;height:42px;flex:none}.jic svg{width:100%;height:100%}.oi{white-space:nowrap}.oi.miss{color:#d33;font-weight:700}
+.tag{font-size:11px;background:#fff1c9;border-radius:6px;padding:0 5px;color:#9a6a2a}
 .it small{display:flex;align-items:center;gap:2px}.it small svg{width:14px;height:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:12px;padding:4px 10px;font-size:15px}
@@ -222,6 +223,7 @@ const T={
  m_mamang:['Tenha uma toca de mamangava','Get a carpenter bee nest','Consigue un nido de abejorro'],m_orq:['Tenha a casa das orquídeas','Get the orchid bee house','Consigue la casa de las orquídeas'],
  barT:['Barra rápida','Quick bar','Barra rápida'],barTxt:['Toque para fixar até 5 sementes na barra de baixo','Tap to pin up to 5 seeds to the bottom bar','Toca para fijar hasta 5 semillas en la barra de abajo'],barMax:['Máximo de 5! Tire um primeiro','Max 5! Remove one first','¡Máximo 5! Quita uno primero'],
  adFail:['O vídeo não está disponível agora. Tente mais tarde!','The video is not available right now. Try again later!','El video no está disponible ahora. ¡Inténtalo más tarde!'],
+ rush0:['Calmo','Quiet','Tranquilo'],rush1:['Movimento normal','Normal','Normal'],rush2:['Hora do pico!','Rush hour!','¡Hora punta!'],rushOn:['🔥 Hora do pico! Muitos clientes chegando','🔥 Rush hour! Lots of customers coming','🔥 ¡Hora punta! Llegan muchos clientes'],rushInfo:['Os clientes vêm em ondas: calmo, normal e hora do pico. No almoço, no fim da tarde e nos dias especiais vem mais gente!','Customers come in waves: quiet, normal and rush hour. Lunch, early evening and special days bring more people!','Los clientes llegan en oleadas: tranquilo, normal y hora punta. ¡Al mediodía, al atardecer y en días especiales viene más gente!'],evToday:['{x}! Hoje o mel vale +{b}%','{x}! Honey is worth +{b}% today','¡{x}! Hoy la miel vale +{b}%'],evBonus:['Hoje o mel vale +{b}% e vem mais cliente','Honey is worth +{b}% today and more customers come','Hoy la miel vale +{b}% y vienen más clientes'],myJars:['Meus potes','My jars','Mis frascos'],myJarsTxt:['Cada tipo de mel tem um preço. Os das abelhas nativas valem mais!','Each honey has its own price. Native bee honey is worth more!','Cada miel tiene su precio. ¡La de abejas nativas vale más!'],jarVal:['Vale {p} moedas cada','Worth {p} coins each','Vale {p} monedas cada uno'],jarTot:['Total: {n} potes, valem {c} moedas','Total: {n} jars, worth {c} coins','Total: {n} frascos, valen {c} monedas'],postT:['Correio','Post office','Correo'],postIntro:['Pedidos chegam pela internet! Separe os potes, embale a caixa e o caminhão leva. Paga mais que a barraca.','Orders arrive online! Gather the jars, pack the box and the truck takes it. Pays more than the stall.','¡Llegan pedidos por internet! Junta los frascos, empaca la caja y el camión se la lleva. Paga más que el puesto.'],trkHere:['O caminhão está aqui buscando as caixas!','The truck is here picking up the boxes!','¡El camión está aquí recogiendo las cajas!'],trkSoon:['Caminhão chega em {s}s','Truck arrives in {s}s','El camión llega en {s}s'],trkIdle:['Embale um pedido para chamar o caminhão','Pack an order to call the truck','Empaca un pedido para llamar al camión'],pMin:['{n} min','{n} min','{n} min'],packed:['Embalado','Packed','Empacado'],packB:['Embalar','Pack','Empacar'],postNone:['Nenhum pedido agora. Já já chega mais!','No orders right now. More are coming soon!','No hay pedidos ahora. ¡Pronto llegan más!'],needJars:['Faltam potes de {x}','Not enough {x} jars','Faltan frascos de {x}'],packedT:['Caixa pronta! O caminhão já vem buscar 🚚','Box ready! The truck is on its way 🚚','¡Caja lista! El camión ya viene 🚚'],postNew:['Chegou pedido pela internet! 📦','A new online order! 📦','¡Llegó un pedido por internet! 📦'],postLock:['O correio abre no nível {n}','The post office opens at level {n}','El correo abre en el nivel {n}'],
  thelp:['Ajudantes','Helpers','Ayudantes'],helpIntro:['Contrate ajudantes para trabalhar no sítio. A contratação já paga o primeiro dia, depois eles cobram uma diária em moedas. Sem moedas, eles tiram uma soneca 💤.','Hire helpers to work on the farm. Hiring pays the first day, then they charge a daily wage in coins. With no coins, they take a nap 💤.','Contrata ayudantes para la granja. Contratar paga el primer día, luego cobran un sueldo diario en monedas. Sin monedas, se echan una siesta 💤.'],
  salary:['Diária: {n} moedas por dia','Daily wage: {n} coins per day','Sueldo: {n} monedas por día'],hire:['Contratar','Hire','Contratar'],fire:['Dispensar','Let go','Despedir'],hired:['{x} começou a trabalhar!','{x} started working!','¡{x} empezó a trabajar!'],
  want:['Quero {n}!','I want {n}!','¡Quiero {n}!'],honeyOf:['Mel de {x}','{x} honey','Miel de {x}'],byeLater:['Volto depois!','See you later!','¡Vuelvo luego!'],
@@ -355,7 +357,7 @@ const MAIN=[
  {ev:'land_mata',own:'land_mata',n:1,rw:{c:300}},{ev:'hive',tx:'m_urucu',own:'sp_urucu',n:1,rw:{c:300}},{ev:'special',n:40,rw:{c:400}},{ev:'upgrade',tx:'m_star4',own:'star4',n:1,rw:{c:500}},
  {ev:'hive',tx:'m_mamang',own:'sp_mamangava',n:1,rw:{c:600}},{ev:'big',own:'troph',n:8,rw:{c:800}},{ev:'deco',own:'deco',n:12,rw:{c:1000}},{ev:'hive',tx:'m_orq',own:'sp_orquidea',n:1,rw:{c:1500}}];
 const RANKS=[[1,['Semente','Seed','Semilla']],[3,['Broto','Sprout','Brote']],[5,['Flor','Flower','Flor']],[8,['Colmeia','Hive','Colmena']],[12,['Favo de Ouro','Golden Comb','Panal de Oro']],[16,['Lenda do Mel','Honey Legend','Leyenda de la Miel']],[20,['Estrela do Mel','Honey Star','Estrella de la Miel']],[25,['Coração da Colmeia','Heart of the Hive','Corazón de la Colmena']],[30,['Lenda Dourada','Golden Legend','Leyenda Dorada']]];
-const XP={land_mata:40,upgrade:15,deco:20,big:40,land_praca:20,gift:20,special:3,plant:2,honey:5,sell:2,seed:2,tree:5,fruit:3,hive:10,land_apiario:20,land_jardim:20,customer:2,bee:1};
+const XP={post:10,land_mata:40,upgrade:15,deco:20,big:40,land_praca:20,gift:20,special:3,plant:2,honey:5,sell:2,seed:2,tree:5,fruit:3,hive:10,land_apiario:20,land_jardim:20,customer:2,bee:1};
 const need=L=>40+L*40;
 const MAXL=30;function lvlOf(x){let L=1;while(L<MAXL&&x>=need(L)){x-=need(L);L++}return{L,x:L>=MAXL?need(L):x,n:need(L),max:L>=MAXL}}
 const rankOf=L=>{let r=RANKS[0][1];for(const[q,n]of RANKS)if(L>=q)r=n;return{n:r}};
@@ -499,7 +501,7 @@ const HELP={geral:{n:['Tico, faz-tudo','Tico, handyman','Tico, manitas'],d:['Col
  vendedor:{n:['Lia, vendedora','Lia, seller','Lía, vendedora'],d:['Atende os clientes da barraquinha e vende seu mel','Serves stall customers and sells your honey','Atiende a los clientes del puesto y vende tu miel'],lvl:6,hire:180,sal:25,iv:1.8,spd:4.2,jobs:['sell'],c:0xff8fb1,hat:0xffd23f,sk:0,ic:'🪙'},
  fruteiro:{n:['Beto, colhedor de frutas','Beto, fruit picker','Beto, recolector de frutas'],d:['Colhe as frutas maduras das árvores','Picks ripe fruit from the trees','Recoge la fruta madura de los árboles'],lvl:9,hire:220,sal:25,iv:1.8,spd:4.2,jobs:['fruit'],c:0xffa23a,hat:0x8a5a33,sk:4,ic:'🍎'}};
 const HRT={};let salAcc=0;
-function helperMesh(k){const d=HELP[k],g=new THREE.Group(),b=new THREE.Group();g.add(b);const sk=SKIN[d.sk];
+function helperMesh(k,dd){const d=dd||HELP[k],g=new THREE.Group(),b=new THREE.Group();g.add(b);const sk=SKIN[d.sk];
   for(const s of[-1,1]){b.add(mesh(CYL,M(d.c),s*.15,.32,0,.12,.4,.12));b.add(mesh(SPH,M(0x6b4a2b),s*.15,.1,.05,.15,.11,.2));b.add(mesh(SPH,M(d.c),s*.42,.8,0,.11,.24,.11));b.add(mesh(SPH,M(sk),s*.46,.58,0,.1))}
   b.add(mesh(SPH,M(d.c),0,.82,0,.4,.46,.34));b.add(mesh(SPH,M(sk),0,1.48,0,.36));b.add(mesh(SPH,M(HAIR[d.sk%HAIR.length]),0,1.56,-.07,.37,.33,.35));
   for(const s of[-1,1]){b.add(mesh(SPH,M(0x1d130b),s*.12,1.5,.33,.045));b.add(mesh(SPH,M(0xff9db0),s*.2,1.42,.29,.05,.035,.02))}
@@ -531,6 +533,78 @@ function openHelpers(){const L=lvlOf(st.xp).L;let h=`<div class="intro">${esc(t(
   for(const k in HELP){const d=HELP[k],on=!!(st.helpers&&st.helpers[k]),ok=L>=d.lvl;
     h+=`<div class="row${ok||on?'':' dim'}"><span style="font-size:30px">${d.ic}</span><div class="tx">${esc(nm(d))}<div class="sub">${esc(d.d[LG.indexOf(st.lang)])}</div><div class="sub">${esc(t('salary',{n:d.sal}))}</div></div>${on?`<button class="btn alt" data-act="hfire" data-k="${k}">${esc(t('fire'))}</button>`:ok?`<button class="btn" data-act="hhire" data-k="${k}">${esc(t('hire'))} ${COIN}${d.hire}</button>`:`<span class="st no">${LOCK}${esc(t('lvlN',{n:d.lvl}))}</span>`}</div>`}
   return h}
+// ritmo da barraca e dias especiais
+const EVTS=[{k:'abelhas',ic:'🐝',b:.5,n:['Dia Mundial das Abelhas','World Bee Day','Día Mundial de las Abejas'],f:d=>d.getMonth()===4&&d.getDate()===20},
+ {k:'natal',ic:'🎄',b:.3,n:['Natal','Christmas','Navidad'],f:d=>d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)},
+ {k:'ano',ic:'🎆',b:.3,n:['Ano Novo','New Year','Año Nuevo'],f:d=>(d.getMonth()===11&&d.getDate()===31)||(d.getMonth()===0&&d.getDate()===1)},
+ {k:'junina',ic:'🌽',b:.3,n:['Festa Junina','June Festival','Fiesta de Junio'],f:d=>d.getMonth()===5&&(d.getDate()===23||d.getDate()===24)},
+ {k:'criancas',ic:'🎈',b:.3,n:['Dia das Crianças','Children\'s Day','Día del Niño'],f:d=>d.getMonth()===9&&d.getDate()===12},
+ {k:'domingo',ic:'🍯',b:.25,n:['Domingo do Mel','Honey Sunday','Domingo de la Miel'],f:d=>d.getDay()===0}];
+let rushT=0,rushK=-1,evC=null,evCT=-1e9;
+function todayEv(){const n=Date.now();if(n-evCT>60000){const d=new Date();evC=EVTS.find(e=>e.f(d))||null;evCT=n}return evC}
+const priceMul=()=>{const e=todayEv();return 1+(e?e.b:0)};
+const RUSH=[{iv:9,mx:1},{iv:4.5,mx:2},{iv:1.6,mx:3}];
+function rushNow(){const h=new Date().getHours(),c=rushT%150;let lv=c<50?0:c<110?1:2;const pk=(h>=11&&h<13)||(h>=18&&h<20),e=todayEv();if((pk||e)&&lv===0&&c>=25)lv=1;if(e&&lv===1&&c>=85)lv=2;if((h>=22||h<7)&&lv>1)lv=1;return lv}
+const evRow=()=>{const e=todayEv();return e?`<div class="row"><span style="font-size:28px">${e.ic}</span><div class="tx">${esc(nm(e))}<div class="sub">${esc(t('evBonus',{b:Math.round(e.b*100)}))}</div></div></div>`:''};
+function openJars(){let h=`<h2>${esc(t('myJars'))}</h2><div class="intro">${esc(t('myJarsTxt'))}</div>`+evRow();let tot=0;const own=ownedSp();
+  for(const k of HSP){const n=st.jt[k]|0;if(!n&&!own.includes(k))continue;const pr=Math.round((k==='eu'?JARP:SPPRICE[k])*priceMul());tot+=n*pr;
+    h+=`<div class="row${n?'':' dim'}"><span class="jic big">${JARS(k)}</span><div class="tx">${esc(nm(SP[k]))}<div class="sub">${esc(t('jarVal',{p:pr}))}</div></div><b style="font-size:26px;min-width:40px;text-align:right">${n}</b></div>`}
+  h+=`<div class="intro">${esc(t('jarTot',{n:st.jars,c:tot}))}</div>`+closeBtn();openSheet('jars',h)}
+const rushLb=document.createElement('div');rushLb.className='lb sign';rushLb.style.fontSize='12px';rushLb.addEventListener('click',()=>{ac();sfx.pop();toast(t('rushInfo'))});$('#labels').appendChild(rushLb);
+function rushUI(show){if(!show||!st.cust1){rushLb.style.display='none';return}const e=todayEv(),k=Math.max(0,rushK),s=['😴','🙂','🔥'][k]+' '+t('rush'+k)+(e?' · '+e.ic:'');if(rushLb.dataset.s!==s){rushLb.dataset.s=s;rushLb.textContent=s}placeC(rushLb,shop.localToWorld(tmp.set(-.2,0,1.9)),120,28)}
+// correio: pedidos pela internet
+const POSTL=5,POST_AT=new V3(.9,0,6.5),TRK_A=new V3(6.7,0,5.9),TRK_B=new V3(3.4,0,7.6),TRK_C=new V3(.2,0,8.7);
+const PNAMES=['Ana','Leo','Bia','Davi','Malu','Theo','Lara','Gael','Nina','Caio','Duda','Enzo','Lia','Rafa'],PCITY=['Recife','Manaus','Curitiba','Salvador','Belém','Natal','Goiânia','Floripa','Fortaleza','São Paulo','Porto Alegre','Cuiabá'];
+const postG=new THREE.Group();postG.position.copy(POST_AT);postG.rotation.y=.15;postG.userData={kind:'post'};S.add(postG);
+postG.add(mesh(BOX,M(0x7fb2e5),0,.75,0,1.8,1.5,1.4));{const rf=mesh(new THREE.ConeGeometry(1.5,.8,4),M(0xff6f61),0,1.9,0);rf.rotation.y=Math.PI/4;postG.add(rf)}
+postG.add(mesh(BOX,M(0x8a5a33),0,.5,.71,.5,.9,.05));postG.add(mesh(BOX,M(0xffffff),0,1.25,.72,1.1,.32,.04));postG.add(mesh(BOX,M(0xff6f61),0,1.25,.745,.36,.2,.02));
+postG.add(mesh(CYL,M(0x8a5a33),1.15,.4,.75,.07,.8,.07));postG.add(mesh(BOX,M(0xffd23f),1.15,.9,.75,.42,.32,.32));
+{const a=TRK_A,c=TRK_C,len=a.distanceTo(c)+1.2,rd=mesh(BOX,M(0xd9cfc0),(a.x+c.x)/2,.02,(a.z+c.z)/2,1.5,.04,len);rd.rotation.y=Math.atan2(c.x-a.x,c.z-a.z);rd.receiveShadow=true;S.add(rd)}
+const pileM=[];function postBoxes(){const n=Math.min(6,((st.post&&st.post.list)||[]).filter(o=>o.pk&&!o.ld).length);
+  while(pileM.length<n){const k=pileM.length,b=mesh(BOX,M(0xc89a5a),0,0,0,.45,.4,.45);b.add(mesh(BOX,M(0xffd23f),0,0,0,1.03,.25,1.03));b.position.copy(postG.localToWorld(new V3(-1.4+(k%2)*.5,.2+Math.floor(k/2)*.4,.9+(k%2)*.12)));b.rotation.y=postG.rotation.y+k*.3;S.add(b);pileM.push(b)}
+  while(pileM.length>n)S.remove(pileM.pop())}
+const postMax=()=>{const L=lvlOf(st.xp).L;return L<10?2:L<18?3:4};
+const canPack=o=>Object.keys(o.it).every(k=>(st.jt[k]|0)>=o.it[k]);
+function genOrder(){const L=lvlOf(st.xp).L,P=st.post;let pool=ownedSp();if(!pool.length)pool=['eu'];const sh=pool.slice().sort(()=>Math.random()-.5),ns=L>=12&&sh.length>1&&Math.random()<.5?2:1,it={};
+  for(let i=0;i<ns;i++)it[sh[i]]=Math.min(12,2+Math.floor(Math.random()*(2+L/5)));let v=0;for(const k in it)v+=it[k]*(k==='eu'?JARP:SPPRICE[k]);
+  P.seq=(P.seq|0)+1;return {id:P.seq,it,pay:Math.max(10,Math.round(v*1.5/5)*5),exp:now()+rnd(150,240)*1000*tsv(),who:PNAMES[Math.floor(Math.random()*PNAMES.length)],city:PCITY[Math.floor(Math.random()*PCITY.length)],pk:false}}
+const TRK={g:null,st:'none',wait:6};let postAcc=0;
+function postTick(dt){if(TRK.st==='none'&&TRK.wait>0)TRK.wait-=dt;postAcc+=dt;if(postAcc<1)return;postAcc=0;if(lvlOf(st.xp).L<POSTL)return;const P=st.post||(st.post={list:[],next:0,seq:0}),n=now();
+  P.list=P.list.filter(o=>o.pk||o.exp>n);
+  if(P.list.filter(o=>!o.pk).length<postMax()&&n>=P.next){P.list.push(genOrder());P.next=n+rnd(20,35)*1000*tsv();if(!sheetKind&&started){sfx.chime();toast(t('postNew'))}}
+  if(TRK.st==='none'&&TRK.wait<=0&&P.list.some(o=>o.pk&&!o.ld))trkSpawn();
+  if(sheetKind==='post')openPost()}
+function openPost(){const L=lvlOf(st.xp).L,P=st.post||{list:[]};let h=`<h2>📦 ${esc(t('postT'))}</h2><div class="intro">${esc(t('postIntro'))}</div>`;
+  if(L<POSTL){openSheet('post',h+`<div class="row dim"><div class="tx">${LOCK}${esc(t('postLock',{n:POSTL}))}</div></div>`+closeBtn());return}
+  h+=evRow();const pk=P.list.some(o=>o.pk&&!o.ld);
+  h+=`<div class="row"><span style="font-size:30px">🚚</span><div class="tx">${esc(TRK.st!=='none'?t('trkHere'):pk?t('trkSoon',{s:Math.max(1,Math.ceil(TRK.wait))}):t('trkIdle'))}</div></div>`;
+  for(const o of P.list){const ok=canPack(o);let items='';for(const k in o.it){const miss=!o.pk&&(st.jt[k]|0)<o.it[k];items+=`<span class="oi${miss?' miss':''}"><span class="jic">${JARS(k)}</span>${esc(nm(SP[k]))} ×${o.it[k]}</span> `}
+    const mins=Math.max(1,Math.ceil((o.exp-now())/60000*(6/tsv())));
+    h+=`<div class="row${o.pk?' dim':''}"><span style="font-size:28px">${o.pk?'📦':'💌'}</span><div class="tx">${esc(o.who)} · ${esc(o.city)}<div class="sub">${items}</div><div class="sub">${COIN}${Math.round(o.pay*priceMul())} · ⭐${XP.post}${o.pk?'':' · ⏳ '+esc(t('pMin',{n:mins}))}</div></div>${o.pk?`<span class="st">${esc(t('packed'))}</span>`:`<button class="btn${ok?'':' alt'}" data-act="opack" data-k="${o.id}">${esc(t('packB'))}</button>`}</div>`}
+  if(!P.list.length)h+=`<div class="row dim"><div class="tx">${esc(t('postNone'))}</div></div>`;
+  openSheet('post',h+closeBtn())}
+function packOrder(id){const P=st.post;const o=P&&P.list.find(x=>x.id==id);if(!o||o.pk)return;if(!canPack(o)){sfx.no();const m=Object.keys(o.it).find(k=>(st.jt[k]|0)<o.it[k]);toast(t('needJars',{x:nm(SP[m])}));return}
+  for(const k in o.it)st.jt[k]-=o.it[k];syncJars();o.pk=true;if(TRK.st==='none'&&P.list.filter(x=>x.pk&&!x.ld).length===1)TRK.wait=6;sfx.plant();postBoxes();burst(POST_AT.clone().setY(1.2),[0xc89a5a,0xffd23f],10,2,.06);toast(t('packedT'));save();ui();openPost()}
+function truckMesh(){const g=new THREE.Group();g.add(mesh(BOX,M(0x555555),0,.38,0,1.15,.25,2.5));g.add(mesh(BOX,M(0xf4f4ef),0,1.08,-.35,1.25,1.15,1.7));g.add(mesh(BOX,M(0xffd23f),0,1.1,-.35,1.27,.25,1.72));
+  g.add(mesh(BOX,M(0xff6f61),0,.88,.85,1.15,.8,.75));g.add(mesh(BOX,M(0xbfe6ff),0,1.08,1.23,.95,.33,.04));
+  for(const x of[-.6,.6])for(const z of[-.8,.8]){const w=mesh(CYL,M(0x2a2a2a),x,.28,z,.3,.18,.3);w.rotation.z=Math.PI/2;g.add(w)}
+  g.add(mesh(SPH,M(0xfff6b0),-.4,.7,1.24,.1));g.add(mesh(SPH,M(0xfff6b0),.4,.7,1.24,.1));g.userData={kind:'truck'};return g}
+function hornS(){tone(440,.16,'square',.05);tone(440,.22,'square',.05,1,.24)}
+function trkSpawn(){const g=truckMesh();TRK.g=g;TRK.st='in';g.position.copy(TRK_A);g.rotation.y=Math.atan2(TRK_B.x-TRK_A.x,TRK_B.z-TRK_A.z);g.scale.setScalar(.01);S.add(g);hornS();
+  tween(.4,q=>g.scale.setScalar(Math.max(.01,q)));
+  tween(2.4,q=>{const e=1-Math.pow(1-q,2);g.position.lerpVectors(TRK_A,TRK_B,e);g.position.y=Math.abs(Math.sin(q*30))*.03},()=>{g.position.y=0;trkLoad()})}
+function trkLoad(){TRK.st='park';const P=st.post,list=P.list.filter(o=>o.pk&&!o.ld);const man=helperMesh('carteiro',{c:0x3d6fd8,hat:0x3d6fd8,sk:1}),mg=man.g;
+  const A0=TRK_B.clone().add(new V3(-.3,0,-1.1)),PF=postG.localToWorld(new V3(-1.1,0,1.5));mg.position.copy(A0);S.add(mg);
+  const walk=(a,b,d,done)=>{mg.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);tween(d,q=>{mg.position.lerpVectors(a,b,q);man.b.position.y=Math.abs(Math.sin(q*d*9))*.08},done)};
+  let i=0;const next=()=>{if(i>=list.length){walk(PF,A0,1,()=>{S.remove(mg);trkLeave()});return}const o=list[i++];o.ld=1;postBoxes();
+    const b=mesh(BOX,M(0xc89a5a),0,0,0,.45,.4,.45),s0=PF.clone().setY(.9),e=TRK_B.clone().add(new V3(0,1.3,-.6));S.add(b);
+    tween(.55,q=>{b.position.lerpVectors(s0,e,q);b.position.y+=Math.sin(q*Math.PI)*1.1;b.rotation.y=q*3},()=>{S.remove(b);const ix=P.list.indexOf(o);if(ix>=0)P.list.splice(ix,1);const pay=Math.round(o.pay*priceMul());st.coins+=pay;sfx.coin();floatTxt('+'+pay,e.clone().setY(2.4),COIN);burst(e,[0xffd23f,0xffffff],10,2,.06);ev('post');ui();save();tween(.25,()=>{},next)})};
+  walk(A0,PF,1,next)}
+function trkLeave(){TRK.st='out';const g=TRK.g;hornS();g.rotation.y=Math.atan2(TRK_C.x-TRK_B.x,TRK_C.z-TRK_B.z);
+  tween(2.2,q=>{g.position.lerpVectors(TRK_B,TRK_C,q*q);g.position.y=Math.abs(Math.sin(q*30))*.03},()=>tween(.4,q=>g.scale.setScalar(Math.max(.01,1-q)),()=>{S.remove(g);TRK.g=null;TRK.st='none';TRK.wait=6}))}
+const postLb=document.createElement('div');postLb.className='lb sign';postLb.addEventListener('click',()=>{ac();sfx.pop();openPost()});$('#labels').appendChild(postLb);
+function postUI(show){if(!show){postLb.style.display='none';return}const L=lvlOf(st.xp).L;let s;if(L<POSTL)s=LOCK+POSTL;else{const n=((st.post&&st.post.list)||[]).filter(o=>!o.pk).length;s='📦'+(n?' '+n:'')}
+  if(postLb.dataset.s!==s){postLb.dataset.s=s;postLb.innerHTML=s;postLb.classList.toggle('off',L<POSTL)}placeC(postLb,tmp.copy(POST_AT).setY(2.9),60,36)}
 // visitantes da praça
 const NPCC=[[0xa8754a,0xe8c69a],[0xf2efe9,0xffffff],[0x8a8a8a,0xd8d8d8],[0xe0a060,0xfff0d0],[0x5a3a22,0xc89a6a],[0xffc0d0,0xffffff],[0xd9b38c,0xf5e6d3]],NPCHAT=[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],NPCE=['❤️','😄','🎵','🍯','🌼','✨'];
 const npcs=[];let npcT=3;
@@ -738,7 +812,7 @@ const rwTxt=rw=>[rw.c?COIN+rw.c:'',rw.u?esc(nameOf(rw.u)):'',rw.u2?esc(nameOf(rw
 const closeBtn=k=>`<div class="acts"><button class="btn alt" data-act="close">${esc(t(k||'done'))}</button></div>`;
 const lockBtn=k=>`<button class="btn alt" data-act="lockd">${LOCK}${esc(lvlReq(k)?t('lvlN',{n:lvlReq(k)}):t('quest')+questOf(k))}</button>`;
 function qrow(txt,p,n,rw,btn){return `<div class="row"><div class="tx">${esc(txt)}<div class="sub">${Math.min(p,n)}/${n} · ${rw}</div><div class="pb"><i style="width:${Math.min(100,p/n*100)}%"></i></div></div>${btn}</div>`}
-function openMis(){periods();const m=MAIN[st.main.i];let h=`<h2>${esc(t('missions'))}</h2><h3>${esc(t('main'))}</h3>`;
+function openMis(){periods();const m=MAIN[st.main.i];let h=`<h2>${esc(t('missions'))}</h2>`+evRow()+`<h3>${esc(t('main'))}</h3>`;
   h+=m?qrow(mtxt(m),st.main.p,m.n,rwTxt(m.rw),`<button class="btn" data-act="cm" ${st.main.p>=m.n?'':'disabled'}>${esc(t('claim'))}</button>`):`<div class="row">${esc(t('allMain'))}</div>`;
   for(const [L,lab,ck,bk,brw] of [[st.daily,'daily','cd','cdb',{c:40}],[st.weekly,'weekly','cw','cwb',st.owned.includes('coroa')?{c:60}:{item:'coroa'}]]){h+=`<h3>${esc(t(lab))}</h3>`;
     L.list.forEach((q,i)=>{h+=qrow(mtxt(q),q.p,q.n,COIN+(lab==='daily'?15:wRw()),q.c?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${ck}" data-i="${i}" ${q.p>=q.n?'':'disabled'}>${esc(t('claim'))}</button>`)});
@@ -824,6 +898,7 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='bhive'){if(!slotLand.some(l=>st.land[l])){sfx.no();toast(t('needApiary'));return}const s=freeSlot();if(s<0){sfx.no();toast(t('noSlot'));return}buyHive(s,k);if(st.hives.some(h=>h.s===s))camGoal={t:slotPos[s].clone().setY(.6),z:1.3}}
   else if(a==='bland')buyLand(k);
   else if(a==='pin'){if(!unl(k))return;let bk=barKeys();if(bk.includes(k)){if(bk.length>1)bk=bk.filter(x=>x!==k)}else{if(bk.length>=5){sfx.no();toast(t('barMax'));return}bk.push(k)}st.bar=bk;sfx.pop();save();seedsUI();openInv(true)}
+  else if(a==='opack'){packOrder(k)}
   else if(a==='hhire'){const d=HELP[k];if(!d||(st.helpers&&st.helpers[k])||lvlOf(st.xp).L<d.lvl)return;if(!pay(d.hire))return;st.helpers=st.helpers||{};st.helpers[k]=true;st.hpd=st.hpd||{};st.hpd[k]=dkey(new Date());helperOn(k);sfx.fanfare();burst(HRT[k].pos.clone().setY(1.5),[0xffd23f,0x8be37a,0xffffff],24,3);ev('helper');toast(t('hired',{x:nm(d)}));save();ui();openShop()}
   else if(a==='hfire'){if(st.helpers)delete st.helpers[k];helperOff(k);sfx.pop();save();openShop()}
   else if(a==='bup')upHive(+k);
@@ -887,7 +962,7 @@ function sell(ci){let c=ci!=null?custs[ci]:null;if(!c||c.state!=='wait'){const w
   if(!c){squash(shop,.06);return}const top=c.g.position.clone().setY(2.3);shop.localToWorld(top);const g=c.g,wt=c.want;
   if(!canServe(c)){sfx.no();floatTxt(t('want',{n:wt.n}),top,JARS(wt.sp||'eu'));tween(.5,k=>g.rotation.y=-.5+Math.sin(k*Math.PI*4)*(1-k)*.5);if(wt.sp&&!ownedSp().includes(wt.sp))toast(t('needSp',{x:nm(SP[wt.sp])}));return}
   let n=0,pay=0,nat=0;if(wt.sp){n=Math.min(wt.n,st.jt[wt.sp]);st.jt[wt.sp]-=n;pay=n*SPPRICE[wt.sp];if(wt.sp!=='eu')nat=n}else{let left=wt.n;for(const k of['eu','mandacaia','jatai','urucu','mirim']){const q=Math.min(left,st.jt[k]);st.jt[k]-=q;left-=q;n+=q;pay+=q*(k==='eu'?JARP:SPPRICE[k]);if(k!=='eu')nat+=q}}
-  syncJars();st.coins+=pay;sfx.coin();sfx.giggle();burst(top,[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],24,3.5,.08);floatTxt('+'+pay,top,COIN);
+  syncJars();pay=Math.round(pay*priceMul());st.coins+=pay;sfx.coin();sfx.giggle();burst(top,[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],24,3.5,.08);floatTxt('+'+pay,top,COIN);
   custLeave(c);ev('sell',n);ev('customer');if(nat)ev('special',nat);ui()}
 function custLeave(c,sad){c.state='leave';const g=c.g;tween(.6,k=>{g.position.y=sad?0:Math.sin(k*Math.PI)*.8;g.rotation.y=-.5+k*Math.PI*(sad?1:2)},()=>{const a=g.position.clone();tween(1,k=>{g.position.lerpVectors(a,CSTART,k);g.position.y=Math.abs(Math.sin(k*Math.PI*4))*.35},()=>{shop.remove(g);c.g=null;c.want=null;c.state='none'})})}
 function newWant(){const L=lvlOf(st.xp).L,own=ownedSp(),r=Math.random();
@@ -896,7 +971,7 @@ function newWant(){const L=lvlOf(st.xp).L,own=ownedSp(),r=Math.random();
   return {sp:null,n:1+Math.floor(Math.random()*Math.min(8,2+L/2))}}
 function newCust(){const i=custs.findIndex(c=>c.state==='none');if(i<0)return;const c=custs[i],g=makeCust(Math.random()<.5?'urso':'coelho');g.userData.ci=i;g.position.copy(CSTART);g.rotation.y=-.5;shop.add(g);c.g=g;c.want=newWant();c.state='come';c.t=0;const to=CSLOT[i];
   tween(1.2,k=>{g.position.lerpVectors(CSTART,to,k);g.position.y=Math.abs(Math.sin(k*Math.PI*5))*.35},()=>{g.position.y=0;c.state='wait';sfx.talk()})}
-function custTick(dt){custT+=dt;const busy=custs.filter(c=>c.state!=='none').length;if((st.cust1||st.jars>0)&&busy<custMax()&&custT>2.5&&!custs.some(c=>c.state==='come')){custT=0;newCust()}
+function custTick(dt){custT+=dt;rushT+=dt;const lv=rushNow();if(lv!==rushK){if(lv===2&&!sheetKind&&st.cust1)toast(t('rushOn'));rushK=lv}const busy=custs.filter(c=>c.state!=='none').length;if((st.cust1||st.jars>0)&&busy<Math.min(custMax(),RUSH[lv].mx)&&custT>RUSH[lv].iv&&!custs.some(c=>c.state==='come')){custT=0;newCust()}
   for(const c of custs)if(c.state==='wait'&&c.want.sp){c.t+=dt;if(c.t>60&&st.jt[c.want.sp]<1){floatTxt(t('byeLater'),c.g.position.clone().setY(2.3).applyMatrix4(shop.matrixWorld),null);custLeave(c,1)}}}
 function custUI(show){for(const c of custs){if(show&&c.g&&c.state==='wait'){const k=(c.want.sp||'any')+c.want.n;if(c.el.dataset.w!==k){c.el.dataset.w=k;c.el.innerHTML=JARS(c.want.sp||'eu')+'× '+c.want.n+(c.want.sp?`<small style="font-size:12px;margin-left:2px">${esc(nm(SP[c.want.sp]))}</small>`:'')}
     const q=place(c.el,shop.localToWorld(tmp.copy(c.g.position).setY(2.25+custs.indexOf(c)*.6)));c.el.style.display='';occ.push([q[0],q[1],90,34])}else c.el.style.display='none'}}
@@ -952,7 +1027,7 @@ function tap(x,y){mv.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamer
   for(const h of ray.intersectObjects(S.children,true)){let o=h.object;if(o.userData.skip||!visible(o))continue;while(o&&!o.userData.kind)o=o.parent;if(!o)continue;const u=o.userData;
     if(u.kind==='plot'||u.kind==='flower'){if(plotLand[u.i]&&!st.land[plotLand[u.i]])landTap(plotLand[u.i]);else plotTap(u.i)}
     else if(u.kind==='tspot'||u.kind==='tree')treeTap(u.i);else if(u.kind==='hive')hiveTap(u.hi);else if(u.kind==='slot')openHiveShop(u.s);
-    else if(u.kind==='land')landTap(u.id);else if(u.kind==='cust')sell(u.ci);else if(u.kind==='npc')npcTap(u.npc);else if(u.kind==='shop')sell();
+    else if(u.kind==='land')landTap(u.id);else if(u.kind==='cust')sell(u.ci);else if(u.kind==='npc')npcTap(u.npc);else if(u.kind==='post'){sfx.pop();openPost()}else if(u.kind==='truck')hornS();else if(u.kind==='shop')sell();
     else if(u.kind==='bee'){u.b.spin=1;sfx.giggle();burst(u.b.g.position,[0xffd23f,0xffffff],6,1.2,.05);ev('bee')}
     else if(u.kind==='avatar'){AV.wave=1.2;sfx.giggle();openWar()}return}}
 
@@ -962,11 +1037,11 @@ function applyLang(){document.documentElement.lang=st.lang==='pt'?'pt-BR':st.lan
   document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));seedsUI();landsUI();misUI();$('#rst').dataset.arm='';for(const o of hiveRT)if(o)o.st=''}
 $('#fast').checked=st.fast!==false;$('#fast').addEventListener('change',e=>{st.fast=e.target.checked;save();syncPlants()});
 $('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();st.lang=b.dataset.l;sfx.pop();save();applyLang()});
-$('#play').addEventListener('click',()=>{if(offAdd>0){const n=offAdd;setTimeout(()=>showAway(n),900);offAdd=0}ac();startBuzz();sfx.fanfare();started=true;$('#start').classList.add('hidden');$('#game').classList.remove('hidden');camGoal={t:new V3(0,.6,.4),z:1}});
+$('#play').addEventListener('click',()=>{if(offAdd>0){const n=offAdd;setTimeout(()=>showAway(n),900);offAdd=0}ac();startBuzz();sfx.fanfare();started=true;$('#start').classList.add('hidden');setTimeout(()=>{const e=todayEv();if(e)toast(e.ic+' '+t('evToday',{x:nm(e),b:Math.round(e.b*100)}))},2500);$('#game').classList.remove('hidden');camGoal={t:new V3(0,.6,.4),z:1}});
 $('#bHome').addEventListener('click',()=>{closeSheet();started=false;$('#game').classList.add('hidden');$('#start').classList.remove('hidden')});
 const tool=(id,fn)=>$(id).addEventListener('click',()=>{ac();sfx.pop();fn()});
 tool('#bMis',openMis);tool('#bAds',openAds);tool('#track',openMis);tool('#bShop',openShop);tool('#bInv',openInv);tool('#bBees',openBees);tool('#bWar',openWar);
-$('#pCoins').addEventListener('click',()=>{ac();sfx.pop();openInv()});$('#pJars').addEventListener('click',()=>{ac();sfx.pop();openInv()});$('#pLvl').addEventListener('click',()=>{ac();sfx.pop();openLvl()});
+$('#pCoins').addEventListener('click',()=>{ac();sfx.pop();openInv()});$('#pJars').addEventListener('click',()=>{ac();sfx.pop();openJars()});$('#pLvl').addEventListener('click',()=>{ac();sfx.pop();openLvl()});
 $('#snd').addEventListener('click',()=>{ac();openCfg()});
 function openCfg(){const v=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});const row=(k,ic)=>`<div class="row"><span style="font-size:26px">${ic}</span><div class="tx">${esc(t('v_'+k))}<input type="range" min="0" max="100" value="${Math.round(v[k]*100)}" data-vol="${k}" style="width:100%;height:34px;accent-color:#f0a020"></div></div>`;
   openSheet('cfg',`<h2>${esc(t('settings'))}</h2><button class="btn${v.m?'':' alt'}" data-act="mute" style="width:100%;margin-bottom:8px">${v.m?'🔇':'🔊'} ${esc(t(v.m?'unmute':'muteAll'))}</button>${row('mus','🎵')}${row('amb','🐝')}${row('sfx','👆')}`+closeBtn())}
@@ -978,7 +1053,7 @@ function offGain(){let n=0;if(!st.seen)return 0;const el=(now()-st.seen)/1000;fo
 let offAdd=offGain();
 function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.replace('<svg','<svg style="width:28px;height:28px;vertical-align:-7px"')} ${esc(t('offline',{n}))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('done'))}</button>${adsToday().n<3?`<button class="btn" data-act="dblaway" data-k="${n}">▶ ${esc(t('dbl'))}</button>`:''}</div>`)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(BUS){BUS.mus.gain.cancelScheduledValues(0);BUS.mus.gain.value=0;BUS.amb.gain.value=0;BUS.sfx.gain.value=0}if(AC)AC.suspend().catch(()=>{});return}if(AC)AC.resume().then(()=>{if(AC)musT=AC.currentTime+.1;applyVol()}).catch(()=>{});applyVol();if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
-periods();st.hives.forEach((h,i)=>addHiveRT(i,false));st.deco.forEach(k=>DECO[k]&&placeDeco(k,false));for(const k in (st.helpers||{}))if(HELP[k])helperOn(k);syncPlants();buildAvatar();landsUI();ui();applyLang();
+periods();st.hives.forEach((h,i)=>addHiveRT(i,false));st.deco.forEach(k=>DECO[k]&&placeDeco(k,false));for(const k in (st.helpers||{}))if(HELP[k])helperOn(k);((st.post&&st.post.list)||[]).forEach(o=>o.ld=0);postBoxes();syncPlants();buildAvatar();landsUI();ui();applyLang();
 let tick=0,time=0,ptick=0;const clock=new THREE.Clock();
 let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){const tn=performance.now();if(tn-lastFrm<31)return;lastFrm=tn}if(document.hidden===true)return;const dt=Math.min(.05,clock.getDelta());time+=dt;
   if(!started)theta+=dt*.06;
@@ -989,7 +1064,7 @@ let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){
   tick+=dt;if(tick>.3){tick=0;syncPlants(true);necTick()}ptick+=dt;if(ptick>5){ptick=0;periods();misUI()}
   let flying=0;for(const b of bees){updBee(b,dt,time);if(b.state==='toFlower'||b.state==='toHome')flying++}
   if(buzzG)buzzG.gain.setTargetAtTime(muted?0:Math.min(.03,.004+flying*.003),AC.currentTime,.3);
-  updAvatar(dt,time);if(started){helpersTick(dt,time,!sheetKind);npcTick(dt,time,!sheetKind)}
+  updAvatar(dt,time);if(started){helpersTick(dt,time,!sheetKind);npcTick(dt,time,!sheetKind);postTick(dt)}
   for(const q of parts)if(q.life>0){q.life-=dt;q.v.y-=q.gr*dt;q.m.position.addScaledVector(q.v,dt);if(q.life<=0)q.m.visible=false}
   for(const c of clouds){c.userData.a+=dt*.012;c.position.x=-2+Math.cos(c.userData.a)*c.userData.r;c.position.z=-2+Math.sin(c.userData.a)*c.userData.r}
   plantRT.forEach((r,i)=>{if(r)r.g.rotation.z=Math.sin(time*1.5+i)*.04});
@@ -998,7 +1073,7 @@ let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){
   st.hives.forEach((h,i)=>{const o=hiveRT[i],cap=capOf(h),full=!HT[h.type].pol&&h.honey>=cap;o.b.rotation.z=full?Math.sin(time*6)*.02:0;o.drips.forEach(d=>d.visible=full);
     const s=HT[h.type].pol?'p':full?'f':'b'+h.honey;if(o.st!==s){o.st=s;o.el.innerHTML=s==='p'?`<div class="badge" style="background:#ff8fb1">🌸 ${esc(t('polB'))}</div>`:full?`<div class="badge">${esc(t('full'))}</div>`:`<div class="hm"><i style="width:${h.honey/cap*100}%"></i></div>`}
     o.el.style.display=show?'':'none';if(show){const q=place(o.el,o.topW);occ.push([q[0],q[1],60,26])}});
-  custUI(show);
+  custUI(show);rushUI(show);postUI(show);
   treeLbl.forEach((e,i)=>{const v=show&&TR[sel]&&!st.trees[i]&&(!treeLand[i]||st.land[treeLand[i]]);if(!v)e.style.display='none';else placeC(e,tmp.copy(treePos[i]).setY(1.2),40,40)});
   slotG.forEach((g,s)=>{const e=g.userData.el,v=show&&st.land[slotLand[s]]&&!st.hives.some(h=>h.s===s);if(!v)e.style.display='none';else placeC(e,tmp.copy(g.position).setY(.9),40,40)});
   for(const id in expRT){const r=expRT[id],v=show&&!st.land[id];if(!v)r.el.style.display='none';else placeC(r.el,tmp.copy(EXP[id].at).setY(1.9),pinOpen['e'+id]?220:40,36)}
