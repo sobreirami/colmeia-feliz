@@ -495,7 +495,9 @@ function bigHTML(){bigCheck();const b=st.big;if(!b)return lvlOf(st.xp).L<5?`<h3>
 // ---------- ajudantes ----------
 const HELP={geral:{n:['Tico, faz-tudo','Tico, handyman','Tico, manitas'],d:['Colhe mel e planta flores, um pouco mais devagar','Harvests honey and plants flowers, but slowly','Cosecha miel y planta flores, pero despacio'],lvl:3,hire:80,sal:12,iv:2.5,spd:4,jobs:['hive','plant'],c:0x8fd3ff,hat:0xe8c66a,sk:1,ic:'🧰'},
  jardineiro:{n:['Flora, jardineira','Flora, gardener','Flora, jardinera'],d:['Colhe sementes das flores murchas e replanta rápido','Collects seeds from wilted flowers and replants fast','Recoge semillas de flores marchitas y replanta rápido'],lvl:5,hire:150,sal:20,iv:.8,spd:6,jobs:['plant'],c:0x58b84c,hat:0xffb3c8,sk:2,ic:'🌱'},
- apicultor:{n:['Zeca, apicultor','Zeca, beekeeper','Zeca, apicultor'],d:['Colhe o mel das colmeias cheias rapidinho','Harvests full hives quickly','Cosecha las colmenas llenas rapidito'],lvl:7,hire:200,sal:30,iv:.8,spd:6,jobs:['hive'],c:0xf4f4ef,hat:0xf6f4ea,sk:3,ic:'🍯',veil:1}};
+ apicultor:{n:['Zeca, apicultor','Zeca, beekeeper','Zeca, apicultor'],d:['Colhe o mel das colmeias cheias rapidinho','Harvests full hives quickly','Cosecha las colmenas llenas rapidito'],lvl:7,hire:200,sal:30,iv:.8,spd:6,jobs:['hive'],c:0xf4f4ef,hat:0xf6f4ea,sk:3,ic:'🍯',veil:1},
+ vendedor:{n:['Lia, vendedora','Lia, seller','Lía, vendedora'],d:['Atende os clientes da barraquinha e vende seu mel','Serves stall customers and sells your honey','Atiende a los clientes del puesto y vende tu miel'],lvl:6,hire:180,sal:25,iv:.8,spd:6,jobs:['sell'],c:0xff8fb1,hat:0xffd23f,sk:0,ic:'🪙'},
+ fruteiro:{n:['Beto, colhedor de frutas','Beto, fruit picker','Beto, recolector de frutas'],d:['Colhe as frutas maduras das árvores','Picks ripe fruit from the trees','Recoge la fruta madura de los árboles'],lvl:9,hire:220,sal:25,iv:.8,spd:6,jobs:['fruit'],c:0xffa23a,hat:0x8a5a33,sk:4,ic:'🍎'}};
 const HRT={};let salAcc=0;
 function helperMesh(k){const d=HELP[k],g=new THREE.Group(),b=new THREE.Group();g.add(b);const sk=SKIN[d.sk];
   for(const s of[-1,1]){b.add(mesh(CYL,M(d.c),s*.15,.32,0,.12,.4,.12));b.add(mesh(SPH,M(0x6b4a2b),s*.15,.1,.05,.15,.11,.2));b.add(mesh(SPH,M(d.c),s*.42,.8,0,.11,.24,.11));b.add(mesh(SPH,M(sk),s*.46,.58,0,.1))}
@@ -503,23 +505,25 @@ function helperMesh(k){const d=HELP[k],g=new THREE.Group(),b=new THREE.Group();g
   for(const s of[-1,1]){b.add(mesh(SPH,M(0x1d130b),s*.12,1.5,.33,.045));b.add(mesh(SPH,M(0xff9db0),s*.2,1.42,.29,.05,.035,.02))}
   b.add(mesh(CYL,M(d.hat),0,1.8,0,.6,.04,.6));b.add(mesh(CYL,M(d.hat),0,1.93,0,.3,.24,.3));
   if(d.veil){const v=mesh(OCYL,M(0x2a2a2a,{transparent:true,opacity:.32,side:THREE.DoubleSide}),0,1.52,0,.5,.55,.5);v.castShadow=false;b.add(v)}
-  if(k==='jardineiro'){const w=mesh(CYL,M(0x5ec8ff),.5,.5,.15,.1,.18,.1);b.add(w)}if(k==='geral'){b.add(mesh(BOX,M(0xff6f61),0,.9,-.36,.4,.42,.18))}
+  if(k==='jardineiro'){const w=mesh(CYL,M(0x5ec8ff),.5,.5,.15,.1,.18,.1);b.add(w)}if(k==='geral'){b.add(mesh(BOX,M(0xff6f61),0,.9,-.36,.4,.42,.18))}if(k==='vendedor'){b.add(mesh(BOX,M(0xffffff),0,.7,.3,.5,.5,.06))}if(k==='fruteiro'){b.add(mesh(CYL,M(0xc89a5a),.5,.55,.15,.2,.18,.2));b.add(mesh(SPH,M(0xff4d4d),.5,.68,.15,.09))}
   g.scale.setScalar(.85);g.userData={kind:'helper',k};return {g,b}}
 function helperOn(k){if(HRT[k])return;const m=helperMesh(k),el=document.createElement('div');el.className='lb';el.style.fontSize='18px';$('#labels').appendChild(el);
   const pos=new V3(rnd(-2,2),0,rnd(1,3));m.g.position.copy(pos);S.add(m.g);HRT[k]={g:m.g,b:m.b,el,pos,tg:null,t:rnd(1,3),zz:false}}
 function helperOff(k){const r=HRT[k];if(!r)return;S.remove(r.g);r.el.remove();delete HRT[k]}
-const visPlot=i=>!plotLand[i]||st.land[plotLand[i]];
+const visPlot=i=>!plotLand[i]||st.land[plotLand[i]],visTree=i=>!treeLand[i]||st.land[treeLand[i]],tgKey=t=>t.job[0]+t.i;
 function helperFind(k,claimed){const d=HELP[k];for(const job of d.jobs){
   if(job==='hive'){const hi=st.hives.findIndex((h,i)=>!HT[h.type].pol&&h.honey>=capOf(h)&&!claimed.has('h'+i));if(hi>=0)return {job,i:hi,at:hiveRT[hi].g.position.clone().add(new V3(0,0,1.3))}}
+  else if(job==='sell'){const ci=custs.findIndex((c,j)=>c.state==='wait'&&canServe(c)&&!claimed.has('s'+j));if(ci>=0)return {job,i:ci,at:shop.localToWorld(new V3(1.1,0,-.35))}}
+  else if(job==='fruit'){const ti=st.trees.findIndex((p,j)=>visTree(j)&&p&&stageT(p)==='fruto'&&!claimed.has('f'+j));if(ti>=0)return {job,i:ti,at:treePos[ti].clone().add(new V3(0,0,1.3))}}
   else{let i=st.plots.findIndex((p,j)=>visPlot(j)&&p&&stageF(p)===4&&!claimed.has('p'+j));if(i<0)i=st.plots.findIndex((p,j)=>visPlot(j)&&!p&&st.pmem&&st.pmem[j]&&!claimed.has('p'+j));if(i>=0)return {job,i,at:plotPos[i].clone().add(new V3(0,0,.9))}}}return null}
-function helperDo(r){const tg=r.tg;if(tg.job==='hive'){const h=st.hives[tg.i];if(h&&h.honey>=capOf(h))hiveTap(tg.i);return}
+function helperDo(r){const tg=r.tg;if(tg.job==='sell'){const c=custs[tg.i];if(c&&c.state==='wait'&&canServe(c))sell(tg.i);return}if(tg.job==='fruit'){const p=st.trees[tg.i];if(p&&stageT(p)==='fruto')treeTap(tg.i);return}if(tg.job==='hive'){const h=st.hives[tg.i];if(h&&h.honey>=capOf(h))hiveTap(tg.i);return}
   const i=tg.i,p=st.plots[i];if(p&&stageF(p)===4){plotTap(i);return}
   if(!p){const k=st.pmem&&st.pmem[i];if(!k||!FL[k]||!unl(k))return;if(st.seeds[k]>0)st.seeds[k]--;else{if(st.coins<FL[k].cost)return;st.coins-=FL[k].cost}st.plots[i]={t:k,at:now()};syncPlants();const g=plantRT[i]&&plantRT[i].g;if(g){g.scale.setScalar(.01);tween(.8,q=>g.scale.setScalar(Math.max(.01,elastic(q))))}burst(plotPos[i].clone().setY(.4),[0x8a5a33,0x9bdc72],8,1.6,.07);ev('plant');ui()}}
 function helpersTick(dt,time,show){const ks=Object.keys(HRT);if(!ks.length)return;
   const dk=dkey(new Date());st.hpd=st.hpd||{};
-  const claimed=new Set(ks.map(k=>HRT[k].tg).filter(Boolean).map(t=>(t.job==='hive'?'h':'p')+t.i));
+  const claimed=new Set(ks.map(k=>HRT[k].tg).filter(Boolean).map(tgKey));
   for(const k of ks){const r=HRT[k],d=HELP[k];if(st.hpd[k]!==dk&&st.coins>=d.sal){st.coins-=d.sal;st.hpd[k]=dk;st.stats=st.stats||{};st.stats.salary=(st.stats.salary|0)+d.sal;$('#coins').textContent=st.coins;floatTxt('-'+d.sal+' 🪙',tmp.copy(r.pos).setY(2.4));save()}r.zz=st.hpd[k]!==dk;
-    if(!r.zz){if(!r.tg){r.t-=dt;if(r.t<=0){r.tg=helperFind(k,claimed);r.t=d.iv;if(r.tg){claimed.add((r.tg.job==='hive'?'h':'p')+r.tg.i);if(r.pos.distanceTo(r.tg.at)>9){burst(r.pos.clone().setY(1),[0xffffff],8,2,.06);r.pos.copy(r.tg.at);r.pos.x+=1.5}}}}
+    if(!r.zz){if(!r.tg){r.t-=dt;if(r.t<=0){r.tg=helperFind(k,claimed);r.t=d.iv;if(r.tg){claimed.add(tgKey(r.tg));if(r.pos.distanceTo(r.tg.at)>9){burst(r.pos.clone().setY(1),[0xffffff],8,2,.06);r.pos.copy(r.tg.at);r.pos.x+=1.5}}}}
       else{const dv=tmp.copy(r.tg.at).sub(r.pos);dv.y=0;const L=dv.length();if(L<.25){helperDo(r);r.tg=null;r.t=d.iv}else{dv.multiplyScalar(Math.min(L,dt*d.spd)/L);r.pos.add(dv);r.g.rotation.y=Math.atan2(dv.x,dv.z)}}}
     r.g.position.copy(r.pos);r.b.position.y=r.tg&&!r.zz?Math.abs(Math.sin(time*9))*.08:0;
     const lab=r.zz?'💤':r.tg?d.ic:'';if(r.el.dataset.l!==lab){r.el.dataset.l=lab;r.el.textContent=lab}r.el.style.display=show&&lab?'':'none';if(show&&lab)place(r.el,tmp.copy(r.pos).setY(2.2))}}
@@ -527,6 +531,22 @@ function openHelpers(){const L=lvlOf(st.xp).L;let h=`<div class="intro">${esc(t(
   for(const k in HELP){const d=HELP[k],on=!!(st.helpers&&st.helpers[k]),ok=L>=d.lvl;
     h+=`<div class="row${ok||on?'':' dim'}"><span style="font-size:30px">${d.ic}</span><div class="tx">${esc(nm(d))}<div class="sub">${esc(d.d[LG.indexOf(st.lang)])}</div><div class="sub">${esc(t('salary',{n:d.sal}))}</div></div>${on?`<button class="btn alt" data-act="hfire" data-k="${k}">${esc(t('fire'))}</button>`:ok?`<button class="btn" data-act="hhire" data-k="${k}">${esc(t('hire'))} ${COIN}${d.hire}</button>`:`<span class="st no">${LOCK}${esc(t('lvlN',{n:d.lvl}))}</span>`}</div>`}
   return h}
+// visitantes da praça
+const NPCC=[[0xa8754a,0xe8c69a],[0xf2efe9,0xffffff],[0x8a8a8a,0xd8d8d8],[0xe0a060,0xfff0d0],[0x5a3a22,0xc89a6a],[0xffc0d0,0xffffff],[0xd9b38c,0xf5e6d3]],NPCHAT=[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],NPCE=['❤️','😄','🎵','🍯','🌼','✨'];
+const npcs=[];let npcT=3;
+function npcMax(){if(!st.land.praca)return 0;const n=st.deco.filter(k=>DECO[k]&&(DECO[k].land||'praca')==='praca').length;return Math.min(4,1+Math.floor(n/3))}
+function npcPt(){const c=LANDS.praca.c,a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(LANDS.praca.r-1.8);return new V3(c.x+Math.cos(a)*r,0,c.z+Math.sin(a)*r)}
+function npcAdd(){const col=NPCC[Math.floor(Math.random()*NPCC.length)],g=makeCust(Math.random()<.5?'urso':'coelho',col[0],col[1]);g.userData={kind:'npc'};
+  if(Math.random()<.6){const hc=NPCHAT[Math.floor(Math.random()*NPCHAT.length)];g.add(mesh(CYL,M(hc),0,1.82,0,.32,.05,.32));g.add(mesh(CYL,M(hc),0,1.94,0,.2,.2,.2))}
+  const el=document.createElement('div');el.className='lb';el.style.fontSize='18px';el.style.display='none';$('#labels').appendChild(el);
+  const c=LANDS.praca.c,a=Math.random()*Math.PI*2,pos=new V3(c.x+Math.cos(a)*(LANDS.praca.r-1),0,c.z+Math.sin(a)*(LANDS.praca.r-1));g.position.copy(pos);g.scale.setScalar(.01);S.add(g);tween(.5,k=>g.scale.setScalar(.85*Math.max(.01,elastic(k))));
+  const n={g,el,pos,tg:npcPt(),w:0,life:rnd(40,80),emo:0,spd:rnd(1,1.6)};g.userData.npc=n;npcs.push(n)}
+function npcTap(n){n.emo=2;n.el.textContent=NPCE[Math.floor(Math.random()*NPCE.length)];sfx.giggle();burst(n.pos.clone().setY(2),[0xff8fb1,0xffd23f],8,1.4,.06);n.w=1.5}
+function npcTick(dt,time,show){const max=npcMax();npcT-=dt;if(npcs.length<max&&npcT<=0){npcT=rnd(4,9);npcAdd()}
+  for(let i=npcs.length-1;i>=0;i--){const n=npcs[i];n.life-=dt;
+    if(n.life<0&&!n.out){n.out=1;n.tg=null;tween(.5,k=>n.g.scale.setScalar(.85*(1-k)+.01),()=>{S.remove(n.g);n.el.remove()});npcs.splice(i,1);continue}
+    if(n.w>0){n.w-=dt;n.g.position.y=0}else{const dv=tmp.copy(n.tg).sub(n.pos);dv.y=0;const L=dv.length();if(L<.2){n.tg=npcPt();n.w=rnd(1.5,5);if(Math.random()<.35){n.emo=2.2;n.el.textContent=NPCE[Math.floor(Math.random()*NPCE.length)]}}else{dv.multiplyScalar(Math.min(L,dt*n.spd)/L);n.pos.add(dv);n.g.rotation.y=Math.atan2(dv.x,dv.z);n.g.position.y=Math.abs(Math.sin(time*8+i))*.15}}
+    n.g.position.x=n.pos.x;n.g.position.z=n.pos.z;n.emo-=dt;const vis=show&&n.emo>0;n.el.style.display=vis?'':'none';if(vis)place(n.el,tmp.copy(n.pos).setY(2.3))}}
 // canteiros e covas de árvore
 const plotPos=[],plotLand=[];
 [-.6,1.2,3].forEach(z=>[-3.9,-2.1,-.3].forEach(x=>{plotPos.push(new V3(x,0,z));plotLand.push(null)}));
@@ -599,7 +619,7 @@ shop.add(mesh(BOX,M(0xc98b4f),0,.45,0,2.4,.9,.9));shop.add(mesh(BOX,M(0xa4693a),
 for(const x of[-1.18,1.18])shop.add(mesh(CYL,M(0xa4693a),x,1.15,-.38,.07,2.3,.07));
 for(let k=0;k<6;k++){const s=mesh(BOX,M(k%2?0xffffff:0xff6f61),-1.08+k*.43,2.3,.05,.43,.08,1.35);s.rotation.x=.35;shop.add(s)}
 const shelfJars=[];for(let k=0;k<6;k++){const j=new THREE.Group();j.position.set(-.95+k*.38,1.02,.1);j.add(mesh(CYL,M(0xf5a623,{roughness:.25}),0,.15,0,.13,.3,.13));j.add(mesh(CYL,M(0xe5534b),0,.33,0,.14,.06,.14));j.visible=false;shop.add(j);shelfJars.push(j)}
-function makeCust(kind){const g=new THREE.Group();g.userData={kind:'cust'};const bun=kind==='coelho',body=bun?0xf2efe9:0xa8754a,light=bun?0xffffff:0xe8c69a,inner=0xffb3c1;
+function makeCust(kind,bc,lc){const g=new THREE.Group();g.userData={kind:'cust'};const bun=kind==='coelho',body=bc||(bun?0xf2efe9:0xa8754a),light=lc||(bun?0xffffff:0xe8c69a),inner=0xffb3c1;
   g.add(mesh(SPH,M(body),0,.62,0,.5,.58,.45));g.add(mesh(SPH,M(light),0,.58,.28,.34,.4,.2));g.add(mesh(SPH,M(body),0,1.42,0,.42));
   for(const s of[-1,1]){g.add(mesh(SPH,M(body),s*.2,.08,.1,.17,.1,.23));const arm=mesh(SPH,M(body),s*.47,.78,0,.13,.3,.13);arm.rotation.z=s*.45;g.add(arm);
     if(bun){const e=mesh(SPH,M(body),s*.16,2,0,.1,.4,.08);e.rotation.z=s*.15;g.add(e);g.add(mesh(SPH,M(inner),s*.16,2,.05,.05,.3,.04))}else{g.add(mesh(SPH,M(body),s*.3,1.76,0,.15));g.add(mesh(SPH,M(inner),s*.3,1.76,.07,.08))}
@@ -932,7 +952,7 @@ function tap(x,y){mv.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamer
   for(const h of ray.intersectObjects(S.children,true)){let o=h.object;if(o.userData.skip||!visible(o))continue;while(o&&!o.userData.kind)o=o.parent;if(!o)continue;const u=o.userData;
     if(u.kind==='plot'||u.kind==='flower'){if(plotLand[u.i]&&!st.land[plotLand[u.i]])landTap(plotLand[u.i]);else plotTap(u.i)}
     else if(u.kind==='tspot'||u.kind==='tree')treeTap(u.i);else if(u.kind==='hive')hiveTap(u.hi);else if(u.kind==='slot')openHiveShop(u.s);
-    else if(u.kind==='land')landTap(u.id);else if(u.kind==='cust')sell(u.ci);else if(u.kind==='shop')sell();
+    else if(u.kind==='land')landTap(u.id);else if(u.kind==='cust')sell(u.ci);else if(u.kind==='npc')npcTap(u.npc);else if(u.kind==='shop')sell();
     else if(u.kind==='bee'){u.b.spin=1;sfx.giggle();burst(u.b.g.position,[0xffd23f,0xffffff],6,1.2,.05);ev('bee')}
     else if(u.kind==='avatar'){AV.wave=1.2;sfx.giggle();openWar()}return}}
 
@@ -969,7 +989,7 @@ let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){
   tick+=dt;if(tick>.3){tick=0;syncPlants(true);necTick()}ptick+=dt;if(ptick>5){ptick=0;periods();misUI()}
   let flying=0;for(const b of bees){updBee(b,dt,time);if(b.state==='toFlower'||b.state==='toHome')flying++}
   if(buzzG)buzzG.gain.setTargetAtTime(muted?0:Math.min(.03,.004+flying*.003),AC.currentTime,.3);
-  updAvatar(dt,time);if(started)helpersTick(dt,time,started&&!sheetKind);
+  updAvatar(dt,time);if(started){helpersTick(dt,time,!sheetKind);npcTick(dt,time,!sheetKind)}
   for(const q of parts)if(q.life>0){q.life-=dt;q.v.y-=q.gr*dt;q.m.position.addScaledVector(q.v,dt);if(q.life<=0)q.m.visible=false}
   for(const c of clouds){c.userData.a+=dt*.012;c.position.x=-2+Math.cos(c.userData.a)*c.userData.r;c.position.z=-2+Math.sin(c.userData.a)*c.userData.r}
   plantRT.forEach((r,i)=>{if(r)r.g.rotation.z=Math.sin(time*1.5+i)*.04});
