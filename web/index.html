@@ -493,9 +493,9 @@ function bigHTML(){bigCheck();const b=st.big;if(!b)return lvlOf(st.xp).L<5?`<h3>
   return h+`<div class="sub">${esc(t('reward'))}: ${COIN}${b.c} · 🏆</div></div><button class="btn" data-act="bigdo">${esc(t('deliver'))}</button></div>`}
 
 // ---------- ajudantes ----------
-const HELP={geral:{n:['Tico, faz-tudo','Tico, handyman','Tico, manitas'],d:['Colhe mel e planta flores, mas devagar','Harvests honey and plants flowers, but slowly','Cosecha miel y planta flores, pero despacio'],lvl:3,hire:80,sal:12,iv:9,spd:1.6,jobs:['hive','plant'],c:0x8fd3ff,hat:0xe8c66a,sk:1,ic:'🧰'},
- jardineiro:{n:['Flora, jardineira','Flora, gardener','Flora, jardinera'],d:['Colhe sementes das flores murchas e replanta rápido','Collects seeds from wilted flowers and replants fast','Recoge semillas de flores marchitas y replanta rápido'],lvl:5,hire:150,sal:20,iv:3.5,spd:2.6,jobs:['plant'],c:0x58b84c,hat:0xffb3c8,sk:2,ic:'🌱'},
- apicultor:{n:['Zeca, apicultor','Zeca, beekeeper','Zeca, apicultor'],d:['Colhe o mel das colmeias cheias rapidinho','Harvests full hives quickly','Cosecha las colmenas llenas rapidito'],lvl:7,hire:200,sal:30,iv:3.5,spd:2.6,jobs:['hive'],c:0xf4f4ef,hat:0xf6f4ea,sk:3,ic:'🍯',veil:1}};
+const HELP={geral:{n:['Tico, faz-tudo','Tico, handyman','Tico, manitas'],d:['Colhe mel e planta flores, um pouco mais devagar','Harvests honey and plants flowers, but slowly','Cosecha miel y planta flores, pero despacio'],lvl:3,hire:80,sal:12,iv:2.5,spd:4,jobs:['hive','plant'],c:0x8fd3ff,hat:0xe8c66a,sk:1,ic:'🧰'},
+ jardineiro:{n:['Flora, jardineira','Flora, gardener','Flora, jardinera'],d:['Colhe sementes das flores murchas e replanta rápido','Collects seeds from wilted flowers and replants fast','Recoge semillas de flores marchitas y replanta rápido'],lvl:5,hire:150,sal:20,iv:.8,spd:6,jobs:['plant'],c:0x58b84c,hat:0xffb3c8,sk:2,ic:'🌱'},
+ apicultor:{n:['Zeca, apicultor','Zeca, beekeeper','Zeca, apicultor'],d:['Colhe o mel das colmeias cheias rapidinho','Harvests full hives quickly','Cosecha las colmenas llenas rapidito'],lvl:7,hire:200,sal:30,iv:.8,spd:6,jobs:['hive'],c:0xf4f4ef,hat:0xf6f4ea,sk:3,ic:'🍯',veil:1}};
 const HRT={};let salAcc=0;
 function helperMesh(k){const d=HELP[k],g=new THREE.Group(),b=new THREE.Group();g.add(b);const sk=SKIN[d.sk];
   for(const s of[-1,1]){b.add(mesh(CYL,M(d.c),s*.15,.32,0,.12,.4,.12));b.add(mesh(SPH,M(0x6b4a2b),s*.15,.1,.05,.15,.11,.2));b.add(mesh(SPH,M(d.c),s*.42,.8,0,.11,.24,.11));b.add(mesh(SPH,M(sk),s*.46,.58,0,.1))}
@@ -519,7 +519,7 @@ function helpersTick(dt,time,show){const ks=Object.keys(HRT);if(!ks.length)retur
   const dk=dkey(new Date());st.hpd=st.hpd||{};
   const claimed=new Set(ks.map(k=>HRT[k].tg).filter(Boolean).map(t=>(t.job==='hive'?'h':'p')+t.i));
   for(const k of ks){const r=HRT[k],d=HELP[k];if(st.hpd[k]!==dk&&st.coins>=d.sal){st.coins-=d.sal;st.hpd[k]=dk;st.stats=st.stats||{};st.stats.salary=(st.stats.salary|0)+d.sal;$('#coins').textContent=st.coins;floatTxt('-'+d.sal+' 🪙',tmp.copy(r.pos).setY(2.4));save()}r.zz=st.hpd[k]!==dk;
-    if(!r.zz){if(!r.tg){r.t-=dt;if(r.t<=0){r.tg=helperFind(k,claimed);r.t=d.iv;if(r.tg){claimed.add((r.tg.job==='hive'?'h':'p')+r.tg.i);if(r.pos.distanceTo(r.tg.at)>14){burst(r.pos.clone().setY(1),[0xffffff],8,2,.06);r.pos.copy(r.tg.at);r.pos.x+=1.5}}}}
+    if(!r.zz){if(!r.tg){r.t-=dt;if(r.t<=0){r.tg=helperFind(k,claimed);r.t=d.iv;if(r.tg){claimed.add((r.tg.job==='hive'?'h':'p')+r.tg.i);if(r.pos.distanceTo(r.tg.at)>9){burst(r.pos.clone().setY(1),[0xffffff],8,2,.06);r.pos.copy(r.tg.at);r.pos.x+=1.5}}}}
       else{const dv=tmp.copy(r.tg.at).sub(r.pos);dv.y=0;const L=dv.length();if(L<.25){helperDo(r);r.tg=null;r.t=d.iv}else{dv.multiplyScalar(Math.min(L,dt*d.spd)/L);r.pos.add(dv);r.g.rotation.y=Math.atan2(dv.x,dv.z)}}}
     r.g.position.copy(r.pos);r.b.position.y=r.tg&&!r.zz?Math.abs(Math.sin(time*9))*.08:0;
     const lab=r.zz?'💤':r.tg?d.ic:'';if(r.el.dataset.l!==lab){r.el.dataset.l=lab;r.el.textContent=lab}r.el.style.display=show&&lab?'':'none';if(show&&lab)place(r.el,tmp.copy(r.pos).setY(2.2))}}
