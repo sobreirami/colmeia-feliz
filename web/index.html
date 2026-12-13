@@ -222,8 +222,8 @@ const T={
  m_mamang:['Tenha uma toca de mamangava','Get a carpenter bee nest','Consigue un nido de abejorro'],m_orq:['Tenha a casa das orquídeas','Get the orchid bee house','Consigue la casa de las orquídeas'],
  barT:['Barra rápida','Quick bar','Barra rápida'],barTxt:['Toque para fixar até 5 sementes na barra de baixo','Tap to pin up to 5 seeds to the bottom bar','Toca para fijar hasta 5 semillas en la barra de abajo'],barMax:['Máximo de 5! Tire um primeiro','Max 5! Remove one first','¡Máximo 5! Quita uno primero'],
  adFail:['O vídeo não está disponível agora. Tente mais tarde!','The video is not available right now. Try again later!','El video no está disponible ahora. ¡Inténtalo más tarde!'],
- thelp:['Ajudantes','Helpers','Ayudantes'],helpIntro:['Contrate ajudantes para trabalhar no sítio. Eles recebem salário em moedas enquanto você joga. Sem moedas, eles tiram uma soneca 💤.','Hire helpers to work on the farm. They earn a coin salary while you play. With no coins, they take a nap 💤.','Contrata ayudantes para la granja. Cobran un sueldo en monedas mientras juegas. Sin monedas, toman una siesta 💤.'],
- salary:['Salário: {n} moedas por hora','Salary: {n} coins per hour','Sueldo: {n} monedas por hora'],hire:['Contratar','Hire','Contratar'],fire:['Dispensar','Let go','Despedir'],hired:['{x} começou a trabalhar!','{x} started working!','¡{x} empezó a trabajar!'],
+ thelp:['Ajudantes','Helpers','Ayudantes'],helpIntro:['Contrate ajudantes para trabalhar no sítio. A contratação já paga o primeiro dia, depois eles cobram uma diária em moedas. Sem moedas, eles tiram uma soneca 💤.','Hire helpers to work on the farm. Hiring pays the first day, then they charge a daily wage in coins. With no coins, they take a nap 💤.','Contrata ayudantes para la granja. Contratar paga el primer día, luego cobran un sueldo diario en monedas. Sin monedas, se echan una siesta 💤.'],
+ salary:['Diária: {n} moedas por dia','Daily wage: {n} coins per day','Sueldo: {n} monedas por día'],hire:['Contratar','Hire','Contratar'],fire:['Dispensar','Let go','Despedir'],hired:['{x} começou a trabalhar!','{x} started working!','¡{x} empezó a trabajar!'],
  want:['Quero {n}!','I want {n}!','¡Quiero {n}!'],honeyOf:['Mel de {x}','{x} honey','Miel de {x}'],byeLater:['Volto depois!','See you later!','¡Vuelvo luego!'],
  needSp:['Esse cliente quer mel de {x}. Consiga uma caixa dessa abelha!','This customer wants {x} honey. Get a box of that bee!','Este cliente quiere miel de {x}. ¡Consigue una caja de esa abeja!'],
  giftD:['Vídeo do dia: ganhe potes de mel','Video of the day: get honey jars','Video del día: gana frascos de miel'],giftD2:['Mais um vídeo: mais potes e pontos','One more video: more jars and points','Otro video: más frascos y puntos'],full:['Cheia!','Full!','¡Llena!'],
@@ -516,9 +516,9 @@ function helperDo(r){const tg=r.tg;if(tg.job==='hive'){const h=st.hives[tg.i];if
   const i=tg.i,p=st.plots[i];if(p&&stageF(p)===4){plotTap(i);return}
   if(!p){const k=st.pmem&&st.pmem[i];if(!k||!FL[k]||!unl(k))return;if(st.seeds[k]>0)st.seeds[k]--;else{if(st.coins<FL[k].cost)return;st.coins-=FL[k].cost}st.plots[i]={t:k,at:now()};syncPlants();const g=plantRT[i]&&plantRT[i].g;if(g){g.scale.setScalar(.01);tween(.8,q=>g.scale.setScalar(Math.max(.01,elastic(q))))}burst(plotPos[i].clone().setY(.4),[0x8a5a33,0x9bdc72],8,1.6,.07);ev('plant');ui()}}
 function helpersTick(dt,time,show){const ks=Object.keys(HRT);if(!ks.length)return;
-  const paid=st.coins>=1;if(paid)salAcc+=ks.reduce((a,k)=>a+HELP[k].sal,0)/3600*dt*(6/tsv());if(salAcc>=1&&paid){const c=Math.floor(salAcc);st.coins=Math.max(0,st.coins-c);salAcc-=c;st.stats=st.stats||{};st.stats.salary=(st.stats.salary|0)+c;$('#coins').textContent=st.coins}
+  const dk=dkey(new Date());st.hpd=st.hpd||{};
   const claimed=new Set(ks.map(k=>HRT[k].tg).filter(Boolean).map(t=>(t.job==='hive'?'h':'p')+t.i));
-  for(const k of ks){const r=HRT[k],d=HELP[k];r.zz=!paid;
+  for(const k of ks){const r=HRT[k],d=HELP[k];if(st.hpd[k]!==dk&&st.coins>=d.sal){st.coins-=d.sal;st.hpd[k]=dk;st.stats=st.stats||{};st.stats.salary=(st.stats.salary|0)+d.sal;$('#coins').textContent=st.coins;floatTxt('-'+d.sal+' 🪙',tmp.copy(r.pos).setY(2.4));save()}r.zz=st.hpd[k]!==dk;
     if(!r.zz){if(!r.tg){r.t-=dt;if(r.t<=0){r.tg=helperFind(k,claimed);r.t=d.iv;if(r.tg){claimed.add((r.tg.job==='hive'?'h':'p')+r.tg.i);if(r.pos.distanceTo(r.tg.at)>14){burst(r.pos.clone().setY(1),[0xffffff],8,2,.06);r.pos.copy(r.tg.at);r.pos.x+=1.5}}}}
       else{const dv=tmp.copy(r.tg.at).sub(r.pos);dv.y=0;const L=dv.length();if(L<.25){helperDo(r);r.tg=null;r.t=d.iv}else{dv.multiplyScalar(Math.min(L,dt*d.spd)/L);r.pos.add(dv);r.g.rotation.y=Math.atan2(dv.x,dv.z)}}}
     r.g.position.copy(r.pos);r.b.position.y=r.tg&&!r.zz?Math.abs(Math.sin(time*9))*.08:0;
@@ -804,7 +804,7 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='bhive'){if(!slotLand.some(l=>st.land[l])){sfx.no();toast(t('needApiary'));return}const s=freeSlot();if(s<0){sfx.no();toast(t('noSlot'));return}buyHive(s,k);if(st.hives.some(h=>h.s===s))camGoal={t:slotPos[s].clone().setY(.6),z:1.3}}
   else if(a==='bland')buyLand(k);
   else if(a==='pin'){if(!unl(k))return;let bk=barKeys();if(bk.includes(k)){if(bk.length>1)bk=bk.filter(x=>x!==k)}else{if(bk.length>=5){sfx.no();toast(t('barMax'));return}bk.push(k)}st.bar=bk;sfx.pop();save();seedsUI();openInv(true)}
-  else if(a==='hhire'){const d=HELP[k];if(!d||(st.helpers&&st.helpers[k])||lvlOf(st.xp).L<d.lvl)return;if(!pay(d.hire))return;st.helpers=st.helpers||{};st.helpers[k]=true;helperOn(k);sfx.fanfare();burst(HRT[k].pos.clone().setY(1.5),[0xffd23f,0x8be37a,0xffffff],24,3);ev('helper');toast(t('hired',{x:nm(d)}));save();ui();openShop()}
+  else if(a==='hhire'){const d=HELP[k];if(!d||(st.helpers&&st.helpers[k])||lvlOf(st.xp).L<d.lvl)return;if(!pay(d.hire))return;st.helpers=st.helpers||{};st.helpers[k]=true;st.hpd=st.hpd||{};st.hpd[k]=dkey(new Date());helperOn(k);sfx.fanfare();burst(HRT[k].pos.clone().setY(1.5),[0xffd23f,0x8be37a,0xffffff],24,3);ev('helper');toast(t('hired',{x:nm(d)}));save();ui();openShop()}
   else if(a==='hfire'){if(st.helpers)delete st.helpers[k];helperOff(k);sfx.pop();save();openShop()}
   else if(a==='bup')upHive(+k);
   else if(a==='mute'){st.vol=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});st.vol.m=!st.vol.m;applyVol();save();openCfg()}
