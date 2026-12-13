@@ -28,3 +28,12 @@ async function show() {
 }
 window.NativeAds = { init, show };
 init();
+
+// Compartilhar: salva o card no cache e abre o menu de compartilhar do Android.
+import { Share } from '@capacitor/share';
+import { Filesystem, Directory } from '@capacitor/filesystem';
+async function share(dataUrl, text, url, title) {
+  const r = await Filesystem.writeFile({ path: 'colmeia-feliz.png', data: dataUrl.split(',')[1], directory: Directory.Cache });
+  await Share.share({ title, text: text + ' ' + url, files: [r.uri], dialogTitle: title });
+}
+window.NativeShare = { share };
