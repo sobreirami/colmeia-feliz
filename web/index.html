@@ -638,7 +638,7 @@ const postLb=document.createElement('div');postLb.className='lb sign';postLb.add
 function postUI(show){if(!show){postLb.style.display='none';return}const L=lvlOf(st.xp).L;let s;if(L<POSTL)s=LOCK+POSTL;else{const n=((st.post&&st.post.list)||[]).filter(o=>!o.pk).length;s='📦'+(n?' '+n:'')}
   if(postLb.dataset.s!==s){postLb.dataset.s=s;postLb.innerHTML=s;postLb.classList.toggle('off',L<POSTL)}placeC(postLb,tmp.copy(POST_AT).setY(2.9),60,36)}
 // compartilhar: card com o personagem
-const SHARE_URL='https://sobreirami.github.io/colmeia-feliz/baixar.html';let shareImg='';
+const SHARE_URL='https://colmeiafeliz.com.br/baixar.html';let shareImg='';
 const shareBtn=()=>`<button class="btn" data-act="share" style="width:100%;margin-top:10px">📤 ${esc(t('shareB'))}</button>`;
 function avatarShot(sz){try{if(!THREE.WebGLRenderTarget||!R.readRenderTargetPixels||!AV.g)return null;const rt=new THREE.WebGLRenderTarget(sz,sz);if(R.outputEncoding)rt.texture.encoding=R.outputEncoding;
   const oc=new THREE.OrthographicCamera(-1.5,1.5,1.5,-1.5,.1,60),p=AV.g.position;oc.position.set(p.x,p.y+2.2,p.z+12);oc.lookAt(p.x,p.y+1.15,p.z);
