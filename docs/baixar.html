@@ -7,14 +7,14 @@
 <meta name="description" content="Cuide das abelhas, plante flores, colha mel e venda na sua barraquinha. Um jogo calmo para crianças.">
 <meta property="og:title" content="Colmeia Feliz 🐝🍯">
 <meta property="og:description" content="Cuide das abelhas, plante flores e colha mel. Vem jogar!">
-<meta property="og:image" content="https://sobreirami.github.io/colmeia-feliz/icon-512.png">
+<meta property="og:image" content="icon-512.png">
 <link rel="icon" href="icon-512.png">
 <style>
   :root{--ink:#6b4226}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(#bfe9ff,#fff4c9 60%,#ffd36b);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
   main{max-width:440px;width:100%;text-align:center}
-  img{width:150px;height:150px;border-radius:34px;box-shadow:0 8px 0 rgba(107,66,38,.25)}
+  main>img{border-radius:34px;box-shadow:0 8px 0 rgba(107,66,38,.25)}
   h1{font-size:40px;margin:18px 0 6px}
   p{font-size:18px;line-height:1.45;margin:0 0 18px}
   .btn{display:block;background:#2fb14c;color:#fff;font-weight:800;font-size:20px;text-decoration:none;padding:16px;border-radius:999px;box-shadow:0 5px 0 #1d7a33;margin:12px 0}
@@ -23,6 +23,10 @@
   li{background:rgba(255,255,255,.7);border-radius:14px;padding:10px 14px;margin:8px 0}
   small{display:block;margin-top:18px;font-size:14px;opacity:.8}
   a{color:var(--ink)}
+  .gal{display:flex;gap:8px;overflow-x:auto;margin:8px 0 4px;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .gal img{width:150px;height:300px;object-fit:cover;border-radius:14px;flex:none;scroll-snap-align:start;box-shadow:0 4px 0 rgba(107,66,38,.2)}
+  main>img{width:150px;height:150px}
+  footer{margin-top:22px;font-size:12px;opacity:.75;line-height:1.5}
 </style>
 </head>
 <body>
@@ -38,7 +42,14 @@
     <li>🧺 Barraquinha, correio e ajudantes</li>
     <li>👕 Monte seu apicultor com roupas e chapéus</li>
   </ul>
-  <small>Sem compras dentro do jogo. Tem anúncios opcionais em vídeo para ganhar prêmios.<br><a href="./">Política de privacidade</a></small>
+  <div class="gal">
+    <img src="loja/1-sitio.png" alt="Sítio com flores e colmeias">
+    <img src="loja/3-praca.png" alt="Praça com a barraquinha de mel">
+    <img src="loja/4-nativas.png" alt="Abelhas nativas do Brasil">
+    <img src="loja/6-correio.png" alt="Correio e caminhão de entregas">
+  </div>
+  <small>Sem compras dentro do jogo. Tem anúncios opcionais em vídeo para ganhar prêmios.<br><a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="mailto:sobreira.michel@gmail.com">Contato</a></small>
+  <footer>Colmeia Feliz é um jogo de Michel Sobreira Rodrigues Consultoria em Tecnologia da Informacao Ltda.<br>CNPJ 36.996.806/0001-29 · São Paulo, SP, Brasil</footer>
 </main>
 <script>
 // Liga o botão da versão de teste ao APK mais recente.
