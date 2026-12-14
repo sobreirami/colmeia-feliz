@@ -378,23 +378,34 @@ const nameOf=k=>{if(k.startsWith('land_'))return nm(LANDS[k.slice(5)]);const o=F
 const questOf=k=>{const i=MAIN.findIndex(m=>m.rw.u===k||m.rw.u2===k||m.rw.item===k);return i<0?'':' '+(i+1)};
 
 /* ---------- estado salvo ---------- */
-const KEY='colmeia-feliz-v2',now=()=>Date.now(),JARP=5,REG=11; const tsv=()=>st.fast===false?6:1; // multiplicador de tempo: teste 1, lançamento 6
+const KEY='colmeia-feliz-v2',BAK=KEY+'-bak',SV=3,now=()=>Date.now(),JARP=5,REG=11; const tsv=()=>st.fast===false?6:1; // multiplicador de tempo: teste 1, lançamento 6
 const DEF=()=>({lang:LG.includes((navigator.language||'pt').slice(0,2))?(navigator.language||'pt').slice(0,2):'pt',coins:20,jars:0,seeds:{},plots:Array(27).fill(null),trees:Array(11).fill(null),
  hives:[{s:-1,type:'madeira',honey:0}],land:{apiario:false,jardim:false,campo:false,pomar:false,prado:false,meliponario:false,frutas:false},unl:['margarida','madeira'],
  xp:0,look:{char:'humano',skin:0,hair:0,hat:'veu',suit:'apic_branco',gloves:'couro',acc:'nenhum'},owned:['veu','apic_branco','couro','nenhum','humano','nenhuma'],
  main:{i:0,p:0},daily:{key:'',list:[],b:false},weekly:{key:'',list:[],b:false},jt:{eu:0,jatai:0,mandacaia:0},deco:[],big:null,trophy:0});
 st=DEF();
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.plots))st=Object.assign(DEF(),s);
-  else{const o=JSON.parse(localStorage.getItem('colmeia-feliz-proto-v1'));if(o&&Array.isArray(o.plots)){st.coins=o.coins|0;st.jars=o.jars|0;st.hives[0].honey=o.honey|0;o.plots.forEach((p,i)=>{if(p&&FL[p])st.plots[i]={t:p,at:now()-FL[p].grow*1000}})}}}catch(e){}
+// save: o localStorage é o principal; BAK guarda a versão de até 1 minuto antes; no Android tudo é espelhado nas Preferences (NativeSave)
+const rdSave=v=>{try{const s=JSON.parse(v);return s&&Array.isArray(s.plots)?s:null}catch(e){return null}},lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let hadSave=false;
+{const s=rdSave(lsGet(KEY))||rdSave(lsGet(BAK));if(s){st=Object.assign(DEF(),s);hadSave=true}
+  else{const o=rdSave(lsGet('colmeia-feliz-proto-v1'));if(o){hadSave=true;st.coins=o.coins|0;st.jars=o.jars|0;st.hives[0].honey=o.honey|0;o.plots.forEach((p,i)=>{if(p&&FL[p])st.plots[i]={t:p,at:now()-FL[p].grow*1000}})}}}
+const loadSeen=+st.seen||0;
 if(!Array.isArray(st.deco))st.deco=[];if(!st.owned.includes('nenhuma'))st.owned.push('nenhuma');st.trophy=st.trophy|0;
 if(!st.jt||typeof st.jt!=='object')st.jt={eu:st.jars|0,jatai:0,mandacaia:0};for(const k of['eu','jatai','mandacaia','urucu','mirim'])st.jt[k]=st.jt[k]|0;
 const HSP=['eu','jatai','mandacaia','urucu','mirim'],syncJars=()=>{st.jars=HSP.reduce((a,k)=>a+st.jt[k],0)};syncJars();
 function addJar(sp,n){st.cust1=1;st.jt[HSP.includes(sp)?sp:'eu']+=n;syncJars()}
-const save=()=>{st.seen=now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const NS=window.NativeSave;let noSave=false,nsOk=false,nsDirty=false,nsBak=null,bakT=0,nsT=0,curS='';
+const save=()=>{if(noSave)return;st.seen=now();try{curS=JSON.stringify(st)}catch(e){return}
+  try{if(now()-bakT>6e4){const o=localStorage.getItem(KEY);if(o&&o!==curS&&rdSave(o)){localStorage.setItem(BAK,o);nsBak=o}bakT=now()}localStorage.setItem(KEY,curS)}catch(e){}nsDirty=true};
+function nsFlush(force){if(!NS||!nsOk||!nsDirty||noSave||!curS||(!force&&now()-nsT<15e3))return;nsT=now();nsDirty=false;NS.set('save',curS);if(nsBak){NS.set('save-bak',nsBak);nsBak=null}} // nativo: no máximo a cada 15 s, e sempre ao sair
 const unl=k=>{if(st.unl.includes(k))return true;const o=FL[k]||TR[k]||HT[k];return !!(o&&o.lvl&&lvlOf(st.xp).L>=o.lvl)};const lvlReq=k=>{const o=FL[k]||TR[k]||HT[k];return o&&o.lvl};
 while(st.plots.length<33)st.plots.push(null);while(st.trees.length<11)st.trees.push(null);if(!st.look.char)st.look.char='humano';if(!st.owned.includes('humano'))st.owned.push('humano');
 if((st.mv|0)<2){const o=st.main.i|0;st.main.i=o+[9,10,12,13,15,20].filter(b=>o>=b).length;st.mv=2}
 for(let i=0;i<st.main.i&&i<MAIN.length;i++)for(const u of[MAIN[i].rw.u,MAIN[i].rw.u2])if(u&&!st.unl.includes(u))st.unl.push(u);
+// versão do save: leva saves antigos para o formato novo sem perder nada
+function migrate(){const v=st.sv|0;
+  st.plots=st.plots.map(p=>p&&FL[p.t]?p:null);st.trees=st.trees.map(p=>p&&TR[p.t]?p:null);st.sv=SV}
+migrate();
 
 /* ---------- som sintetizado ---------- */
 let AC=null,muted=false,buzzG=null;
@@ -1116,13 +1127,14 @@ $('#snd').addEventListener('click',()=>{ac();openCfg()});
 function openCfg(){const v=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});const row=(k,ic)=>`<div class="row"><span style="font-size:26px">${ic}</span><div class="tx">${esc(t('v_'+k))}<input type="range" min="0" max="100" value="${Math.round(v[k]*100)}" data-vol="${k}" style="width:100%;height:34px;accent-color:#f0a020"></div></div>`;
   openSheet('cfg',`<h2>${esc(t('settings'))}</h2><button class="btn${v.m?'':' alt'}" data-act="mute" style="width:100%;margin-bottom:8px">${v.m?'🔇':'🔊'} ${esc(t(v.m?'unmute':'muteAll'))}</button>${row('mus','🎵')}${row('amb','🐝')}${row('sfx','👆')}`+closeBtn())}
 $('#sheet').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.vol;if(!k)return;st.vol=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});st.vol[k]=(+e.target.value)/100;applyVol();save();if(k==='sfx')sfx.pop()});
-$('#rst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=t('sure');return}try{localStorage.removeItem(KEY);localStorage.removeItem('colmeia-feliz-proto-v1')}catch(_){}location.reload()});
+$('#rst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=t('sure');return}noSave=true;try{localStorage.removeItem(KEY);localStorage.removeItem(BAK);localStorage.removeItem('colmeia-feliz-proto-v1');sessionStorage.setItem('cf-reset','1')}catch(_){}
+  const go=()=>location.reload();if(NS)Promise.all([NS.del('save'),NS.del('save-bak')]).then(go,go);else go()});
 
 /* ---------- início ---------- */
 function offGain(){let n=0;if(!st.seen)return 0;const el=(now()-st.seen)/1000;for(const h of st.hives){const half=capOf(h);if(!HT[h.type].pol&&h.honey<half){const a=Math.min(half-h.honey,Math.floor(el/(30*tsv())));h.honey+=a;n+=a}}return n}
 let offAdd=offGain();
 function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.replace('<svg','<svg style="width:28px;height:28px;vertical-align:-7px"')} ${esc(t('offline',{n}))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('done'))}</button>${adsToday().n<3?`<button class="btn" data-act="dblaway" data-k="${n}">▶ ${esc(t('dbl'))}</button>`:''}</div>`)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(BUS){BUS.mus.gain.cancelScheduledValues(0);BUS.mus.gain.value=0;BUS.amb.gain.value=0;BUS.sfx.gain.value=0}if(AC)AC.suspend().catch(()=>{});return}if(AC)AC.resume().then(()=>{if(AC)musT=AC.currentTime+.1;applyVol()}).catch(()=>{});applyVol();if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();nsFlush(true);if(BUS){BUS.mus.gain.cancelScheduledValues(0);BUS.mus.gain.value=0;BUS.amb.gain.value=0;BUS.sfx.gain.value=0}if(AC)AC.suspend().catch(()=>{});return}if(AC)AC.resume().then(()=>{if(AC)musT=AC.currentTime+.1;applyVol()}).catch(()=>{});applyVol();if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
 periods();st.hives.forEach((h,i)=>addHiveRT(i,false));st.deco.forEach(k=>DECO[k]&&placeDeco(k,false));for(const k in (st.helpers||{}))if(HELP[k])helperOn(k);((st.post&&st.post.list)||[]).forEach(o=>o.ld=0);postBoxes();syncPlants();buildAvatar();landsUI();ui();applyLang();
 let tick=0,time=0,ptick=0;const clock=new THREE.Clock();
 let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){const tn=performance.now();if(tn-lastFrm<31)return;lastFrm=tn}if(document.hidden===true)return;const dt=Math.min(.05,clock.getDelta());time+=dt;
@@ -1131,7 +1143,7 @@ let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){
   cam.position.set(TGT.x+Math.sin(theta)*Math.cos(EL)*50,TGT.y+Math.sin(EL)*50,TGT.z+Math.cos(theta)*Math.cos(EL)*50);cam.lookAt(TGT);
   sun.position.set(TGT.x+8,16,TGT.z+7);sun.target.position.set(TGT.x,0,TGT.z);
   for(let k=tw.length-1;k>=0;k--){const o=tw[k];o.t+=dt;const q=Math.min(1,o.t/o.dur);o.fn(q);if(q>=1){tw.splice(k,1);o.done&&o.done()}}
-  tick+=dt;if(tick>.3){tick=0;syncPlants(true);necTick()}ptick+=dt;if(ptick>5){ptick=0;periods();misUI()}
+  tick+=dt;if(tick>.3){tick=0;syncPlants(true);necTick()}ptick+=dt;if(ptick>5){ptick=0;periods();misUI();nsFlush()}
   let flying=0;for(const b of bees){updBee(b,dt,time);if(b.state==='toFlower'||b.state==='toHome')flying++}
   if(buzzG)buzzG.gain.setTargetAtTime(muted?0:Math.min(.03,.004+flying*.003),AC.currentTime,.3);
   updAvatar(dt,time);if(started){helpersTick(dt,time,!sheetKind);npcTick(dt,time,!sheetKind);postTick(dt)}
@@ -1151,7 +1163,14 @@ let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){
   for(let k=floats.length-1;k>=0;k--){const f=floats[k];f.t+=dt;f.v.y+=dt*.9;place(f.el,f.v);f.el.style.opacity=1-Math.max(0,f.t-.8)/.6;if(f.t>1.4){f.el.remove();floats.splice(k,1)}}
   R.render(S,cam)}
 frame();
-addEventListener('pagehide',()=>{save();if(BUS){BUS.mus.gain.value=0;BUS.amb.gain.value=0}if(AC)AC.suspend().catch(()=>{})});
+// Android: confere o save nativo (Preferences). Se o do WebView sumiu ou ficou para trás, restaura e recarrega uma vez.
+let rsf=null;if(NS)try{rsf=sessionStorage.getItem('cf-reset');sessionStorage.removeItem('cf-reset')}catch(e){}
+if(NS&&rsf){nsOk=true;nsDirty=true} // acabou de apagar o progresso: o nativo recebe o jogo novo
+else if(NS)NS.get('save').then(v=>rdSave(v)||NS.get('save-bak').then(rdSave)).then(s=>{
+  if(s&&(!hadSave||(+s.seen||0)>loadSeen+12e4)){let rs=null;try{rs=sessionStorage.getItem('cf-rest')}catch(e){}if(rs)return;
+    try{sessionStorage.setItem('cf-rest','1');localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}noSave=true;location.reload();return}
+  nsOk=true;nsDirty=true;nsFlush(true)}).catch(()=>{nsOk=true});
+addEventListener('pagehide',()=>{save();nsFlush(true);if(BUS){BUS.mus.gain.value=0;BUS.amb.gain.value=0}if(AC)AC.suspend().catch(()=>{})});
 }
 </script>
 </body>

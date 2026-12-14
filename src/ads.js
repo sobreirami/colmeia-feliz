@@ -1,4 +1,4 @@
-// Ponte entre o jogo (HTML) e o AdMob nativo. Só vídeo premiado, modo infantil.
+// Ponte entre o jogo (HTML) e o Android: AdMob (só vídeo premiado, modo infantil), compartilhar e save nativo.
 import { AdMob, RewardAdPluginEvents } from '@capacitor-community/admob';
 const CFG = window.ADCFG || {};
 let inited = null;
@@ -37,3 +37,12 @@ async function share(dataUrl, text, url, title) {
   await Share.share({ title, text: text + ' ' + url, files: [r.uri], dialogTitle: title });
 }
 window.NativeShare = { share };
+
+// Save durável: o jogo espelha o save nas Preferences (SharedPreferences no Android),
+// que entram no Backup automático do Android e não somem se o WebView limpar os dados dele.
+import { Preferences } from '@capacitor/preferences';
+window.NativeSave = {
+  get: (key) => Preferences.get({ key }).then(r => r.value).catch(() => null),
+  set: (key, value) => Preferences.set({ key, value }).catch(() => {}),
+  del: (key) => Preferences.remove({ key }).catch(() => {}),
+};
