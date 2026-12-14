@@ -558,6 +558,15 @@ const HELP={geral:{n:['Tico, faz-tudo','Tico, handyman','Tico, manitas'],d:['Col
  vendedor:{n:['Lia, vendedora','Lia, seller','Lía, vendedora'],d:['Atende os clientes da barraquinha e vende seu mel','Serves stall customers and sells your honey','Atiende a los clientes del puesto y vende tu miel'],lvl:6,hire:180,sal:25,iv:1.8,spd:4.2,jobs:['sell'],c:0xff8fb1,hat:0xffd23f,sk:0,ic:'🪙'},
  fruteiro:{n:['Beto, colhedor de frutas','Beto, fruit picker','Beto, recolector de frutas'],d:['Colhe as frutas maduras das árvores','Picks ripe fruit from the trees','Recoge la fruta madura de los árboles'],lvl:9,hire:220,sal:25,iv:1.8,spd:4.2,jobs:['fruit'],c:0xffa23a,hat:0x8a5a33,sk:4,ic:'🍎'}};
 const HRT={};let salAcc=0;
+// caminhos: as ilhas formam uma árvore ligada por pontes; ajudantes e visitantes andam por elas, sem teleporte
+const ISL=id=>id==='main'?{c:new V3(0,0,0),r:9}:LANDS[id],parOf=id=>id==='main'?null:LANDS[id].from||'main';
+function islAt(p){let best='main',bd=1e9;for(const id of['main',...Object.keys(LANDS)]){if(id!=='main'&&!st.land[id])continue;const I=ISL(id),d=Math.hypot(p.x-I.c.x,p.z-I.c.z)-I.r;if(d<bd){bd=d;best=id}}return best}
+function bridgePts(id){const{dir,a}=bridgeEnds(id);return{a,b:LANDS[id].c.clone().sub(dir.clone().multiplyScalar(LANDS[id].r-.5))}} // a: lado da ilha de onde sai a ponte; b: lado da ilha nova
+function pathTo(from,to){const up=x=>{const r=[x];while(x!=='main'){x=parOf(x);r.push(x)}return r},A=up(islAt(from)),B=up(islAt(to)),lca=A.find(x=>B.includes(x)),out=[];
+  for(const x of A.slice(0,A.indexOf(lca))){const e=bridgePts(x);out.push(e.b,e.a)}
+  for(const y of B.slice(0,B.indexOf(lca)).reverse()){const e=bridgePts(y);out.push(e.a,e.b)}
+  out.push(to.clone());return out}
+function strollPt(p){const I=ISL(islAt(p)),a=rnd(0,6.28),d=rnd(1,2.5),q=new V3(p.x+Math.cos(a)*d,0,p.z+Math.sin(a)*d),dx=q.x-I.c.x,dz=q.z-I.c.z,dd=Math.hypot(dx,dz),m=I.r-1.6;if(dd>m){q.x=I.c.x+dx/dd*m;q.z=I.c.z+dz/dd*m}return q}
 function helperMesh(k,dd){const d=dd||HELP[k],g=new THREE.Group(),b=new THREE.Group();g.add(b);const sk=SKIN[d.sk];
   for(const s of[-1,1]){b.add(mesh(CYL,M(d.c),s*.15,.32,0,.12,.4,.12));b.add(mesh(SPH,M(0x6b4a2b),s*.15,.1,.05,.15,.11,.2));b.add(mesh(SPH,M(d.c),s*.42,.8,0,.11,.24,.11));b.add(mesh(SPH,M(sk),s*.46,.58,0,.1))}
   b.add(mesh(SPH,M(d.c),0,.82,0,.4,.46,.34));b.add(mesh(SPH,M(sk),0,1.48,0,.36));b.add(mesh(SPH,M(HAIR[d.sk%HAIR.length]),0,1.56,-.07,.37,.33,.35));
@@ -582,10 +591,11 @@ function helpersTick(dt,time,show){const ks=Object.keys(HRT);if(!ks.length)retur
   const dk=dkey(new Date());st.hpd=st.hpd||{};
   const claimed=new Set(ks.map(k=>HRT[k].tg).filter(Boolean).map(tgKey));
   for(const k of ks){const r=HRT[k],d=HELP[k];if(st.hpd[k]!==dk&&st.coins>=d.sal){st.coins-=d.sal;st.hpd[k]=dk;st.stats=st.stats||{};st.stats.salary=(st.stats.salary|0)+d.sal;$('#coins').textContent=st.coins;floatTxt('-'+d.sal+' 🪙',tmp.copy(r.pos).setY(2.4));save()}r.zz=st.hpd[k]!==dk;
-    if(!r.zz){if(!r.tg){r.t-=dt;if(r.t<=0){r.tg=helperFind(k,claimed);r.t=d.iv;if(r.tg){claimed.add(tgKey(r.tg));if(r.pos.distanceTo(r.tg.at)>9){burst(r.pos.clone().setY(1),[0xffffff],8,2,.06);r.pos.copy(r.tg.at);r.pos.x+=1.5}}}}
-      else{const dv=tmp.copy(r.tg.at).sub(r.pos);dv.y=0;const L=dv.length();if(L<.25){helperDo(r);r.tg=null;r.t=d.iv}else{dv.multiplyScalar(Math.min(L,dt*d.spd)/L);r.pos.add(dv);r.g.rotation.y=Math.atan2(dv.x,dv.z)}}}
-    r.g.position.copy(r.pos);r.b.position.y=r.tg&&!r.zz?Math.abs(Math.sin(time*9))*.08:0;
-    const lab=r.zz?'💤':r.tg?d.ic:'';if(r.el.dataset.l!==lab){r.el.dataset.l=lab;r.el.textContent=lab}r.el.style.display=show&&lab?'':'none';if(show&&lab)place(r.el,tmp.copy(r.pos).setY(2.2))}}
+    if(!r.zz){if(!r.tg){r.t-=dt;if(r.t<=0){r.tg=helperFind(k,claimed);r.t=d.iv;if(r.tg)claimed.add(tgKey(r.tg));else if(Math.random()<.5)r.tg={job:'walk',i:-1,at:strollPt(r.pos)};if(r.tg){r.path=pathTo(r.pos,r.tg.at);r.run=r.path.length>1}}}
+      else{const dv=tmp.copy(r.path[0]).sub(r.pos);dv.y=0;const L=dv.length();if(L<.25){r.path.shift();if(!r.path.length){if(r.tg.job!=='walk')helperDo(r);r.tg=null;r.t=d.iv}}
+        else{dv.multiplyScalar(Math.min(L,dt*d.spd*(r.run?1.5:r.tg.job==='walk'?.45:1))/L);r.pos.add(dv);r.g.rotation.y=Math.atan2(dv.x,dv.z)}}}
+    const wk=r.tg&&!r.zz;r.g.position.copy(r.pos);r.b.position.y=wk?Math.abs(Math.sin(time*(r.run?14:9)))*.08:0;
+    const lab=r.zz?'💤':wk&&r.tg.job!=='walk'?d.ic:'';if(r.el.dataset.l!==lab){r.el.dataset.l=lab;r.el.textContent=lab}r.el.style.display=show&&lab?'':'none';if(show&&lab)place(r.el,tmp.copy(r.pos).setY(2.2))}}
 function openHelpers(){const L=lvlOf(st.xp).L;let h=`<div class="intro">${esc(t('helpIntro'))}</div>`;
   for(const k in HELP){const d=HELP[k],on=!!(st.helpers&&st.helpers[k]),ok=L>=d.lvl;
     h+=`<div class="row${ok||on?'':' dim'}"><span style="font-size:30px">${d.ic}</span><div class="tx">${esc(nm(d))}<div class="sub">${esc(d.d[LG.indexOf(st.lang)])}</div><div class="sub">${esc(t('salary',{n:d.sal}))}</div></div>${on?`<button class="btn alt" data-act="hfire" data-k="${k}">${esc(t('fire'))}</button>`:ok?`<button class="btn" data-act="hhire" data-k="${k}">${esc(t('hire'))} ${COIN}${d.hire}</button>`:`<span class="st no">${LOCK}${esc(t('lvlN',{n:d.lvl}))}</span>`}</div>`}
@@ -706,13 +716,15 @@ function npcPt(){const c=LANDS.praca.c,a=Math.random()*Math.PI*2,r=Math.sqrt(Mat
 function npcAdd(){const col=NPCC[Math.floor(Math.random()*NPCC.length)],g=makeCust(Math.random()<.5?'urso':'coelho',col[0],col[1]);g.userData={kind:'npc'};
   if(Math.random()<.6){const hc=NPCHAT[Math.floor(Math.random()*NPCHAT.length)];g.add(mesh(CYL,M(hc),0,1.82,0,.32,.05,.32));g.add(mesh(CYL,M(hc),0,1.94,0,.2,.2,.2))}
   const el=document.createElement('div');el.className='lb';el.style.fontSize='18px';el.style.display='none';$('#labels').appendChild(el);
-  const c=LANDS.praca.c,a=Math.random()*Math.PI*2,pos=new V3(c.x+Math.cos(a)*(LANDS.praca.r-1),0,c.z+Math.sin(a)*(LANDS.praca.r-1));g.position.copy(pos);g.scale.setScalar(.01);S.add(g);tween(.5,k=>g.scale.setScalar(.85*Math.max(.01,elastic(k))));
-  const n={g,el,pos,tg:npcPt(),w:0,life:rnd(40,80),emo:0,spd:rnd(1,1.6)};g.userData.npc=n;npcs.push(n)}
+  const e=bridgePts('praca'),pos=e.a.clone();g.position.copy(pos);g.scale.setScalar(.01);S.add(g);tween(.5,k=>g.scale.setScalar(.85*Math.max(.01,elastic(k))));
+  const n={g,el,pos,path:[e.b.clone(),npcPt()],w:0,life:rnd(40,80),emo:0,spd:rnd(1,1.6)};g.userData.npc=n;npcs.push(n)}
 function npcTap(n){n.emo=2;n.el.textContent=NPCE[Math.floor(Math.random()*NPCE.length)];sfx.giggle();burst(n.pos.clone().setY(2),[0xff8fb1,0xffd23f],8,1.4,.06);n.w=1.5}
 function npcTick(dt,time,show){const max=npcMax();npcT-=dt;if(npcs.length<max&&npcT<=0){npcT=rnd(4,9);npcAdd()}
   for(let i=npcs.length-1;i>=0;i--){const n=npcs[i];n.life-=dt;
-    if(n.life<0&&!n.out){n.out=1;n.tg=null;tween(.5,k=>n.g.scale.setScalar(.85*(1-k)+.01),()=>{S.remove(n.g);n.el.remove()});npcs.splice(i,1);continue}
-    if(n.w>0){n.w-=dt;n.g.position.y=0}else{const dv=tmp.copy(n.tg).sub(n.pos);dv.y=0;const L=dv.length();if(L<.2){n.tg=npcPt();n.w=rnd(1.5,5);if(Math.random()<.35){n.emo=2.2;n.el.textContent=NPCE[Math.floor(Math.random()*NPCE.length)]}}else{dv.multiplyScalar(Math.min(L,dt*n.spd)/L);n.pos.add(dv);n.g.rotation.y=Math.atan2(dv.x,dv.z);n.g.position.y=Math.abs(Math.sin(time*8+i))*.15}}
+    if(n.life<0&&!n.out){const e=bridgePts('praca');n.out=1;n.w=0;n.path=[e.b.clone(),e.a.clone()]}
+    if(n.w>0){n.w-=dt;n.g.position.y=0}else{const dv=tmp.copy(n.path[0]).sub(n.pos);dv.y=0;const L=dv.length();if(L<.2){n.path.shift();if(n.path.length)continue;
+      if(n.out){npcs.splice(i,1);const g=n.g;n.el.remove();tween(.5,k=>g.scale.setScalar(.85*(1-k)+.01),()=>S.remove(g));continue}
+      n.path=[npcPt()];n.w=rnd(1.5,5);if(Math.random()<.35){n.emo=2.2;n.el.textContent=NPCE[Math.floor(Math.random()*NPCE.length)]}}else{dv.multiplyScalar(Math.min(L,dt*n.spd)/L);n.pos.add(dv);n.g.rotation.y=Math.atan2(dv.x,dv.z);n.g.position.y=Math.abs(Math.sin(time*8+i))*.15}}
     n.g.position.x=n.pos.x;n.g.position.z=n.pos.z;n.emo-=dt;const vis=show&&n.emo>0;n.el.style.display=vis?'':'none';if(vis)place(n.el,tmp.copy(n.pos).setY(2.3))}}
 // canteiros e covas de árvore
 const plotPos=[],plotLand=[];
