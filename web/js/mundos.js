@@ -7,7 +7,8 @@
   // ---------- ilhas: os mesmos lugares do Sítio, com nomes do bioma ----------
   // cada ilha abre dentro da faixa de 15 níveis do mundo; preço x pm (o mundo novo custa mais)
   const ORD = ['apiario', 'jardim', 'praca', 'prado', 'meliponario', 'frutas', 'mata', 'arco', 'real', 'castelo'], OFF = [0, 0, 1, 2, 4, 6, 8, 11, 12, 14];
-  const lands = (L0, pm, names) => { const o = {}; ORD.forEach((id, i) => { o[id] = Object.assign({}, S.lands[id], { n: names[id], p: Math.round(S.lands[id].p * pm / 10) * 10, lvl: L0 + OFF[i] }) }); return o };
+  const lands = (L0, pm, names, kit) => { const o = {}; ORD.forEach((id, i) => { o[id] = Object.assign({}, S.lands[id], { n: names[id], p: Math.round(S.lands[id].p * pm / 10) * 10, lvl: L0 + OFF[i], kit: (kit && kit[id]) || [] }) }); return o };
+  // enfeites que vêm com cada ilha (fase 5): ficam nos mesmos lugares dos kits do Sítio (CF2.KIT), com os bichos e as coisas do bioma
   const loops = S.loops;
 
   // ---------- os mundos ----------
@@ -21,7 +22,7 @@
         meliponario: ['Ilha do Guaraipo', 'Guaraipo Island', 'Isla del Guaraipo'], frutas: ['Ilha das Jabuticabas', 'Jabuticaba Island', 'Isla de las Jabuticabas'],
         mata: ['Ilha dos Jequitibás', 'Jequitibá Island', 'Isla de los Jequitibás'], arco: ['Ilha do Mico-leão', 'Lion Tamarin Island', 'Isla del Tití León'],
         real: ['Ilha da Serra do Mar', 'Serra do Mar Island', 'Isla de la Sierra del Mar'], castelo: ['Ilha do Tucano', 'Toucan Island', 'Isla del Tucán']
-      }), loops
+      }, { apiario: ['troncoNinho', 'hotel', 'bebedouro', 'placa'], jardim: ['bromelias', 'bromelias', 'vaso', 'floreira'], praca: ['cascata', 'pedras', 'sapo', 'banco'], prado: ['toco', 'cogumeloLuz', 'pedras', 'sapo'], meliponario: ['troncoNinho', 'troncoNinho', 'placa', 'hotel'], frutas: ['mesa', 'carrinho', 'banco'], mata: ['toco', 'cogumeloLuz', 'troncoNinho', 'sagui'], arco: ['mico', 'laguinho', 'bromelias'], real: ['pedras', 'cascata', 'toco'], castelo: ['tucano', 'sagui', 'bromelias', 'toco'] }), loops
     },
     caatinga: {
       n: ['Caatinga', 'Caatinga', 'Caatinga'], a: ['à', 'the', 'a la'], ic: '🌵', lvl: 45, R: 14, tree: 'caatinga', rule: 'seca', npc: 'jandira', hive: 'c_jandaira', rain: .12,
@@ -32,7 +33,7 @@
         meliponario: ['Ilha das Umburanas', 'Umburana Island', 'Isla de las Umburanas'], frutas: ['Ilha do Umbu', 'Umbu Island', 'Isla del Umbú'],
         mata: ['Ilha do Angico', 'Angico Island', 'Isla del Angico'], arco: ['Ilha da Asa-branca', 'Picazuro Pigeon Island', 'Isla de la Paloma Picazuró'],
         real: ['Ilha do Lajedo', 'Rock Plateau Island', 'Isla del Lajedo'], castelo: ['Ilha do Juazeiro', 'Juazeiro Island', 'Isla del Juazeiro']
-      }), loops
+      }, { apiario: ['troncoNinho', 'bebedouro', 'placa', 'hotel'], jardim: ['mandacaru', 'mandacaru', 'pedras'], praca: ['carroca', 'banco', 'poco', 'lampiao'], prado: ['calango', 'pedras', 'toco'], meliponario: ['troncoNinho', 'troncoNinho', 'placa'], frutas: ['mesa', 'carrinho', 'poco'], mata: ['toco', 'tatu', 'pedras'], arco: ['asabranca', 'bebedouro', 'pedras'], real: ['pedras', 'pedras', 'calango'], castelo: ['tatu', 'asabranca', 'mandacaru', 'banco'] }), loops
     },
     amazonia: {
       n: ['Amazônia', 'Amazon', 'Amazonia'], a: ['à', 'the', 'a la'], ic: '🛶', lvl: 60, R: 14, tree: 'amazonia', rule: 'rio', npc: 'raul', hive: 'c_renda', rain: .5, boat: 1, river: { y: -.55, c: 0x4f8f86 },
@@ -43,7 +44,7 @@
         meliponario: ['Ilha da Castanheira', 'Brazil Nut Island', 'Isla del Castaño'], frutas: ['Ilha do Açaí', 'Açaí Island', 'Isla del Asaí'],
         mata: ['Ilha da Sumaúma', 'Kapok Tree Island', 'Isla de la Ceiba'], arco: ['Ilha do Boto', 'River Dolphin Island', 'Isla del Delfín Rosado'],
         real: ['Ilha do Encontro das Águas', 'Meeting of Waters Island', 'Isla del Encuentro de las Aguas'], castelo: ['Ilha da Arara', 'Macaw Island', 'Isla del Guacamayo']
-      }), loops
+      }, { apiario: ['troncoNinho', 'hotel', 'placa', 'bebedouro'], jardim: ['laguinho', 'ponteEnf', 'vaso'], praca: ['palafita', 'banco', 'lampiao'], prado: ['laguinho', 'sapo', 'barquinho'], meliponario: ['troncoNinho', 'troncoNinho', 'placa'], frutas: ['mesa', 'carrinho', 'banco'], mata: ['preguica', 'toco', 'cogumeloLuz'], arco: ['boto', 'barquinho', 'pedras'], real: ['barquinho', 'ponteEnf', 'pedras'], castelo: ['arara', 'arara', 'preguica', 'toco'] }), loops
     },
     cerrado: {
       n: ['Cerrado', 'Cerrado', 'Cerrado'], a: ['ao', 'the', 'al'], ic: '🌾', lvl: 75, R: 14, tree: 'cerrado', rule: 'ipe', npc: null, hive: 'c_uamarela',
@@ -54,7 +55,7 @@
         meliponario: ['Ilha do Pequi', 'Pequi Island', 'Isla del Pequí'], frutas: ['Ilha da Cagaita', 'Cagaita Island', 'Isla de la Cagaita'],
         mata: ['Ilha dos Buritis', 'Buriti Palm Island', 'Isla de los Buritíes'], arco: ['Ilha do Lobo-guará', 'Maned Wolf Island', 'Isla del Aguará Guazú'],
         real: ['Ilha da Chapada', 'Plateau Island', 'Isla de la Meseta'], castelo: ['Ilha do Cupinzeiro', 'Termite Mound Island', 'Isla del Termitero']
-      }), loops
+      }, { apiario: ['troncoNinho', 'hotel', 'bebedouro', 'placa'], jardim: ['seriema', 'banco', 'vaso'], praca: ['bica', 'banco', 'lampiao'], prado: ['cupinzeiro', 'seriema', 'pedras'], meliponario: ['troncoNinho', 'troncoNinho', 'placa'], frutas: ['mesa', 'carrinho', 'banco'], mata: ['laguinho', 'sapo', 'toco'], arco: ['loboguara', 'cupinzeiro', 'pedras'], real: ['pedras', 'pedras', 'cascata'], castelo: ['cupinzeiro', 'cupinzeiro', 'tamandua', 'seriema'] }), loops
     },
     pantanal: {
       n: ['Pantanal', 'Pantanal', 'Pantanal'], a: ['ao', 'the', 'al'], ic: '🐊', lvl: 90, R: 14, tree: 'pantanal', rule: 'cheia', npc: null, hive: 'c_plebeia', river: { y: -.7, c: 0x5a9fb4 },
@@ -65,7 +66,7 @@
         meliponario: ['Ilha do Cumbaru', 'Cumbaru Island', 'Isla del Cumbarú'], frutas: ['Ilha do Tarumã', 'Tarumã Island', 'Isla del Tarumá'],
         mata: ['Ilha da Cordilheira', 'Wooded Ridge Island', 'Isla de la Cordillera'], arco: ['Ilha do Tuiuiú', 'Jabiru Island', 'Isla del Tuyuyú'],
         real: ['Ilha do Carandá', 'Carandá Palm Island', 'Isla del Carandá'], castelo: ['Ilha da Capivara', 'Capybara Island', 'Isla del Carpincho']
-      }), loops
+      }, { apiario: ['troncoNinho', 'hotel', 'bebedouro', 'placa'], jardim: ['laguinho', 'patinhos', 'vaso'], praca: ['carroca', 'vaca', 'porteira', 'banco'], prado: ['laguinho', 'jacare', 'sapo'], meliponario: ['troncoNinho', 'troncoNinho', 'placa'], frutas: ['mesa', 'carrinho', 'banco'], mata: ['toco', 'cogumeloLuz', 'pedras'], arco: ['tuiuiu', 'laguinho', 'chalana'], real: ['chalana', 'pedras', 'toco'], castelo: ['capivara', 'capivara', 'jacare', 'laguinho'] }), loops
     },
     pampa: {
       n: ['Pampa', 'Pampa', 'Pampa'], a: ['ao', 'the', 'a la'], ic: '🌬️', lvl: 105, R: 14, tree: 'pampa', rule: 'frio', npc: null, hive: 'c_mourela',
@@ -76,7 +77,7 @@
         meliponario: ['Ilha da Gabiroba', 'Gabiroba Island', 'Isla de la Guabiroba'], frutas: ['Ilha do Butiá', 'Butiá Palm Island', 'Isla del Butiá'],
         mata: ['Ilha do Capão de Mato', 'Grove Island', 'Isla del Monte'], arco: ['Ilha do Quero-quero', 'Southern Lapwing Island', 'Isla del Tero'],
         real: ['Ilha da Lagoa', 'Lagoon Island', 'Isla de la Laguna'], castelo: ['Ilha da Ema', 'Rhea Island', 'Isla del Ñandú']
-      }), loops
+      }, { apiario: ['troncoNinho', 'hotel', 'bebedouro', 'placa'], jardim: ['floreira', 'vaso', 'banco'], praca: ['carroca', 'cuia', 'banco', 'lampiao'], prado: ['ovelha', 'ovelha', 'porteira', 'queroquero'], meliponario: ['troncoNinho', 'troncoNinho', 'placa'], frutas: ['mesa', 'carrinho', 'poco'], mata: ['toco', 'cogumeloLuz', 'graxaim'], arco: ['queroquero', 'pedras', 'cerca'], real: ['laguinho', 'patinhos', 'barquinho'], castelo: ['ema', 'ema', 'graxaim', 'porteira'] }), loops
     }
   });
   S.ic = '🏡'; S.rule = null; S.hive = 'madeira';
@@ -144,7 +145,7 @@
     cajueiro: { w: ['caatinga'], lvl: 50, n: ['Cajueiro', 'Cashew tree', 'Marañón'], cost: 130, blossom: 0xffb3c8, fruit: 0xff6f2a, grow: 95, leaves: 40, bloom: 90, val: 40 },
     jenipapeiro: { w: ['amazonia'], lvl: 60, n: ['Jenipapeiro', 'Genipap tree', 'Jagua'], cost: 140, blossom: 0xfff6d6, fruit: 0x8a6a4a, grow: 95, leaves: 40, bloom: 90, val: 42 },
     acai: { w: ['amazonia'], lvl: 62, n: ['Açaizeiro', 'Açaí palm', 'Asaí'], cost: 150, blossom: 0xd8c88a, fruit: 0x3b1a4a, grow: 100, leaves: 40, bloom: 90, val: 46 },
-    ipe: { w: ['cerrado'], lvl: 75, n: ['Ipê-amarelo', 'Yellow ipê', 'Lapacho amarillo'], cost: 160, blossom: 0xffd23f, fruit: 0x8a7a4a, grow: 100, leaves: 40, bloom: 95, val: 40 },
+    ipe: { w: ['cerrado'], sh: 'ipe', b2: 0xf5c400, bc: [0xfff3a0, 0xffd23f], lvl: 75, n: ['Ipê-amarelo', 'Yellow ipê', 'Lapacho amarillo'], cost: 160, blossom: 0xffd23f, fruit: 0x8a7a4a, grow: 100, leaves: 40, bloom: 95, val: 40 },
     cagaiteira: { w: ['cerrado'], lvl: 76, n: ['Cagaiteira', 'Cagaita tree', 'Cagaita'], cost: 160, blossom: 0xffffff, fruit: 0xf2e03a, grow: 100, leaves: 40, bloom: 95, val: 46 },
     pequizeiro: { w: ['cerrado'], lvl: 78, n: ['Pequizeiro', 'Pequi tree', 'Pequí'], cost: 170, blossom: 0xfff6d6, fruit: 0x8fb84a, grow: 105, leaves: 40, bloom: 95, val: 50 },
     cumbaru: { w: ['pantanal'], lvl: 90, n: ['Cumbaru', 'Baru tree', 'Cumbarú'], cost: 180, blossom: 0xe9c4ff, fruit: 0x8a6a3a, grow: 105, leaves: 40, bloom: 95, val: 52 },

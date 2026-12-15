@@ -13,7 +13,9 @@
   V.BLO = {
     laranjeira: [8, 9], macieira: [8, 9], jabuticabeira: [7, 8], mangueira: [6, 7, 8], pitangueira: [8, 9, 10],
     assapeixe: [5, 6, 7], margarida: [9, 10, 11], girassol: [11, 0, 1], trevo: [8, 9, 10], maracuja: [10, 11, 0, 1],
-    cosmos: [0, 1, 2], manjericao: [11, 0, 1, 2], alecrim: [8, 9, 10, 11]
+    cosmos: [0, 1, 2], manjericao: [11, 0, 1, 2], alecrim: [8, 9, 10, 11],
+    // árvores nativas (fase 5): ipê-roxo e ingá no inverno, pau-brasil e araçá na primavera, manacá e jerivá no verão
+    inga: [6, 7, 8], ipeRoxo: [5, 6, 7, 8], araca: [8, 9, 10, 11], jeriva: [11, 0, 1, 2, 3], pauBrasil: [8, 9, 10], manaca: [10, 11, 0, 1]
   };
   // árvores do cenário que florescem na estação (ipês, quaresmeira, flamboyant)
   V.SCN = [
@@ -70,7 +72,14 @@
     mangueira: ['A mangueira floresce no inverno, e cada cacho tem centenas de florzinhas.', 'Mango trees bloom in winter, and each cluster has hundreds of tiny flowers.', 'El mango florece en invierno y cada racimo tiene cientos de florecitas.'],
     aroeira: ['Os frutinhos vermelhos da aroeira são a pimenta-rosa.', 'The little red fruits of this tree are pink peppercorns.', 'Los frutitos rojos de este árbol son la pimienta rosa.'],
     jabuticabeira: ['As flores e as frutas da jabuticabeira nascem grudadas no tronco.', 'Jabuticaba flowers and fruits grow stuck to the trunk.', 'Las flores y frutas de la jabuticaba nacen pegadas al tronco.'],
-    pitangueira: ['A pitanga é uma fruta nativa da Mata Atlântica.', 'Pitanga is a fruit native to the Atlantic Forest.', 'La pitanga es una fruta nativa de la Mata Atlántica.']
+    pitangueira: ['A pitanga é uma fruta nativa da Mata Atlântica.', 'Pitanga is a fruit native to the Atlantic Forest.', 'La pitanga es una fruta nativa de la Mata Atlántica.'],
+    // nativas novas: Embrapa (ingá, araçá), USP-RP (pau-brasil), Museu da UFMG (ipê-roxo), Prefeitura de Poá (jerivá, manacá)
+    inga: ['As flores do ingá parecem pompons de fios brancos, cheios de néctar. A fruta é uma vagem com polpa branca e docinha.', 'Ice-cream bean flowers look like white pompoms full of nectar. The fruit is a pod with sweet white pulp.', 'Las flores del pacay parecen pompones blancos llenos de néctar. El fruto es una vaina con pulpa blanca y dulce.'],
+    ipeRoxo: ['No inverno o ipê-roxo perde as folhas e fica todo coberto de flores, com néctar para as abelhas.', 'In winter the pink ipê drops its leaves and gets covered in flowers, with nectar for the bees.', 'En invierno el lapacho rosado pierde las hojas y se cubre de flores, con néctar para las abejas.'],
+    araca: ['O araçá é primo da goiaba e da pitanga. As abelhas visitam as flores brancas para buscar pólen.', 'Strawberry guava is a cousin of guava and pitanga. Bees visit its white flowers for pollen.', 'El guayabo fresa es primo de la guayaba y la pitanga. Las abejas visitan sus flores blancas por el polen.'],
+    jeriva: ['O jerivá é uma palmeira nativa. As flores são ótimas para as abelhas, e os coquinhos alaranjados alimentam muitos bichos.', 'The queen palm is native to Brazil. Its flowers are great for bees, and its orange fruits feed many animals.', 'El pindó es una palmera nativa. Sus flores son muy buenas para las abejas y sus frutitos naranjas alimentan a muchos animales.'],
+    pauBrasil: ['O Brasil ganhou o nome por causa do pau-brasil. As flores são amarelas, com uma pétala vermelha no meio, e as abelhas visitam.', 'Brazil was named after the brazilwood tree. Its yellow flowers have one red petal in the middle, and bees visit them.', 'Brasil recibió su nombre por el palo Brasil. Sus flores amarillas tienen un pétalo rojo en el medio y las abejas las visitan.'],
+    manaca: ['As flores do manacá-da-serra nascem brancas, ficam rosas e depois roxas: a árvore parece ter três cores.', 'Manacá flowers open white, turn pink and then purple: the tree looks like it has three colors.', 'Las flores del manacá nacen blancas, se ponen rosas y después moradas: el árbol parece de tres colores.']
   };
   // Seu Bento, botânico: passa a cada 3 dias; se a criança não abrir o jogo, ele espera o próximo dia em que ela abrir
   V.BENTO = { n: ['Seu Bento, botânico', 'Mr. Bento, botanist', 'Don Bento, botánico'], c: 0x6b8e3a, hat: 0xd8b878, sk: 3, lvl: 4 };

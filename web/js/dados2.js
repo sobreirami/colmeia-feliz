@@ -68,3 +68,57 @@ window.CF2 = {
     rainOffN: ['A chuva regou as flores 🌧️', 'The rain watered the flowers 🌧️', 'La lluvia regó las flores 🌧️']
   }
 };
+
+// ---------- Fase 5: ilhas mais vivas ----------
+// Expansões dentro das ilhas: mais canteiros (pl) e lugares de árvore (tr). "at" é a placa. Posições em metros a partir do centro da ilha.
+// A ordem não pode mudar: os canteiros e as árvores novas entram no fim da lista do save. Preço do Sítio; nos outros mundos sobe como as ilhas.
+window.CF2.EXP2 = [
+  { id: 'apiario_c', l: 'apiario', p: 500, at: [5.6, 5.4], pl: [[-3.3, 5.6], [-1.1, 5.6], [1.1, 5.6], [3.3, 5.6]] },
+  { id: 'jardim_c', l: 'jardim', p: 400, at: [4.6, 5.4], pl: [[-2.2, 4.4], [0, 4.4], [2.2, 4.4], [-2.2, 6.6], [0, 6.6], [2.2, 6.6]] },
+  { id: 'jardim_t', l: 'jardim', p: 450, at: [-6.6, -0.2], tr: [[-6.2, 3], [6.2, 2.8]] },
+  { id: 'prado_c', l: 'prado', p: 700, at: [0, -4.6], pl: [[-4.4, -2.2], [-4.4, 0], [-4.4, 2.2], [4.4, -2.2], [4.4, 0], [4.4, 2.2]] },
+  { id: 'melip_c', l: 'meliponario', p: 900, at: [5.4, 5.6], pl: [[-3.3, 5.4], [-1.1, 5.4], [1.1, 5.4], [3.3, 5.4]] },
+  { id: 'melip_t', l: 'meliponario', p: 900, at: [-1, -5.8], tr: [[-5.6, -0.4], [6, 1.4]] },
+  { id: 'frutas_t', l: 'frutas', p: 1400, at: [3.8, 6.6], tr: [[0, -0.4], [-6.4, 2.8], [6.4, 2.8], [0, 6.4]] },
+  { id: 'mata_t', l: 'mata', p: 2200, at: [6.8, 3.2], tr: [[-4.8, 6.2], [-1.6, 6.4], [1.6, 6.4], [4.8, 6.2]] },
+  { id: 'arco_c', l: 'arco', p: 8000, at: [5.6, 1.4], pl: [[-2.2, -3.6], [0, -3.6], [2.2, -3.6], [-2.2, 3.6], [0, 3.6], [2.2, 3.6]] },
+  { id: 'real_c', l: 'real', p: 7000, at: [6.6, 4], pl: [[-3.3, 5.6], [-1.1, 5.6], [1.1, 5.6], [3.3, 5.6]] },
+  { id: 'castelo_c', l: 'castelo', p: 9000, at: [0, 6.6], n: ['Jardim Real: mais 8 canteiros', 'Royal Garden: 8 more beds', 'Jardín Real: 8 canteros más'],
+    pl: [[-3.3, 1.2], [-1.1, 1.2], [1.1, 1.2], [3.3, 1.2], [-3.3, 3.4], [-1.1, 3.4], [1.1, 3.4], [3.3, 3.4]] },
+  { id: 'castelo_t', l: 'castelo', p: 6000, at: [-7.4, -1.2], tr: [[-6.4, 2.2], [6.4, 2.2]] }
+];
+// Enfeites que já vêm com cada ilha do Sítio: [enfeite, x, z, giro]. Nos outros mundos a ilha usa os mesmos lugares com os bichos e coisas de lá.
+window.CF2.KIT = {
+  apiario: [['bebedouro', 5.8, -1.4, 0], ['placa', -0.2, -4.6, 0], ['observacao', 6, 2, 3], ['bancoFavo', -6, 4.4, 0], ['hotel', 3.6, -5, 0]],
+  jardim: [['arco', 0, -2.2, 0], ['pergolado', -4.8, -6, 0], ['floreira', -4.6, 1.2, 1], ['floreira', 4.6, 0.8, 1], ['carrinho', 3.6, -6.8, 0], ['vaso', -3.6, 5.6, 0], ['vaso', 3.6, -4.6, 0]],
+  prado: [['espantalho', 0, 4.6, 0], ['vaca', -5.8, 5, 1], ['ovelha', -3.4, 6.4, 0], ['porteira', 6.4, 4.6, 1], ['carroca', -6.2, -4.8, 0], ['galinha', 3.6, 6.6, 0]],
+  meliponario: [['troncoNinho', 0, 0.2, 0], ['troncoNinho', -5.6, 3.4, 0], ['hotel', 2.6, -4.6, 0], ['placa', -2.6, -4.8, 0], ['toco', 6.4, -1.2, 0], ['pedras', -6.4, 6.4, 0]],
+  frutas: [['mesa', -3.6, 6.2, 0], ['carrinho', 3.4, 0.6, 1], ['poco', -4.8, -5.8, 0], ['banco', 4.6, -5, 0], ['cerca', 6.6, -1.6, 1]],
+  praca: [['chafariz', 0, 4.6, 0], ['banco', -4.6, 4.6, 1], ['banco', 4.6, 4.2, 1], ['poste', -2.6, 6.8, 0], ['poste', 2.6, 6.8, 0], ['poste', -5.6, -4.2, 0], ['poste', 5.6, -3.4, 0]],
+  mata: [['cascata', 4.4, -5.4, 0], ['cogumeloLuz', -6.6, 1.8, 0], ['toco', 6.8, 0.6, 0], ['sapo', 2.6, -4.4, 0], ['troncoNinho', -2.6, -4.6, 0]],
+  arco: [['arcoiris', 0, -7, 0], ['laguinho', -5.8, 4.4, 0], ['patinhos', -5.6, 1.4, 0], ['vaso', 4.4, -2, 0], ['vaso', -4.4, -2, 0]],
+  real: [['estatua', 0, -5.4, 0], ['torre', -6.4, -3.4, 0], ['poste', -5.4, 2, 0], ['poste', 5.4, 2, 0], ['chafariz', 6.2, -4.6, 0]],
+  castelo: [['poste', -5, -1.4, 0], ['poste', 5, -1.4, 0], ['banco', -6.4, 5.6, 1], ['banco', 6.6, 5, 1], ['cercaViva', -3.4, 7.2, 0], ['cercaViva', 3.4, 7.2, 0]]
+};
+Object.assign(window.CF2.T, {
+  xpl: ['Mais {n} canteiros', '{n} more flower beds', '{n} canteros más'],
+  xtr: ['Lugar para mais {n} árvores', 'Room for {n} more trees', 'Espacio para {n} árboles más'],
+  xNew: ['Tem espaço novo para plantar!', 'New room to plant!', '¡Hay espacio nuevo para plantar!'],
+  kitT: ['As ilhas ganharam enfeites novos! 🎀', 'The islands got new decorations! 🎀', '¡Las islas recibieron adornos nuevos! 🎀'],
+  kitNew: ['A ilha nova já veio enfeitada! 🎀', 'The new island came decorated! 🎀', '¡La isla nueva ya vino adornada! 🎀'],
+  rotL: ['Girar para a esquerda', 'Turn left', 'Girar a la izquierda'],
+  rotR: ['Girar para a direita', 'Turn right', 'Girar a la derecha'],
+  natTag: ['Nativa do Brasil', 'Native to Brazil', 'Nativa de Brasil'],
+  dspAdega: ['+{n} na adega do castelo', '+{n} in the castle cellar', '+{n} en la bodega del castillo'],
+  cstTxt: ['A Rainha das abelhas mora aqui. A adega do castelo guarda mais {n} potes de mel, e todo dia a Rainha faz um pedido.', 'The Queen bee lives here. The castle cellar stores {n} more honey jars, and every day the Queen places an order.', 'La Reina de las abejas vive aquí. La bodega del castillo guarda {n} frascos de miel más, y cada día la Reina hace un pedido.'],
+  cstHi: ['O Castelo de Mel é seu! A adega guarda mais {n} potes 👑', 'The Honey Castle is yours! The cellar stores {n} more jars 👑', '¡El Castillo de Miel es tuyo! La bodega guarda {n} frascos más 👑'],
+  rqT: ['Pedido da Rainha', "The Queen's order", 'Pedido de la Reina'],
+  rqTxt: ['Ela pede o mel que você tem de sobra e paga o dobro.', 'She asks for the honey you have the most of and pays double.', 'Pide la miel que más te sobra y paga el doble.'],
+  rqGo: ['Entregar', 'Deliver', 'Entregar'],
+  rqNeed: ['Ainda faltam potes para o pedido', 'Not enough jars for the order yet', 'Aún faltan frascos para el pedido'],
+  rqDone: ['Entregue! A Rainha faz outro pedido amanhã.', 'Delivered! The Queen will ask again tomorrow.', '¡Entregado! La Reina pide otra vez mañana.'],
+  rqThanks: ['A Rainha agradece! +{c} 🪙', 'The Queen thanks you! +{c} 🪙', '¡La Reina te lo agradece! +{c} 🪙'],
+  rqGiftN: ['Presente da Rainha a cada {n} pedidos: {k} de {n}', 'A royal gift every {n} orders: {k} of {n}', 'Regalo de la Reina cada {n} pedidos: {k} de {n}'],
+  rqGift: ['Presente da Rainha: {x}! 🎁', 'A gift from the Queen: {x}! 🎁', '¡Regalo de la Reina: {x}! 🎁'],
+  rqHint: ['A Rainha fez um pedido no Castelo de Mel 👑', 'The Queen placed an order at the Honey Castle 👑', 'La Reina hizo un pedido en el Castillo de Miel 👑']
+});
