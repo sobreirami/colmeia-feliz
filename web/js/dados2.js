@@ -31,7 +31,7 @@ window.CF2 = {
   },
   T: {
     arr: ['Arrumar', 'Arrange', 'Ordenar'],
-    arrTip: ['Arraste canteiros, árvores e caixas para qualquer espaço livre das suas ilhas.', 'Drag flower beds, trees and hives to any free spot on your islands.', 'Arrastra canteros, árboles y colmenas a cualquier espacio libre de tus islas.'],
+    arrTip: ['Arraste canteiros, árvores, caixas e enfeites para qualquer espaço livre. Toque num enfeite para girar ou guardar.', 'Drag flower beds, trees, hives and decorations to any free spot. Tap a decoration to turn or store it.', 'Arrastra canteros, árboles, colmenas y adornos a cualquier espacio libre. Toca un adorno para girarlo o guardarlo.'],
     arrNo: ['Aqui não cabe', 'It does not fit here', 'Aquí no cabe'],
     arrOk: ['Mudou de lugar!', 'Moved!', '¡Cambió de lugar!'],
     arrHold: ['Arraste para mudar de lugar', 'Drag to move it', 'Arrastra para moverlo'],
@@ -46,6 +46,22 @@ window.CF2 = {
     brNone: ['Compre ilhas vizinhas para ligar com pontes.', 'Buy neighboring islands to link them with bridges.', 'Compra islas vecinas para unirlas con puentes.'],
     landJars: ['e {n} potes de mel para a ponte', 'and {n} honey jars for the bridge', 'y {n} frascos de miel para el puente'],
     needJarsN: ['Faltam {n} potes de mel', '{n} more honey jars needed', 'Faltan {n} frascos de miel'],
-    mainIsl: ['Ilha principal', 'Main island', 'Isla principal']
+    mainIsl: ['Ilha principal', 'Main island', 'Isla principal'],
+    // ajudantes: casa, rotina, ilha de trabalho e salário em mel
+    hWork: ['Ilha de trabalho', 'Work island', 'Isla de trabajo'],
+    hAll: ['Todas', 'All', 'Todas'],
+    hFav: ['Objeto favorito', 'Favorite thing', 'Objeto favorito'],
+    hFavYes: ['Tem um nas suas ilhas! Fica todo feliz.', 'You have one on your islands! So happy.', '¡Tienes uno en tus islas! Está feliz.'],
+    hFavNo: ['Tem na loja de enfeites', 'Find it in the decoration shop', 'Está en la tienda de adornos'],
+    hSal: ['Salário: {n} moedas por dia, pago com os potes do mel que mais sobra', 'Wage: {n} coins a day, paid with jars of your most plentiful honey', 'Sueldo: {n} monedas al día, pagado con los frascos de la miel que más sobra'],
+    hIdle: ['Procurando o que fazer', 'Looking for something to do', 'Buscando qué hacer'],
+    hSleep: ['Dormindo em casa. Volta de manhã!', 'Sleeping at home. Back in the morning!', 'Durmiendo en casa. ¡Vuelve por la mañana!'],
+    hUnpaid: ['Esperando o salário de hoje (mel ou moedas)', "Waiting for today's wage (honey or coins)", 'Esperando el sueldo de hoy (miel o monedas)'],
+    hLunch: ['Almoçando. Já volta!', 'Having lunch. Back soon!', 'Almorzando. ¡Ya vuelve!'],
+    hJob_hive: ['Colhendo mel', 'Harvesting honey', 'Cosechando miel'],
+    hJob_plant: ['Cuidando das flores', 'Looking after the flowers', 'Cuidando las flores'],
+    hJob_sell: ['Atendendo na barraca', 'Serving at the stall', 'Atendiendo en el puesto'],
+    hJob_fruit: ['Colhendo frutas', 'Picking fruit', 'Recogiendo fruta'],
+    hWalk: ['Dando uma volta', 'Taking a walk', 'Dando un paseo']
   }
 };
