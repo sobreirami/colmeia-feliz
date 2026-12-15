@@ -443,7 +443,6 @@ const DPOOL=[{ev:'plant',n:4},{ev:'honey',n:2},{ev:'sell',n:4},{ev:'bee',n:5},{e
 const WPOOL=[{ev:'sell',n:120},{ev:'honey',n:50},{ev:'plant',n:70},{ev:'customer',n:50},{ev:'seed',n:35},{ev:'fruit',n:40},{ev:'post',n:6,lv:5}];
 const rwK=()=>1+(lvlOf(st.xp).L-1)/6,r5=x=>Math.round(x/5)*5,dRw=()=>r5(15*rwK()),wRw=()=>r5(Math.max(60+lvlOf(st.xp).L*4,60*rwK())),dBx=()=>r5(40*rwK()),wBx=()=>r5(60*rwK()); // prêmios das diárias e semanais crescem com o nível
 const nameOf=k=>{if(k.startsWith('land_'))return nm(LANDS[k.slice(5)]);const o=FL[k]||TR[k]||HT[k];if(o)return nm(o);for(const c in W)if(W[c][k])return nm(W[c][k]);return k};
-const questOf=k=>{const i=MAIN.findIndex(m=>m.rw.u===k||m.rw.u2===k||m.rw.item===k);return i<0?'':' '+(i+1)};
 const qTxt=k=>{const i=MAIN.findIndex(m=>m.rw.u===k||m.rw.u2===k||m.rw.item===k);return i<0?t('needQuest'):t('qLeft',{n:Math.max(1,i-st.main.i+1)})}; // quantas missões faltam
 
 /* ---------- estado salvo ---------- */
@@ -1303,7 +1302,7 @@ function openInv(bar){const lv=lvlOf(st.xp),bk=barKeys();let h=`<h2>${esc(t('inv
 function openBees(){const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[s]=(cnt[s]||0)+beesOf(x)});let h=`<h2>${esc(t('beesT'))}</h2><p>${esc(t('beesTxt'))}</p>`;
   for(const s in SP){const d=SP[s],hk=Object.keys(HT).find(k=>HT[k].sp===s);let tag;
     if(cnt[s])tag=`<span class="st">${esc(t('have',{n:cnt[s]}))}</span>`;else if(d.soon)tag=`<span class="st no">${esc(t('soon'))}</span>`;
-    else if(hk&&unl(hk)&&htHere(hk))tag=`<button class="btn" data-act="gohive">${esc(t('inShop'))}</button>`;else if(hk&&unl(hk))tag=`<span class="st no">🎈 ${esc(nm(CF2.W[HT[hk].w]))}</span>`;else tag=`<span class="st no">${LOCK}${esc(lvlReq(hk)?t('lvlN',{n:lvlReq(hk)}):t('quest')+questOf(hk))}</span>`;
+    else if(hk&&unl(hk)&&htHere(hk))tag=`<button class="btn" data-act="gohive">${esc(t('inShop'))}</button>`;else if(hk&&unl(hk))tag=`<span class="st no">🎈 ${esc(nm(CF2.W[HT[hk].w]))}</span>`;else tag=`<span class="st no">${LOCK}${esc(lvlReq(hk)?t('lvlN',{n:lvlReq(hk)}):qTxt(hk))}</span>`;
     h+=`<div class="row${cnt[s]?'':' dim'}">${beeIcon(s)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(d.f[LG.indexOf(st.lang)])}${hk?' · '+esc(nm(HT[hk])):''}</div></div>${tag}</div>`}
   openSheet('bees',h+closeBtn())}
 function adsToday(){const dk=dkey(new Date());if(!st.ads||st.ads.d!==dk)st.ads={d:dk,n:0};return st.ads}
