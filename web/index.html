@@ -55,7 +55,7 @@ body.arr .camr{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 84px)}
 .seed[aria-pressed=true]{border-color:#2fa84f;background:#eaffe8}
 .seed.lock{opacity:.5}
 .seed .n{position:absolute;top:2px;right:4px;background:#2fa84f;color:#fff;border-radius:9px;padding:0 6px;font-size:12px}
-#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}#labels .lb{touch-action:none}
 .arrbar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 16px);background:var(--card);border:3px solid var(--edge);border-radius:18px;padding:8px 10px 8px 14px;box-shadow:0 4px 0 var(--sh);font-size:15px}
 body.arr .arrbar{display:flex}body.arr .seeds,body.arr #track{display:none}#bArr[aria-pressed=true]{background:#7cc35a}
 .lb{position:absolute;left:0;top:0;white-space:nowrap}
@@ -383,9 +383,9 @@ const EXP={campo:{n:['Mais 3 canteiros','3 more flower beds','3 canteros más'],
 EXP.campo.l=EXP.pomar.l='main';EXP.campo.pl=[[-3.9,4.8],[-2.1,4.8],[-.3,4.8]];EXP.pomar.tr=[[6.4,-1.2]];
 // fase 5: mais canteiros e lugares de árvore dentro das ilhas grandes. No mundo novo custam como as ilhas de lá
 const XPM=LANDS.apiario?LANDS.apiario.p/CF2.W.sitio.lands.apiario.p:1,XL={campo:'main',pomar:'main'};
-for(const x of CF2.EXP2){const L=LANDS[x.l];if(!L)continue;XL[x.id]=x.l;EXP[x.id]=Object.assign({},x,{at:L.c.clone().add(new V3(x.at[0],0,x.at[1])),p:Math.round(x.p*XPM/10)*10})}
+for(const x of CF2.EXP2){const L=LANDS[x.l];if(!L)continue;XL[x.id]=x.l;if(x.to)continue;EXP[x.id]=Object.assign({},x,{at:L.c.clone().add(new V3(x.at[0],0,x.at[1])),p:Math.round(x.p*XPM/10)*10})}
 const pIsl=i=>XL[plotLand[i]]||plotLand[i]||'main',xOwn=id=>owned(XL[id]||'main');
-const xName=id=>{const x=EXP[id];if(x.n&&(XL[id]==='main'||WID==='sitio'))return nm(x);return x.tr?t('xtr',{n:x.tr.length}):t('xpl',{n:(x.pl||[]).length})};
+const xName=id=>{const x=EXP[id];if(x.n&&(XL[id]==='main'||WID==='sitio'))return nm(x);return x.hv?t('xhv',{n:x.hv.length}):x.tr?t('xtr',{n:x.tr.length}):t('xpl',{n:(x.pl||[]).length})};
 const xDesc=id=>id==='campo'||id==='pomar'?t('d_'+id):'📍 '+islName(XL[id]);
 const SKIN=[0xffdcbf,0xedb98f,0xc98d5e,0x8a573a,0x5e3a24],HAIR=[0x5a3a1e,0x1f1a17,0xe8b84a,0xc0532d,0xff8fb1,0x5ec8ff,0xf2f2f2];
 const W={
@@ -625,7 +625,8 @@ const brSign={};for(const e of EDGES)if(!e.p){const el=document.createElement('d
 // placas de expansão no sítio
 const expRT={};for(const id in EXP){const X=EXP[id],c=ISL(X.l||'main').c,g=new THREE.Group();g.position.copy(X.at);g.userData={kind:'exp',id};g.add(mesh(CYL,M(0x8a5a33),0,.6,0,.07,1.2,.07));g.add(mesh(BOX,M(0xc98b4f),0,1.15,0,1.1,.55,.08));bake(g,'xsign');S.add(g);
   const pv=new THREE.Group();pv.userData={kind:'exp',id};for(const[a,b]of X.pl||[]){pv.add(mesh(BOX,M(0xd6c08a),c.x+a,.02,c.z+b,1.55,.03,1.55));for(const sx of[-.7,.7])for(const sz of[-.7,.7])pv.add(mesh(CYL,M(0xa07850),c.x+a+sx,.2,c.z+b+sz,.04,.4,.04))}
-  for(const[a,b]of X.tr||[]){pv.add(mesh(CYL,M(0xd6c08a),c.x+a,.02,c.z+b,1,.03,1));pv.add(mesh(CYL,M(0xa07850),c.x+a,.35,c.z+b,.05,.7,.05))}noShadow(bake(pv,'xpv'+id));S.add(pv);
+  for(const[a,b]of X.tr||[]){pv.add(mesh(CYL,M(0xd6c08a),c.x+a,.02,c.z+b,1,.03,1));pv.add(mesh(CYL,M(0xa07850),c.x+a,.35,c.z+b,.05,.7,.05))}
+  for(const[a,b]of X.hv||[]){pv.add(mesh(CYL,M(0xd6c08a),c.x+a,.02,c.z+b,.95,.03,.95));pv.add(mesh(CYL,M(0xa07850),c.x+a,.4,c.z+b,.05,.8,.05));pv.add(mesh(BOX,M(0xffc93c),c.x+a+.2,.66,c.z+b,.34,.24,.04))}noShadow(bake(pv,'xpv'+id));S.add(pv);
   const el=document.createElement('div');el.className='lb sign';el.addEventListener('click',()=>{ac();pinTap('e'+id,()=>openExp(id))});$('#labels').appendChild(el);expRT[id]={g,pv,el}}
 
 // decorações da praça
@@ -805,14 +806,20 @@ function helperOn(k){if(HRT[k])return;const m=helperMesh(k),el=document.createEl
 function helperOff(k){const r=HRT[k];if(!r)return;S.remove(r.g);r.el.remove();delete HRT[k];houseOff(k)}
 const visPlot=i=>!plotLand[i]||st.land[plotLand[i]],visTree=i=>!treeLand[i]||st.land[treeLand[i]],tgKey=t=>t.job[0]+t.i;
 const hMode=()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60;return h>=21||h<6.5?'sleep':h>=12&&h<12.75?'lunch':'work'};
+// flor que o ajudante planta num canteiro vazio: a que já estava lá, senão a do canteiro mais perto na mesma ilha, senão a última que a criança plantou, senão a mais barata
+const flOk=k=>!!(k&&FL[k]&&unl(k)&&here(k));
+function hFl(i){const m=st.pmem&&st.pmem[i];if(flOk(m))return m;const L=islAt(plotPos[i]);let best=null,bd=1e9;
+  st.plots.forEach((p,j)=>{const k=(p&&p.t)||(st.pmem&&st.pmem[j]);if(j===i||!flOk(k)||!visPlot(j)||islAt(plotPos[j])!==L)return;const dd=plotPos[j].distanceTo(plotPos[i]);if(dd<bd){bd=dd;best=k}});
+  if(best)return best;if(flOk(lastF))return lastF;let c=null;for(const k in FL)if(flOk(k)&&!FL[k].orq&&(!c||FL[k].cost<FL[c].cost))c=k;return c}
+const hCan=i=>{const k=hFl(i);return !!k&&(st.seeds[k]>0||st.coins>=FL[k].cost)};
 function helperFind(k,claimed){const d=HELP[k],W=st.hw&&st.hw[k]&&owned(st.hw[k])?st.hw[k]:null,inW=p=>!W||islAt(p)===W;for(const job of d.jobs){
   if(job==='hive'){const hi=jarSpace()<1?-1:st.hives.findIndex((h,i)=>!HT[h.type].pol&&h.honey>=capOf(h)&&!claimed.has('h'+i)&&hiveRT[i]&&inW(hiveRT[i].g.position));if(hi>=0)return {job,i:hi,at:hiveRT[hi].g.position.clone().add(new V3(0,0,1.3))}}
   else if(job==='sell'){const ci=custs.findIndex((c,j)=>c.state==='wait'&&canServe(c)&&!claimed.has('s'+j));if(ci>=0)return {job,i:ci,at:shop.localToWorld(new V3(.6,0,1.25))}}
   else if(job==='fruit'){const ti=st.trees.findIndex((p,j)=>visTree(j)&&p&&stageT(p)==='fruto'&&!claimed.has('f'+j)&&inW(treePos[j]));if(ti>=0)return {job,i:ti,at:treePos[ti].clone().add(new V3(0,0,1.3))}}
-  else{let i=st.plots.findIndex((p,j)=>visPlot(j)&&p&&stageF(p)===4&&!claimed.has('p'+j)&&inW(plotPos[j]));if(i<0)i=st.plots.findIndex((p,j)=>visPlot(j)&&!p&&st.pmem&&st.pmem[j]&&!MW.wet.has(j)&&!claimed.has('p'+j)&&inW(plotPos[j]));if(i>=0)return {job,i,at:plotPos[i].clone().add(new V3(0,0,.9))}}}return null}
+  else{let i=st.plots.findIndex((p,j)=>visPlot(j)&&p&&stageF(p)===4&&!claimed.has('p'+j)&&inW(plotPos[j]));if(i<0)i=st.plots.findIndex((p,j)=>visPlot(j)&&!p&&!MW.wet.has(j)&&!claimed.has('p'+j)&&inW(plotPos[j])&&hCan(j));if(i>=0)return {job,i,at:plotPos[i].clone().add(new V3(0,0,.9))}}}return null}
 function helperDo(r){const tg=r.tg;if(tg.job==='sell'){const c=custs[tg.i];if(c&&c.state==='wait'&&canServe(c))sell(tg.i);return}if(tg.job==='fruit'){const p=st.trees[tg.i];if(p&&stageT(p)==='fruto')treeTap(tg.i);return}if(tg.job==='hive'){const h=st.hives[tg.i];if(h&&h.honey>=capOf(h))hiveTap(tg.i);return}
   const i=tg.i,p=st.plots[i];if(p&&stageF(p)===4){plotTap(i);return}
-  if(!p){const k=st.pmem&&st.pmem[i];if(!k||!FL[k]||!unl(k)||!here(k)||MW.wet.has(i))return;if(st.seeds[k]>0)st.seeds[k]--;else{if(st.coins<FL[k].cost)return;st.coins-=FL[k].cost}st.plots[i]={t:k,at:now()};syncPlants();const g=plantRT[i]&&plantRT[i].g;if(g){g.scale.setScalar(.01);tween(.8,q=>g.scale.setScalar(Math.max(.01,elastic(q))))}burst(plotPos[i].clone().setY(.4),[0x8a5a33,0x9bdc72],8,1.6,.07);ev('plant');ui()}}
+  if(!p){const k=hFl(i);if(!k||MW.wet.has(i))return;if(st.seeds[k]>0)st.seeds[k]--;else{if(st.coins<FL[k].cost)return;st.coins-=FL[k].cost}st.plots[i]={t:k,at:now()};st.pmem=st.pmem||{};st.pmem[i]=k;syncPlants();const g=plantRT[i]&&plantRT[i].g;if(g){g.scale.setScalar(.01);tween(.8,q=>g.scale.setScalar(Math.max(.01,elastic(q))))}burst(plotPos[i].clone().setY(.4),[0x8a5a33,0x9bdc72],8,1.6,.07);ev('plant');ui()}}
 // salário em mel: paga com o pote que mais sobra; se não tiver mel, paga em moedas
 function helperPay(k){const d=HELP[k],r=HRT[k],sp=HSP.slice().sort((a,b)=>avail(b)-avail(a))[0],n=Math.max(1,Math.ceil(d.sal/SPPRICE[sp]));
   if(avail(sp)>=n){st.jt[sp]-=n;syncJars();st.stats=st.stats||{};st.stats.salaryJ=(st.stats.salaryJ|0)+n;floatTxt('-'+n,tmp.copy(r.pos).setY(2.4),JARS(sp));return true}
@@ -1004,6 +1011,8 @@ for(const x of CF2.EXP2){const c=(LANDS[x.l]||MAINI).c;(x.pl||[]).forEach(([a,b]
 const posOv=(key,v)=>{const q=st.pos&&st.pos[key];if(q&&(q[0]==='main'||(LANDS[q[0]]&&st.land[q[0]]))){const c=ISL(q[0]).c;v.set(c.x+q[1],0,c.z+q[2])}return v};
 plotPos.forEach((v,i)=>posOv('p'+i,v));treePos.forEach((v,i)=>posOv('t'+i,v));
 const NPLOT=plotPos.length,NTREE=treePos.length;while(st.plots.length<NPLOT)st.plots.push(null);while(st.trees.length<NTREE)st.trees.push(null);
+// quem comprou os canteiros antigos do Apiário, do Meliponário ou da Ilha Real ganha os lugares de caixa no lugar deles; a flor plantada ali volta como semente
+for(const x of CF2.EXP2)if(x.to&&st.land[x.id]){delete st.land[x.id];st.land[x.to]=true;plotLand.forEach((l,i)=>{if(l!==x.id)return;const p=st.plots[i];if(p&&FL[p.t])st.seeds[p.t]=(st.seeds[p.t]|0)+1;st.plots[i]=null;if(st.pmem)delete st.pmem[i];if(st.pos)delete st.pos['p'+i]})}
 const plotG=plotPos.map((p,i)=>{const g=new THREE.Group();g.position.copy(p);g.userData={kind:'plot',i};g.add(mesh(BOX,M(0x8a5a33),0,.1,0,1.55,.2,1.55));
   for(const dz of[-.45,0,.45])g.add(mesh(BOX,M(0x74482a),0,.21,dz,1.35,.05,.18));noShadow(bake(g,'plot'));S.add(g);return g});
 const tspotG=treePos.map((p,i)=>{const g=new THREE.Group();g.position.copy(p);g.userData={kind:'tspot',i};g.add(mesh(CYL,M(0x7a4b2a),0,.05,0,1,.1,1));const ring=mesh(new THREE.TorusGeometry(1,.12,8,28),M(0xb8b2a8),0,.08,0);ring.rotation.x=Math.PI/2;g.add(ring);noShadow(bake(g,'tspot'));S.add(g);return g});
@@ -1048,6 +1057,7 @@ const slotPos=[],slotLand=[];[-1.8,2.2].forEach(z=>[-3.4,0,3.4].forEach(x=>{slot
 [-1.8,2.2].forEach(z=>[-2.8,2.8].forEach(x=>{slotPos.push(LANDS.meliponario.c.clone().add(new V3(x,0,z)));slotLand.push('meliponario')}));
 [-1.6,2.4].forEach(z=>[-3.4,0,3.4].forEach(x=>{slotPos.push(LANDS.mata.c.clone().add(new V3(x,0,z)));slotLand.push('mata')}));
 [-1.8,2.2].forEach(z=>[-3.4,0,3.4].forEach(x=>{slotPos.push(LANDS.real.c.clone().add(new V3(x,0,z)));slotLand.push('real')}));
+for(const x of CF2.EXP2){const c=(LANDS[x.l]||MAINI).c;(x.hv||[]).forEach(([a,b])=>{slotPos.push(c.clone().add(new V3(a,0,b)));slotLand.push(x.id)})} // lugares de caixa das expansões: no fim da lista, para as caixas do save não trocarem de lugar
 slotPos.forEach((v,s)=>posOv('s'+s,v));posOv('m',MAINHIVE);
 const slotG=slotPos.map((p,s)=>{const g=new THREE.Group();g.position.copy(p);g.userData={kind:'slot',s};const sm=mesh(CYL,M(0xc9a06a),0,.05,0,.95,.1,.95);sm.castShadow=false;g.add(sm);S.add(g);
   const el=document.createElement('div');el.className='lb plus';el.textContent='+';el.addEventListener('click',()=>{ac();openHiveShop(s)});$('#labels').appendChild(el);g.userData.el=el;return g});
@@ -1211,7 +1221,7 @@ function seedIcon(k){const f=FL[k],tr=TR[k];
   if(f.st==='cluster')return `<svg viewBox="0 0 40 40"><path d="M20 38V18M20 25l-8-7M20 25l8-7" stroke="#4f9a3a" stroke-width="2.5"/>${[[12,14],[28,14],[20,8],[14,7],[26,7],[20,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${hex(f.petal)}" stroke="#9a7ac2" stroke-width="1"/>`).join('')}</svg>`;
   if(f.st==='spike')return `<svg viewBox="0 0 40 40"><path d="M20 38V14" stroke="#4f9a3a" stroke-width="3"/>${[6,11,16,21].map((y,i)=>`<circle cx="${i%2?23:17}" cy="${y}" r="4.5" fill="${hex(i%2?f.petal:f.center)}"/>`).join('')}</svg>`;
   return `<svg viewBox="0 0 40 40">${Array.from({length:10},(_,i)=>`<ellipse cx="20" cy="9" rx="4" ry="8" fill="${hex(f.petal)}" stroke="#d9c9a0" stroke-width="1" transform="rotate(${i*36} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="7" fill="${hex(f.center)}"/></svg>`}
-function freeSlot(){for(let s=0;s<slotPos.length;s++)if(st.land[slotLand[s]]&&!st.hives.some(h=>h.s===s))return s;return -1}
+function freeSlot(k){const ap=k&&HT[k]&&HT[k].sp==='eu';for(let s=0;s<slotPos.length;s++)if(st.land[slotLand[s]]&&!(ap&&(XL[slotLand[s]]||slotLand[s])==='meliponario')&&!st.hives.some(h=>h.s===s))return s;return -1} // abelha europeia não vai para o meliponário
 function openShop(){const tabs=['seeds','trees','hives','help','up','deco','lands','bridges','clothes'];let h=`<h2>${esc(t('shop'))}</h2><div class="tabs">${tabs.map(k=>`<button data-act="stab" data-k="${k}" aria-pressed="${k===sTab}">${esc(t('t'+k))}</button>`).join('')}</div>`;
   if(sTab==='seeds'||sTab==='trees'){const src=sTab==='seeds'?FL:TR;for(const k in src){if((src[k].bento&&!unl(k))||!here(k))continue;const o=src[k],price=sTab==='seeds'?o.cost*2:o.cost,n=st.seeds[k]||0;
     h+=`<div class="row${unl(k)?'':' dim'}">${seedIcon(k)}<div class="tx">${esc(nm(o))}<div class="sub">${esc(o.orq?t('orqOnly'):t(sTab==='seeds'?'pack':'sapling'))}${o.nat?' · 🌳 '+esc(t('natTag')):''}${bloomNow(k)?' · '+esc(t('seaTag')):''}${n?' · '+esc(t('have',{n})):''}</div></div>${unl(k)?`<button class="btn" data-act="bseed" data-k="${k}">${COIN}${price}</button>`:lockBtn(k)}</div>`}}
@@ -1219,7 +1229,7 @@ function openShop(){const tabs=['seeds','trees','hives','help','up','deco','land
   else if(sTab==='help'){h+=openHelpers()}
   else if(sTab==='up'){h+=`<h3>${esc(t('dsp'))}</h3>`+dspRow()+`<h3>${esc(t('thives'))}</h3><div class="intro">${esc(t('upIntro'))}</div>`;st.hives.forEach((x,hi)=>{const lv=x.lv|0,d=HT[x.type],mx=maxStar();if(d.pol)return;h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))} ${'★'.repeat(lv)}${'☆'.repeat(Math.max(0,mx-lv))}<div class="sub">${JAR}${jarsOf(x)}${lv<mx?' → '+(jarsOf(x)+1):''} · ${esc(t('perHarvest'))} · 🌼${st.pl[d.sp]|0}</div></div>${lv<mx?`<button class="btn" data-act="bup" data-k="${hi}">${COIN}${upPrice(x)} 🌼${polCost(x)}</button>`:`<span class="st">${esc(t('maxLv'))}</span>`}</div>`+splitRow(x,hi)})}
   else if(sTab==='deco')h+=decoTabHTML();
-  else if(sTab==='lands'){h+=`<div class="intro">${esc(t('expIntro'))}</div>`;for(const id in EXP){if(!xOwn(id))continue;const x=EXP[id],own=st.land[id];h+=`<div class="row">${x.tr?'<svg viewBox="0 0 40 40"><rect x="18" y="22" width="4" height="15" fill="#8a5a33"/><circle cx="20" cy="17" r="12" fill="#58b84c"/><path d="M31 6v8M27 10h8" stroke="#2fa84f" stroke-width="3"/></svg>':'<svg viewBox="0 0 40 40"><rect x="3" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="15" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="27" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><path d="M20 30v8M16 34h8" stroke="#2fa84f" stroke-width="3"/></svg>'}<div class="tx">${esc(xName(id))}<div class="sub">${esc(xDesc(id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:`<button class="btn" data-act="bexp" data-k="${id}">${COIN}${x.p}</button>`}</div>`}
+  else if(sTab==='lands'){h+=`<div class="intro">${esc(t('expIntro'))}</div>`;for(const id of Object.keys(EXP).sort((a,b)=>(!!st.land[a])-(!!st.land[b])||EXP[a].p-EXP[b].p)){if(!xOwn(id))continue;const x=EXP[id],own=st.land[id];h+=`<div class="row">${x.hv?'<svg viewBox="0 0 40 40"><rect x="8" y="11" width="22" height="7" rx="2" fill="#e0a13a"/><rect x="7" y="18" width="24" height="9" rx="2" fill="#f2b84b"/><rect x="8" y="27" width="22" height="7" rx="2" fill="#e0a13a"/><rect x="16" y="21" width="6" height="3" rx="1.5" fill="#6b4226"/><path d="M33 4v8M29 8h8" stroke="#2fa84f" stroke-width="3"/></svg>':x.tr?'<svg viewBox="0 0 40 40"><rect x="18" y="22" width="4" height="15" fill="#8a5a33"/><circle cx="20" cy="17" r="12" fill="#58b84c"/><path d="M31 6v8M27 10h8" stroke="#2fa84f" stroke-width="3"/></svg>':'<svg viewBox="0 0 40 40"><rect x="3" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="15" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="27" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><path d="M20 30v8M16 34h8" stroke="#2fa84f" stroke-width="3"/></svg>'}<div class="tx">${esc(xName(id))}<div class="sub">${esc(xDesc(id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:`<button class="btn" data-act="bexp" data-k="${id}">${COIN}${x.p}</button>`}</div>`}
   for(const id in LANDS){const L=LANDS[id],own=st.land[id],ok=landOk(id);h+=`<div class="row${ok||own?'':' dim'}"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#8fd16a"/><path d="M5 23l15 14 15-14" fill="#b9824f"/><circle cx="14" cy="17" r="4" fill="#58b84c"/><circle cx="26" cy="18" r="3" fill="#ffd23f"/></svg><div class="tx">${esc(nm(L))}<div class="sub">${esc(t('d_'+id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:ok?`<button class="btn" data-act="bland" data-k="${id}">${COIN}${L.p}</button>`:`<span class="st no">${LOCK}${esc(landNeed(id))}</span>`}</div>`}}
   else if(sTab==='bridges')h+=bridgesHTML();
   else{h+=`<p>${esc(t('warTxt'))}</p><button class="btn" data-act="owar">${esc(t('openWar'))}</button>`}
@@ -1262,7 +1272,7 @@ function boost(k){const T=now();if(k==='rain'){if(WD.rule==='seca')st.fl=T+10*60
   else if(k==='ofic'){for(const q in st.of){const O=st.of[q];if(O.r&&O.e>T)O.e=T}}
   else if(k==='post'){((st.post&&st.post.list)||[]).forEach(o=>{if(!o.pk)o.exp+=15*60e3*tsv()/6})}
   syncPlants(true);sfx.fanfare();burst(AV.pos.clone().setY(2.5),[0x8fd3ff,0xffd23f,0x8be37a],30,4);save();ui()}
-function openHiveShop(s){sheetCtx=s;let h=`<h2>${esc(t('hiveShop'))}</h2>`;const natOnly=slotLand[s]==='meliponario';if(natOnly)h+=`<div class="intro">${esc(t('natOnly'))}</div>`;
+function openHiveShop(s){sheetCtx=s;let h=`<h2>${esc(t('hiveShop'))}</h2>`;const natOnly=(XL[slotLand[s]]||slotLand[s])==='meliponario';if(natOnly)h+=`<div class="intro">${esc(t('natOnly'))}</div>`;
   for(const k in HT){const d=HT[k];if(natOnly&&d.sp==='eu')continue;if(d.w&&!htHere(k)){if(lvlOf(st.xp).L>=CF2.W[d.w].lvl)h+=`<div class="row dim">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('wNeed',{x:nm(CF2.W[d.w])}))}</div></div><span class="st no">🎈 ${esc(nm(CF2.W[d.w]))}</span></div>`;continue}h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${d.pol?'🌸 '+esc(t('polB')):esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="hive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}
   openSheet('hive',h+closeBtn('later'))}
 function openLand(id){sheetCtx=id;const L=LANDS[id];openSheet('land',`<h2>${esc(t('buyLand',{x:nm(L)}))}</h2><p>${esc(t('landTxt'))} ${esc(t('d_'+id))}.</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('later'))}</button><button class="btn" data-act="land">${esc(t('buy'))} ${COIN}${L.p}${L.j?' + '+JAR+L.j:''}</button></div>`+(L.j?`<div class="intro">${JAR} ${esc(t('landJars',{n:L.j}))}</div>`:''))}
@@ -1302,7 +1312,7 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='brb'){const j=String(k).lastIndexOf('|');buyBridge(k.slice(0,j),k.slice(j+1))}
   else if(a==='stab'){sTab=k;sfx.pop();openShop()}
   else if(a==='bseed'){if(!here(k))return;const price=FL[k]?FL[k].cost*2:TR[k].cost;if(!pay(price))return;st.seeds[k]=(st.seeds[k]||0)+(FL[k]?3:1);sel=k;sfx.coin();toast(t('bought'));save();ui();openShop()}
-  else if(a==='bhive'){if(!slotLand.some(l=>st.land[l])){sfx.no();toast(t('needApiary',{x:nm(LANDS.apiario)}));return}const s=freeSlot();if(s<0){sfx.no();toast(t('noSlot'));return}buyHive(s,k);if(st.hives.some(h=>h.s===s))camGoal={t:slotPos[s].clone().setY(.6),z:1.3}}
+  else if(a==='bhive'){if(!slotLand.some(l=>st.land[l])){sfx.no();toast(t('needApiary',{x:nm(LANDS.apiario)}));return}const s=freeSlot(k);if(s<0){sfx.no();toast(t('noSlot'));return}buyHive(s,k);if(st.hives.some(h=>h.s===s))camGoal={t:slotPos[s].clone().setY(.6),z:1.3}}
   else if(a==='bland')buyLand(k);
   else if(a==='pin'){if(!unl(k))return;let bk=barKeys();if(bk.includes(k)){if(bk.length>1)bk=bk.filter(x=>x!==k)}else{if(bk.length>=5){sfx.no();toast(t('barMax'));return}bk.push(k)}st.bar=bk;sfx.pop();save();seedsUI();openInv(true)}
   else if(a==='opack'){packOrder(k)}
@@ -1319,7 +1329,7 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='dcat'){dCat=k;sfx.pop();openShop()}
   else if(a==='dput'){closeSheet();dpPlace(k)}
   else if(a==='bigdo')bigDeliver();
-  else if(a==='bexp'){if(!EXP[k]||st.land[k]||!xOwn(k))return;if(!pay(EXP[k].p))return;st.land[k]=true;closeSheet();xClear(k);landsUI();beauCalc();toast(t('xNew'));camGoal={t:EXP[k].at.clone().setY(.6),z:1.4};sfx.fanfare();burst(EXP[k].at.clone().setY(1),[0x8be37a,0xffd23f,0xffffff],26,3.5);ev('expand');save();ui()}
+  else if(a==='bexp'){if(!EXP[k]||st.land[k]||!xOwn(k))return;if(!pay(EXP[k].p))return;st.land[k]=true;closeSheet();xClear(k);landsUI();beauCalc();xShow(k);sfx.fanfare();burst(EXP[k].at.clone().setY(1),[0x8be37a,0xffd23f,0xffffff],26,3.5);ev('expand');save();ui()}
   else if(a==='owar'){closeSheet();openWar()}
   else if(a==='gohive'){sTab='hives';openShop()}
   else if(a==='tab'){wTab=k;sfx.pop();openWar()}
@@ -1441,19 +1451,23 @@ function updAvatar(dt,time){const g=AV.g;if(!g)return;
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),ptr=new Map();let gest=null,started=false;
 const visible=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('pointerdown',e=>{ac();startBuzz();ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}
-  thGoal=null;if(ptr.size===1){gest={m:'one',x:e.clientX,y:e.clientY,tx:TGT.x,tz:TGT.z,th:theta,moved:false,rot:e.button===2||e.shiftKey};
-    if(ARR.on&&started){const u=pickAt(e.clientX,e.clientY),k=u&&arrKey(u);if(k){gest.m='drag';gest.key=k;ARR.orig=objPos(k).clone();ARR.ok=true;selAt(k,true)}}}
-  else if(ptr.size===2){const[a,b]=[...ptr.values()];gest={m:'two',d:Math.hypot(a.x-b.x,a.y-b.y)||1,an:Math.atan2(b.y-a.y,b.x-a.x),z:cam.zoom,th:theta}}});
-cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!gest||!started)return;
+function pdown(e,lb){ac();startBuzz();ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!lb)try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  thGoal=null;if(ptr.size===1){gest={m:'one',x:e.clientX,y:e.clientY,tx:TGT.x,tz:TGT.z,th:theta,moved:false,rot:e.button===2||e.shiftKey,lb};
+    if(ARR.on&&started&&!lb){const u=pickAt(e.clientX,e.clientY),k=u&&arrKey(u);if(k){gest.m='drag';gest.key=k;ARR.orig=objPos(k).clone();ARR.ok=true;selAt(k,true)}}}
+  else if(ptr.size===2){const[a,b]=[...ptr.values()];gest={m:'two',d:Math.hypot(a.x-b.x,a.y-b.y)||1,an:Math.atan2(b.y-a.y,b.x-a.x),z:cam.zoom,th:theta}}}
+cv.addEventListener('pointerdown',e=>pdown(e,false));
+// dedo que começa numa plaquinha do mapa (ilha, placa, caixa) também conta para arrastar, girar e dar zoom; o toque rápido continua abrindo a plaquinha
+document.addEventListener('pointerdown',e=>{const el=e.target;if(el!==cv&&el.closest&&el.closest('#labels .lb'))pdown(e,true)},true);
+let lbBlock=0;document.addEventListener('click',e=>{if(performance.now()<lbBlock&&e.target.closest&&e.target.closest('#labels')){e.stopPropagation();e.preventDefault()}},true);
+addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!gest||!started)return;
   if(gest.m==='drag'){const dx=e.clientX-gest.x,dy=e.clientY-gest.y;if(Math.abs(dx)>6||Math.abs(dy)>6)gest.moved=true;if(!gest.moved)return;const g0=groundAt(e.clientX,e.clientY);if(!g0)return;const p=snapP(g0);ARR.ok=canPlace(gest.key,p);moveObj(gest.key,p);selAt(gest.key,ARR.ok);return}
   if(gest.m==='one'){const dx=e.clientX-gest.x,dy=e.clientY-gest.y;if(Math.abs(dx)>10||Math.abs(dy)>10)gest.moved=true;if(!gest.moved)return;camGoal=null;
     if(gest.rot){theta=gest.th-dx*.008;return}const k=2*VB/(cam.zoom*innerHeight),c=Math.cos(theta),s=Math.sin(theta);
     TGT.x=Math.max(BND[0],Math.min(BND[1],gest.tx-c*dx*k-s*dy*k/Math.sin(EL)));TGT.z=Math.max(BND[2],Math.min(BND[3],gest.tz+s*dx*k-c*dy*k/Math.sin(EL)))}
   else if(gest.m==='two'&&ptr.size>=2){const[a,b]=[...ptr.values()];camGoal=null;cam.zoom=Math.max(.16,Math.min(2.6,gest.z*Math.hypot(a.x-b.x,a.y-b.y)/gest.d));theta=gest.th-(Math.atan2(b.y-a.y,b.x-a.x)-gest.an);cam.updateProjectionMatrix()}});
-function up(e){const g=gest;ptr.delete(e.pointerId);if(g&&g.m==='drag'){if(g.moved){if(ARR.ok){commitPos(g.key);sfx.plant();burst(objPos(g.key).clone().setY(.4),[0x9bdc72,0xffffff],10,1.6,.06)}else{moveObj(g.key,ARR.orig);sfx.no();toast(t('arrNo'))}}else{sfx.pop();if(g.key[0]!=='d'&&g.key[0]!=='h')toast(t('arrHold'))}ARR.sel=g.key;arrUI()}
-  if(g&&g.m==='one'&&!g.moved&&started&&e.type==='pointerup'){if(!ARR.on)tap(e.clientX,e.clientY);else if(ARR.sel){ARR.sel=null;arrUI()}}if(ptr.size===0)gest=null;else gest={m:'none'}}
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function up(e){if(!ptr.has(e.pointerId))return;const g=gest;ptr.delete(e.pointerId);if(g&&(g.m==='two'||g.m==='none'||(g.m==='one'&&g.moved)))lbBlock=performance.now()+500;if(g&&g.m==='drag'){if(g.moved){if(ARR.ok){commitPos(g.key);sfx.plant();burst(objPos(g.key).clone().setY(.4),[0x9bdc72,0xffffff],10,1.6,.06)}else{moveObj(g.key,ARR.orig);sfx.no();toast(t('arrNo'))}}else{sfx.pop();if(g.key[0]!=='d'&&g.key[0]!=='h')toast(t('arrHold'))}ARR.sel=g.key;arrUI()}
+  if(g&&g.m==='one'&&!g.moved&&!g.lb&&started&&e.type==='pointerup'){if(!ARR.on)tap(e.clientX,e.clientY);else if(ARR.sel){ARR.sel=null;arrUI()}}if(ptr.size===0)gest=null;else gest={m:'none'}}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();camGoal=null;cam.zoom=Math.max(.16,Math.min(2.6,cam.zoom*Math.exp(-e.deltaY*.0012)));cam.updateProjectionMatrix()},{passive:false});
 function tap(x,y){mv.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(mv,cam);
   for(const h of ray.intersectObjects(S.children,true)){let o=h.object;if(o.userData.skip||!visible(o))continue;while(o&&!o.userData.kind)o=o.parent;if(!o)continue;const u=o.userData;if(mundosTap(u)||vilaTap(u,h))return;
@@ -1531,7 +1545,12 @@ function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.rep
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();nsFlush(true);if(BUS){BUS.mus.gain.cancelScheduledValues(0);BUS.mus.gain.value=0;BUS.amb.gain.value=0;BUS.sfx.gain.value=0}if(AC)AC.suspend().catch(()=>{});return}if(AC)AC.resume().then(()=>{if(AC)musT=AC.currentTime+.1;applyVol()}).catch(()=>{});applyVol();if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
 // ---------- Fase 5: ilhas mais vivas ----------
 // caixas (no chão) dos canteiros e árvores de uma expansão
-function xBoxes(id){const o=[];plotPos.forEach((p,i)=>{if(plotLand[i]===id)o.push([p.x-.9,p.z-.9,p.x+.9,p.z+.9])});treePos.forEach((p,i)=>{if(treeLand[i]===id)o.push([p.x-1.1,p.z-1.1,p.x+1.1,p.z+1.1])});return o}
+function xShow(id){const X=EXP[id],ps=[],gs=[];if(!X)return;plotPos.forEach((p,i)=>{if(plotLand[i]===id){ps.push(p);gs.push(plotG[i])}});treePos.forEach((p,i)=>{if(treeLand[i]===id){ps.push(p);gs.push(tspotG[i])}});slotPos.forEach((p,s)=>{if(slotLand[s]===id){ps.push(p);gs.push(slotG[s])}});if(!ps.length)return;
+  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of ps){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
+  const ext=Math.max(x1-x0,z1-z0)+4.5,asp=Math.min(1.2,innerWidth/innerHeight);camGoal={t:new V3((x0+x1)/2,.6,(z0+z1)/2),z:Math.max(.45,Math.min(1.3,2*VB*asp/ext))}; // cabe tudo na largura da tela, também no celular em pé
+  gs.forEach((g,j)=>{g.scale.setScalar(.01);setTimeout(()=>{tween(.7,q=>g.scale.setScalar(Math.max(.01,elastic(q))));burst(g.position.clone().setY(.5),[0x8be37a,0xffd23f,0xffffff],10,2,.07)},350+j*110)});
+  toast(t(X.hv?'xNewH':X.tr?'xNewT':'xNewP',{n:ps.length,x:islName(X.l)}))}
+function xBoxes(id){const o=[];slotPos.forEach((p,s)=>{if(slotLand[s]===id)o.push([p.x-1.15,p.z-1.15,p.x+1.15,p.z+1.15])});plotPos.forEach((p,i)=>{if(plotLand[i]===id)o.push([p.x-.9,p.z-.9,p.x+.9,p.z+.9])});treePos.forEach((p,i)=>{if(treeLand[i]===id)o.push([p.x-1.1,p.z-1.1,p.x+1.1,p.z+1.1])});return o}
 // expansão comprada: o que estiver em cima do terreno novo muda para um lugar livre perto
 function xClear(id){const bx=xBoxes(id),hit=b=>bx.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]),ks=[];
   for(const q of st.dp)if(dpRT[q.i])ks.push('d'+q.i);for(const q in HOU)if(HOU[q].g)ks.push('h'+q);
@@ -1987,7 +2006,7 @@ tool('#bTrip',openTrip);
 {let tr=null;try{tr=sessionStorage.getItem('cf-trip')}catch(e){}
   if(st.arr){MW.off=offAdd;offAdd=0;$('#play').addEventListener('click',arrive,{once:true});if(tr)setTimeout(()=>$('#play').click(),700)}
   else if(tr){try{document.documentElement.classList.remove('trip');sessionStorage.removeItem('cf-trip')}catch(e){}}}
-const __X={necOf,objBoxes,ISL,treePos,visPlot,visTree,plotG,tspotG,decoHas,islAt,landsUI,syncMain,dpRT,treeRT,HSP,ui,kitGive,kitsAll,xBoxes,xClear,xName,xDesc,spotOn,openExp,EXP,XL,pIsl,openCastle,rqGen,rqGo,rqPend,CST,castleFix,jarCap,dspNudge,dspRow,makeTree,get thGoal(){return thGoal},get theta(){return theta},travel,arrive,openTrip,openArrival,MW,wFresh,wOk,here,htHere,spAll,spHome,xwOrder,bigSp,genOrder,secaBloom,wCarry,wRule,rainP,vazB,openJandira,openRaul,raulGo,mundosTick,mundosTap,muRooms,syncMain,syncMainW,mtxt,
+const __X={necOf,objBoxes,ISL,treePos,visPlot,visTree,plotG,tspotG,slotG,slotPos,slotLand,hFl,hCan,xShow,canPlace,get camGoal(){return camGoal},decoHas,islAt,landsUI,syncMain,dpRT,treeRT,HSP,ui,kitGive,kitsAll,xBoxes,xClear,xName,xDesc,spotOn,openExp,EXP,XL,pIsl,openCastle,rqGen,rqGo,rqPend,CST,castleFix,jarCap,dspNudge,dspRow,makeTree,get thGoal(){return thGoal},get theta(){return theta},travel,arrive,openTrip,openArrival,MW,wFresh,wOk,here,htHere,spAll,spHome,xwOrder,bigSp,genOrder,secaBloom,wCarry,wRule,rainP,vazB,openJandira,openRaul,raulGo,mundosTick,mundosTap,muRooms,syncMain,syncMainW,mtxt,
   splitCost,barKeys,wFull,brStyle,EDGES,built,buildBridge,bridgeRT,decide,targets,offGain,get wSeen0(){return wSeen0},set wSeen0(v){wSeen0=v},get offAdd(){return offAdd},MUR,muItem,openMu,openPost,openLvl,openVila,plotTap,treeTap,newWant,rainSched};
 let tick=0,time=0,ptick=0;const clock=new THREE.Clock();
 let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){const tn=performance.now();if(tn-lastFrm<31)return;lastFrm=tn}if(document.hidden===true||MW.trip)return;const dt=Math.min(.05,clock.getDelta());time+=dt;

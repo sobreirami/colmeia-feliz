@@ -70,22 +70,27 @@ window.CF2 = {
 };
 
 // ---------- Fase 5: ilhas mais vivas ----------
-// Expansões dentro das ilhas: mais canteiros (pl) e lugares de árvore (tr). "at" é a placa. Posições em metros a partir do centro da ilha.
-// A ordem não pode mudar: os canteiros e as árvores novas entram no fim da lista do save. Preço do Sítio; nos outros mundos sobe como as ilhas.
+// Expansões dentro das ilhas: mais canteiros (pl), lugares de árvore (tr) e lugares de caixa (hv). "at" é a placa. Posições em metros a partir do centro da ilha.
+// A ordem não pode mudar: os canteiros, as árvores e os lugares de caixa novos entram no fim da lista do save. Preço do Sítio; nos outros mundos sobe como as ilhas.
+// Apiário, Meliponário e Ilha Real crescem com lugares de caixa, não com canteiros. As três entradas de canteiro dessas ilhas ("to") não aparecem mais:
+// ficam só para não mudar a posição dos outros canteiros no save, e quem já tinha comprado ganha a expansão nova ("to").
 window.CF2.EXP2 = [
-  { id: 'apiario_c', l: 'apiario', p: 500, at: [5.6, 5.4], pl: [[-3.3, 5.6], [-1.1, 5.6], [1.1, 5.6], [3.3, 5.6]] },
+  { id: 'apiario_c', l: 'apiario', to: 'apiario_h', p: 500, at: [5.6, 5.4], pl: [[-3.3, 5.6], [-1.1, 5.6], [1.1, 5.6], [3.3, 5.6]] },
   { id: 'jardim_c', l: 'jardim', p: 400, at: [4.6, 5.4], pl: [[-2.2, 4.4], [0, 4.4], [2.2, 4.4], [-2.2, 6.6], [0, 6.6], [2.2, 6.6]] },
   { id: 'jardim_t', l: 'jardim', p: 450, at: [-6.6, -0.2], tr: [[-6.2, 3], [6.2, 2.8]] },
   { id: 'prado_c', l: 'prado', p: 700, at: [0, -4.6], pl: [[-4.4, -2.2], [-4.4, 0], [-4.4, 2.2], [4.4, -2.2], [4.4, 0], [4.4, 2.2]] },
-  { id: 'melip_c', l: 'meliponario', p: 900, at: [5.4, 5.6], pl: [[-3.3, 5.4], [-1.1, 5.4], [1.1, 5.4], [3.3, 5.4]] },
+  { id: 'melip_c', l: 'meliponario', to: 'melip_h', p: 900, at: [5.4, 5.6], pl: [[-3.3, 5.4], [-1.1, 5.4], [1.1, 5.4], [3.3, 5.4]] },
   { id: 'melip_t', l: 'meliponario', p: 900, at: [-1, -5.8], tr: [[-5.6, -0.4], [6, 1.4]] },
   { id: 'frutas_t', l: 'frutas', p: 1400, at: [3.8, 6.6], tr: [[0, -0.4], [-6.4, 2.8], [6.4, 2.8], [0, 6.4]] },
   { id: 'mata_t', l: 'mata', p: 2200, at: [6.8, 3.2], tr: [[-4.8, 6.2], [-1.6, 6.4], [1.6, 6.4], [4.8, 6.2]] },
   { id: 'arco_c', l: 'arco', p: 8000, at: [5.6, 1.4], pl: [[-2.2, -3.6], [0, -3.6], [2.2, -3.6], [-2.2, 3.6], [0, 3.6], [2.2, 3.6]] },
-  { id: 'real_c', l: 'real', p: 7000, at: [6.6, 4], pl: [[-3.3, 5.6], [-1.1, 5.6], [1.1, 5.6], [3.3, 5.6]] },
+  { id: 'real_c', l: 'real', to: 'real_h', p: 7000, at: [6.6, 4], pl: [[-3.3, 5.6], [-1.1, 5.6], [1.1, 5.6], [3.3, 5.6]] },
   { id: 'castelo_c', l: 'castelo', p: 9000, at: [0, 6.6], n: ['Jardim Real: mais 8 canteiros', 'Royal Garden: 8 more beds', 'Jardín Real: 8 canteros más'],
     pl: [[-3.3, 1.2], [-1.1, 1.2], [1.1, 1.2], [3.3, 1.2], [-3.3, 3.4], [-1.1, 3.4], [1.1, 3.4], [3.3, 3.4]] },
-  { id: 'castelo_t', l: 'castelo', p: 6000, at: [-7.4, -1.2], tr: [[-6.4, 2.2], [6.4, 2.2]] }
+  { id: 'castelo_t', l: 'castelo', p: 6000, at: [-7.4, -1.2], tr: [[-6.4, 2.2], [6.4, 2.2]] },
+  { id: 'apiario_h', l: 'apiario', p: 500, at: [5.6, 5.4], hv: [[-3.4, 6], [0, 6], [3.4, 6]] },
+  { id: 'melip_h', l: 'meliponario', p: 900, at: [5.4, 5.6], hv: [[-3.4, 5.8], [0, 5.8], [3.4, 5.8]] },
+  { id: 'real_h', l: 'real', p: 7000, at: [6.6, 4], hv: [[-3.4, 6], [0, 6], [3.4, 6]] }
 ];
 // Enfeites que já vêm com cada ilha do Sítio: [enfeite, x, z, giro]. Nos outros mundos a ilha usa os mesmos lugares com os bichos e coisas de lá.
 window.CF2.KIT = {
@@ -104,6 +109,10 @@ Object.assign(window.CF2.T, {
   xpl: ['Mais {n} canteiros', '{n} more flower beds', '{n} canteros más'],
   xtr: ['Lugar para mais {n} árvores', 'Room for {n} more trees', 'Espacio para {n} árboles más'],
   xNew: ['Tem espaço novo para plantar!', 'New room to plant!', '¡Hay espacio nuevo para plantar!'],
+  xhv: ['Lugar para mais {n} caixas', 'Room for {n} more hives', 'Espacio para {n} colmenas más'],
+  xNewP: ['{x}: {n} canteiros novos! 🌱', '{x}: {n} new flower beds! 🌱', '{x}: ¡{n} canteros nuevos! 🌱'],
+  xNewT: ['{x}: lugar para {n} árvores novas! 🌳', '{x}: room for {n} new trees! 🌳', '{x}: ¡lugar para {n} árboles nuevos! 🌳'],
+  xNewH: ['{x}: {n} lugares novos para caixas! 🐝', '{x}: {n} new spots for hives! 🐝', '{x}: ¡{n} lugares nuevos para colmenas! 🐝'],
   kitT: ['As ilhas ganharam enfeites novos! 🎀', 'The islands got new decorations! 🎀', '¡Las islas recibieron adornos nuevos! 🎀'],
   kitNew: ['A ilha nova já veio enfeitada! 🎀', 'The new island came decorated! 🎀', '¡La isla nueva ya vino adornada! 🎀'],
   rotL: ['Girar para a esquerda', 'Turn left', 'Girar a la izquierda'],
