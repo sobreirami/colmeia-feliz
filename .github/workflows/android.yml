@@ -24,7 +24,17 @@ jobs:
         env:
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: 1.0.${{ github.run_number }}
-        run: ./gradlew assembleDebug
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        # Com a chave do projeto, toda APK de teste sai com a mesma assinatura e instala por cima da anterior sem apagar o jogo salvo.
+        # Sem a chave (fork, por exemplo), sai com a chave de debug de sempre.
+        run: |
+          if [ "$HAS_KEY" = "true" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > $RUNNER_TEMP/upload.jks
+            export KEYSTORE_FILE=$RUNNER_TEMP/upload.jks
+          fi
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: colmeia-feliz-apk-teste

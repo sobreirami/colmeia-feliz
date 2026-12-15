@@ -35,6 +35,10 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // APK de teste assinada sempre com a mesma chave: a próxima instala por cima e o jogo salvo continua
+            if (System.getenv("KEYSTORE_FILE")) signingConfig signingConfigs.release
+        }
         release {
             if (System.getenv("KEYSTORE_FILE")) signingConfig signingConfigs.release
             minifyEnabled true
