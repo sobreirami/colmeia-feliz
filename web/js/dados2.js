@@ -115,6 +115,7 @@ Object.assign(window.CF2.T, {
   xNewH: ['{x}: {n} lugares novos para caixas! 🐝', '{x}: {n} new spots for hives! 🐝', '{x}: ¡{n} lugares nuevos para colmenas! 🐝'],
   kitT: ['As ilhas ganharam enfeites novos! 🎀', 'The islands got new decorations! 🎀', '¡Las islas recibieron adornos nuevos! 🎀'],
   kitNew: ['A ilha nova já veio enfeitada! 🎀', 'The new island came decorated! 🎀', '¡La isla nueva ya vino adornada! 🎀'],
+  fechar: ['Fechar', 'Close', 'Cerrar'],
   rotL: ['Girar para a esquerda', 'Turn left', 'Girar a la izquierda'],
   rotR: ['Girar para a direita', 'Turn right', 'Girar a la derecha'],
   natTag: ['Nativa do Brasil', 'Native to Brazil', 'Nativa de Brasil'],
