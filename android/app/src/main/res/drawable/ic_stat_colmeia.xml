@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone pequeno dos avisos: favo de mel branco (o Android usa só a transparência). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2 L20.66,7 L20.66,17 L12,22 L3.34,17 L3.34,7 Z M12,4.6 L18.4,8.3 L18.4,15.7 L12,19.4 L5.6,15.7 L5.6,8.3 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,7.6 L15.8,9.8 L15.8,14.2 L12,16.4 L8.2,14.2 L8.2,9.8 Z" />
+</vector>

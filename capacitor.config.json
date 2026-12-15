@@ -2,5 +2,13 @@
   "appId": "com.colmeiafeliz.app",
   "appName": "Colmeia Feliz",
   "webDir": "www",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_colmeia",
+      "iconColor": "#F2A516"
+    }
+  }
 }

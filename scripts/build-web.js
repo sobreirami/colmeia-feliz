@@ -10,6 +10,7 @@ const swaps = [
   ['<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', '<script src="lib/three.min.js"></script>'],
   ['const tsv=()=>st.fast===false?6:1;', 'const tsv=()=>6;'],
   ['<label class="fast">', '<label class="fast" style="display:none">'],
+  ['<label class="tst">', '<label class="tst" style="display:none">'],
 ];
 for (const [a, b] of swaps) {
   if (!html.includes(a)) throw new Error('Trecho não encontrado: ' + a);
@@ -21,4 +22,6 @@ html = html.replace('<script src="lib/three.min.js"></script>', `<script>window.
 fs.writeFileSync(path.join(out, 'index.html'), html);
 require('esbuild').buildSync({ entryPoints: [path.join(root, 'src/ads.js')], bundle: true, format: 'iife', minify: true, outfile: path.join(out, 'lib/ads.js') });
 fs.copyFileSync(path.join(root, 'node_modules/three/build/three.min.js'), path.join(out, 'lib/three.min.js'));
+// dados do jogo em arquivos separados (web/js -> www/js)
+fs.cpSync(path.join(root, 'web/js'), path.join(out, 'js'), { recursive: true });
 console.log('www/ pronto');
