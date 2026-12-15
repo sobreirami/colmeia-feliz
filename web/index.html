@@ -161,6 +161,7 @@ body.arr .arrbar{display:flex}body.arr .seeds,body.arr #track{display:none}#bArr
   <div class="tools">
     <button class="ib" id="bMis" data-tl="missions"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff1c9" stroke="#4a2c12" stroke-width="2"/><path d="M8 9l2 2 4-4M8 15h8" stroke="#4a2c12" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="dot" id="misDot"></span></button>
     <button class="ib" id="bShop" data-tl="shop"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5z" fill="#ff6f61" stroke="#4a2c12" stroke-width="2" stroke-linejoin="round"/><path d="M5 9v11h14V9" fill="#fff1c9" stroke="#4a2c12" stroke-width="2"/><rect x="10" y="14" width="4" height="6" fill="#c98b4f"/></svg></button>
+    <button class="ib" id="bVila" data-tl="vila" style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12l5-5 5 5v8H2z" fill="#ff8fb1" stroke="#4a2c12" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10l5-5 5 5v10H12z" fill="#ffd45c" stroke="#4a2c12" stroke-width="1.8" stroke-linejoin="round"/><rect x="5" y="15" width="3" height="5" fill="#8a5a33"/><rect x="15.5" y="14" width="3" height="6" fill="#8a5a33"/></svg><span class="dot" id="vilaDot"></span></button>
     <button class="ib" id="bInv" data-tl="inv"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0v12H6z" fill="#7cc35a" stroke="#4a2c12" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="12" width="6" height="5" rx="1" fill="#ffd45c" stroke="#4a2c12" stroke-width="1.5"/></svg></button>
     <button class="ib" id="bBees" data-tl="beesT"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="8" rx="4" ry="3" fill="#fff" stroke="#4a2c12" stroke-width="1.5"/><ellipse cx="15" cy="8" rx="4" ry="3" fill="#fff" stroke="#4a2c12" stroke-width="1.5"/><ellipse cx="12" cy="15" rx="6" ry="5" fill="#ffc928" stroke="#4a2c12" stroke-width="2"/><path d="M10 11v8M14 11v8" stroke="#4a2c12" stroke-width="2"/></svg></button>
     <button class="ib" id="bAds" data-tl="bonus"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="#8fd3ff" stroke="#4a2c12" stroke-width="2"/><path d="M8 2l4 4 4-4" stroke="#4a2c12" stroke-width="2" fill="none"/><path d="M10 9.5v6l5-3z" fill="#4a2c12"/></svg></button>
@@ -189,7 +190,7 @@ body.arr .arrbar{display:flex}body.arr .seeds,body.arr #track{display:none}#bArr
 <section id="sheet" aria-modal="true" role="dialog"></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/dados2.js"></script><script src="js/enfeites.js"></script>
+<script src="js/dados2.js"></script><script src="js/enfeites.js"></script><script src="js/vila.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),V3=THREE.Vector3,rnd=(a,b)=>a+Math.random()*(b-a);
@@ -277,7 +278,7 @@ const T={
  species:['Espécie: {x}','Species: {x}','Especie: {x}'],clothesOwned:['Roupas e acessórios: {n}','Clothes and items: {n}','Ropa y accesorios: {n}'],
  honeyIn:['Mel: {a} de {b}','Honey: {a} of {b}','Miel: {a} de {b}'],beesTxt:['Cada espécie mora num tipo de colmeia. Compre a colmeia na Loja para ganhar as abelhas.','Each species lives in a kind of hive. Buy the hive in the Shop to get the bees.','Cada especie vive en un tipo de colmena. Compra la colmena en la Tienda para tener las abejas.'],
  bk:['Apicultor','Beekeeper','Apicultor'],confirm:['Confirmar?','Confirm?','¿Confirmar?'],bonus:['Bônus','Bonus','Bonus'],adT:['Anúncio','Ad','Anuncio'],adSim:['Simulação: aqui passaria um vídeo curto, próprio para crianças','Simulation: a short kid-safe video would play here','Simulación: aquí se vería un video corto apto para niños'],
- watch:['Ver vídeo','Watch video','Ver video'],adsLeft:['Vídeos de bônus hoje: {n} de 3','Bonus videos today: {n} of 3','Videos de bonus hoy: {n} de 3'],adsNone:['Os vídeos de hoje acabaram. Volte amanhã!','No more videos today. Come back tomorrow!','Se acabaron los videos de hoy. ¡Vuelve mañana!'],
+ watch:['Ver vídeo','Watch video','Ver video'],adsLeft:['Vídeos de bônus hoje: {n} de 5','Bonus videos today: {n} of 5','Videos de bonus hoy: {n} de 5'],adsNone:['Os vídeos de hoje acabaram. Volte amanhã!','No more videos today. Come back tomorrow!','Se acabaron los videos de hoy. ¡Vuelve mañana!'],
  adsTxt:['Bônus opcionais. Nada no jogo depende deles.','Optional bonuses. Nothing in the game needs them.','Bonus opcionales. Nada en el juego depende de ellos.'],
  b_rain:['Chuva mágica','Magic rain','Lluvia mágica'],b_rainT:['Todas as plantas crescem e florescem agora','All plants grow and bloom now','Todas las plantas crecen y florecen ahora'],
  b_fruit:['Frutas maduras','Ripe fruit','Fruta madura'],b_fruitT:['Todas as árvores ficam com frutas','All trees get fruit','Todos los árboles tienen fruta'],
@@ -311,7 +312,9 @@ const FL={
  assapeixe:{n:['Assa-peixe','Ironweed','Assa-peixe'],lvl:10,st:'cluster',cost:16,nec:5,pollen:3,petal:0xa47cd8,center:0xe9dcff,h:1.4,grow:45,bloom:150},
  maracuja:{n:['Flor de maracujá','Passion flower','Flor de maracuyá'],lvl:13,r:.38,np:14,cost:20,nec:6,pollen:2,petal:0xe9e4ff,center:0x7a4ac2,h:1.2,grow:50,bloom:160},
  cosmos:{n:['Cosmos','Cosmos','Cosmos'],lvl:16,r:.36,np:8,cost:26,nec:7,pollen:3,petal:0xff6a1a,center:0xffd23f,h:1.25,grow:60,bloom:180},
- orquidea:{n:['Orquídea','Orchid','Orquídea'],lvl:29,orq:1,st:'cup',cost:26,nec:7,pollen:3,petal:0xc79bff,center:0xffffff,h:1.0,grow:60,bloom:180}}; // orquídea dá perfume, não mel
+ orquidea:{n:['Orquídea','Orchid','Orquídea'],lvl:29,orq:1,st:'cup',cost:26,nec:7,pollen:3,petal:0xc79bff,center:0xffffff,h:1.0,grow:60,bloom:180},
+ alecrim:{n:['Alecrim-do-campo','Baccharis shrub','Romero de campo'],lvl:12,st:'cluster',res:1,cost:14,nec:3,pollen:1,petal:0xf4f4ea,center:0xb8d8a0,h:1.2,grow:40,bloom:150},
+ urucum:{n:['Urucum','Annatto','Achiote'],bento:1,r:.36,np:5,cost:24,nec:6,pollen:3,petal:0xffb6d0,center:0xffd23f,h:1.35,grow:55,bloom:170}}; // orquídea dá perfume, não mel
 const TR={
  laranjeira:{n:['Laranjeira','Orange tree','Naranjo'],cost:20,blossom:0xffffff,fruit:0xff9a1f,grow:45,leaves:30,bloom:60,val:8},
  macieira:{n:['Macieira','Apple tree','Manzano'],cost:30,blossom:0xffa8c8,fruit:0xe5383b,grow:60,leaves:30,bloom:70,val:12},
@@ -414,7 +417,8 @@ const NS=window.NativeSave;let noSave=false,nsOk=false,nsDirty=false,nsBak=null,
 const save=()=>{if(noSave)return;st.seen=now();try{curS=JSON.stringify(st)}catch(e){return}
   try{if(now()-bakT>6e4){const o=localStorage.getItem(KEY);if(o&&o!==curS&&rdSave(o)){localStorage.setItem(BAK,o);nsBak=o}bakT=now()}localStorage.setItem(KEY,curS)}catch(e){}nsDirty=true};
 function nsFlush(force){if(!NS||!nsOk||!nsDirty||noSave||!curS||(!force&&now()-nsT<15e3))return;nsT=now();nsDirty=false;NS.set('save',curS);if(nsBak){NS.set('save-bak',nsBak);nsBak=null}} // nativo: no máximo a cada 15 s, e sempre ao sair
-let HB=null;const budF=p=>{const f=FL[p.t];return f.nec+Math.floor(f.bloom/REG)+(HB&&HB.size&&HB.has(st.plots.indexOf(p))?2:0)}; // visitas que a flor aguenta antes de murchar
+let MON=-1,MONT=0;function bloomNow(k){const n=Date.now();if(n-MONT>6e4||MON<0){MONT=n;MON=new Date().getMonth()}const b=CF2.V.BLO[k];return !!b&&b.includes(MON)} // florada da estação (hemisfério sul)
+let HB=null;const budF=p=>{const f=FL[p.t];return f.nec+Math.floor(f.bloom/REG)+(HB&&HB.size&&HB.has(st.plots.indexOf(p))?2:0)+(bloomNow(p.t)?1:0)}; // visitas que a flor aguenta antes de murchar
 const unl=k=>{if(st.unl.includes(k))return true;const o=FL[k]||TR[k]||HT[k];return !!(o&&o.lvl&&lvlOf(st.xp).L>=o.lvl)};const lvlReq=k=>{const o=FL[k]||TR[k]||HT[k];return o&&o.lvl};
 while(st.plots.length<33)st.plots.push(null);while(st.trees.length<11)st.trees.push(null);if(!st.look.char)st.look.char='humano';if(!st.owned.includes('humano'))st.owned.push('humano');
 if((st.mv|0)<2){const o=st.main.i|0;st.main.i=o+[9,10,12,13,15,20].filter(b=>o>=b).length;st.mv=2}
@@ -499,15 +503,16 @@ function island(c,r){const g=new THREE.Group();g.position.copy(c);
   const cn=mesh(new THREE.ConeGeometry(r*.78,r*.5,72),M(PAL.k),0,-2.6-r*.25,0);cn.rotation.x=Math.PI;g.add(cn);
   const n=Math.round(r*5);for(let i=0;i<n;i++){const a=i/n*Math.PI*2;g.add(mesh(SPH,M(i%3?PAL.r1:PAL.r2),Math.cos(a)*(r-.15),0,Math.sin(a)*(r-.15),.75,.4,.75))}
   noShadow(bake(g));S.add(g);return g}
-function decoTree(p,x,z,s){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);g.add(mesh(CYL,M(PAL.trunk),0,.7,0,.18,1.4,.18));
-  [[0,1.8,0,.95],[.45,2.3,.15,.7],[-.4,2.25,-.1,.7],[0,2.75,0,.55]].forEach(([a,b,c,r],i)=>g.add(mesh(SPH,M(i%2?PAL.lf2:PAL.lf1),a,b,c,r)));p.add(g)}
+const SEAC=(()=>{const m=new Date().getMonth();return CF2.V.SCN.find(s=>s.m.includes(m))||null})(); // árvore do cenário que está florida neste mês
+function decoTree(p,x,z,s,cs){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);g.add(mesh(CYL,M(PAL.trunk),0,.7,0,.18,1.4,.18));
+  [[0,1.8,0,.95],[.45,2.3,.15,.7],[-.4,2.25,-.1,.7],[0,2.75,0,.55]].forEach(([a,b,c,r],i)=>g.add(mesh(SPH,M(cs?cs[i%2]:i%2?PAL.lf2:PAL.lf1),a,b,c,r)));p.add(g)}
 function bush(p,x,z,dots=0xff8fb1,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);[[0,.35,0,.5],[.4,.3,.1,.38],[-.4,.28,0,.36]].forEach(([a,b,c,r])=>g.add(mesh(SPH,M(PAL.bu),a,b,c,r)));for(let i=0;i<5;i++)g.add(mesh(SPH,M(dots),srnd(-.6,.6),srnd(.45,.75),srnd(.1,.4),.07));p.add(g);return g}
 // cenário da borda: árvores, moitas e pedras, sempre longe das pontes (as que existem e as que ainda vão existir)
 function scenery(p,id,r,lots){const g=new THREE.Group(),c=ISL(id).c,angs=EDGES.filter(e=>e.a===id||e.b===id).map(e=>{const pt=edgePts(e),q=e.a===id?pt.a:pt.b;return Math.atan2(q.z-c.z,q.x-c.x)});
   if(id==='main'){for(const q of[TRK_A,TRK_C])angs.push(Math.atan2(q.z,q.x));angs.push(PORT.a)}
   const okA=a=>angs.every(b=>{let d=Math.abs(a-b)%(Math.PI*2);if(d>Math.PI)d=Math.PI*2-d;return d>2.8/r});
   RS=7+[...id].reduce((h,ch)=>(h*31+ch.charCodeAt(0))%99991,0);
-  const nT=Math.round(r*(lots?1.6:.9));for(let i=0;i<nT;i++){const a=i/nT*Math.PI*2+srnd(-.12,.12);if(!okA(a))continue;const d=srnd(r-2.2,r-1.3);decoTree(g,Math.cos(a)*d,Math.sin(a)*d,srnd(.7,1.1)*(lots?1.15:1))}
+  const nT=Math.round(r*(lots?1.6:.9));for(let i=0;i<nT;i++){const a=i/nT*Math.PI*2+srnd(-.12,.12);if(!okA(a))continue;const d=srnd(r-2.2,r-1.3);decoTree(g,Math.cos(a)*d,Math.sin(a)*d,srnd(.7,1.1)*(lots?1.15:1),SEAC&&i%4===1?SEAC.c:null)}
   const nB=Math.round(r*1.3);for(let i=0;i<nB;i++){const a=srnd(0,Math.PI*2);if(!okA(a))continue;const d=srnd(r-2,r-1);bush(g,Math.cos(a)*d,Math.sin(a)*d,PAL.dots[i%PAL.dots.length],srnd(.7,1))}
   for(let i=0;i<Math.round(r*1.6);i++){const a=srnd(0,6.28);if(!okA(a))continue;const d=srnd(r*.88,r*.97);g.add(mesh(SPH,M(PAL.rock),Math.cos(a)*d,.05,Math.sin(a)*d,srnd(.15,.32),srnd(.1,.2),srnd(.15,.32)))}
   bake(g);p.add(g);return g}
@@ -656,11 +661,11 @@ function decoTabHTML(){const L=lvlOf(st.xp).L;let h=`<div class="intro">${esc(t(
   const fx=d=>[d.fx?nm({n:CF2.FX[d.fx]}):'',d.seat?nm({n:CF2.FX.seat}):''].filter(Boolean).join(' · ');let lastF=null;
   for(const k in DC){const d=DC[k];if(d.c!==dCat||(d.w&&d.w!==WID))continue;
     if(d.fes&&d.fes!==lastF){lastF=d.fes;const on=fesOn(d.fes);h+=`<h3>${FES[d.fes].ic} ${esc(nm(FES[d.fes]))}${on?' · '+esc(t('dcNow')):''}</h3>`}
-    const own=decoOwn(k),lok=L>=d.lv,fok=!d.fes||fesOn(d.fes),ok=lok&&fok,f=fx(d);
-    h+=`<div class="row${ok?'':' dim'}">${dIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('beauT'))} +${d.b} 🌼${own?' · '+esc(t('have',{n:own})):''}</div>${f?`<div class="sub">✨ ${esc(f)}</div>`:''}</div>${ok?`<button class="btn" data-act="bdeco" data-k="${k}">${COIN}${d.p}</button>`:`<span class="st no">${LOCK}${esc(!lok?t('lvlN',{n:d.lv}):nm({n:FES[d.fes].w}))}</span>`}</div>`}
+    const own=decoOwn(k),lok=L>=d.lv,fok=!d.fes||fesOn(d.fes),ok=lok&&fok&&!d.mus,f=fx(d);
+    h+=`<div class="row${ok?'':' dim'}">${dIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('beauT'))} +${d.b} 🌼${own?' · '+esc(t('have',{n:own})):''}</div>${f?`<div class="sub">✨ ${esc(f)}</div>`:''}</div>${ok?`<button class="btn" data-act="bdeco" data-k="${k}">${COIN}${d.p}</button>`:`<span class="st no">${d.mus?'🏛️ ':LOCK}${esc(d.mus?t('musLock'):!lok?t('lvlN',{n:d.lv}):nm({n:FES[d.fes].w}))}</span>`}</div>`}
   return h}
 // toque num enfeite fora do modo Arrumar
-function decoTap(id){const d=dpGet(id),R=dpRT[id];if(!d||!R)return;squash(R.g,.12);sfx.pop();burst(R.p.clone().setY(1.2),[0xffd23f,0xffffff,0xff8fb1],8,1.4,.06);
+function decoTap(id){const d=dpGet(id),R=dpRT[id];if(!d||!R)return;squash(R.g,.12);sfx.pop();burst(R.p.clone().setY(1.2),[0xffd23f,0xffffff,0xff8fb1],8,1.4,.06);if(DC[d.k].vila){vilaOpen(DC[d.k].vila);return}
   if(DC[d.k].fx==='fact'){const F=CF2.FACTS,i=(st.fact=((st.fact|0)+1)%F.length);openSheet('fact',`<h2>🐝 ${esc(t('factT'))}</h2><p style="font-size:18px">${esc(nm({n:F[i]}))}</p><div class="acts"><button class="btn" data-act="close">${esc(t('done'))}</button></div>`)}}
 // porto: píer de madeira com barquinho; os visitantes chegam e vão embora por ele
 function buildPort(){const g=new THREE.Group(),R0=WD.R,z1=R0+5.2;g.rotation.y=Math.PI/2-PORT.a;const P=mkP(g,[]);
@@ -668,11 +673,11 @@ function buildPort(){const g=new THREE.Group(),R0=WD.R,z1=R0+5.2;g.rotation.y=Ma
   const B=P.n(1.9,0,z1-1,0);B.b(0xff6f61,0,-.05,0,.9,.35,1.8);B.k(0xff6f61,0,-.05,1.15,.45,.5,4).rotation.x=Math.PI/2;B.b(0xfafafa,0,.13,0,.95,.04,1.85);for(const z of[-.4,.4])B.b(0xc98b4f,0,.12,z,.8,.06,.25);
   const sg=P.n(-1.4,0,R0-1.8,0);sg.c(0x8a5a33,0,.6,0,.06,1.2);sg.b(0xc98b4f,0,1.15,0,.9,.45,.06);sg.t(0x3b4a5a,0,1.1,.05,.12,.03,Math.PI,0,0,Math.PI);sg.c(0x3b4a5a,0,1.2,.05,.025,.25);sg.b(0x3b4a5a,0,1.28,.05,.18,.03,.02);
   bake(g,'port');S.add(g)}
-function upHive(hi){const h=st.hives[hi];if(!h||HT[h.type].pol||(h.lv|0)>=maxStar())return;if(!pay(upPrice(h)))return;const wasFull=h.honey>=capOf(h);h.lv=(h.lv|0)+1;if(wasFull)h.honey=capOf(h);hiveLvVis(hi);const o=hiveRT[hi];squash(o.b,.2);burst(o.topW,[0xffd23f,0xffffff],24,3);camGoal={t:o.g.position.clone().setY(.6),z:1.3};closeSheet();sfx.fanfare();ev('upgrade');ui()}
+function upHive(hi){const h=st.hives[hi];if(!h||HT[h.type].pol||(h.lv|0)>=maxStar())return;const psp=HT[h.type].sp,pc=polCost(h);if((st.pl[psp]|0)<pc){sfx.no();toast(t('needPol',{n:pc,x:nm(SP[psp])}));return}if(!pay(upPrice(h)))return;st.pl[psp]-=pc;const wasFull=h.honey>=capOf(h);h.lv=(h.lv|0)+1;if(wasFull)h.honey=capOf(h);hiveLvVis(hi);const o=hiveRT[hi];squash(o.b,.2);burst(o.topW,[0xffd23f,0xffffff],24,3);camGoal={t:o.g.position.clone().setY(.6),z:1.3};closeSheet();sfx.fanfare();ev('upgrade');ui()}
 // encomendas grandes
 const BIGH=24*3600e3;
 function bigCheck(){const L=lvlOf(st.xp).L;if(L<5)return;const T=now();if(st.big&&st.big.done){if(T<st.big.next)return}else if(st.big&&st.big.until>T)return;else if(st.big){for(const k in st.big.got)addJar(k,st.big.got[k]|0);if(Object.keys(st.big.got).length)toast(t('bigBack'))}
-  const own=ownedSp(),want={},tot=Math.round(12+L*1.5);own.forEach((k,i)=>{want[k]=Math.max(2,Math.round(tot*(k==='eu'?.5:.5/(own.length-1||1))*(own.length===1?2:1)))});
+  const own=ownedSp(),want={},tot=Math.round(12+L*1.5);const nw=own.reduce((a,k)=>a+(k==='eu'?0:k==='urucu'?2:1),0)||1;own.forEach((k,i)=>{want[k]=Math.max(2,Math.round(tot*(k==='eu'?.5:.5*(k==='urucu'?2:1)/nw)*(own.length===1?2:1)))});
   const val=Object.keys(want).reduce((a,k)=>a+want[k]*SPPRICE[k],0);st.big={want,got:{},until:T+BIGH/(6/tsv()),c:Math.round(val*1.6/5)*5,xp:1,done:false};save()}
 function bigDeliver(){const b=st.big;if(!b||b.done)return;let moved=0;for(const k in b.want){const q=Math.min(b.want[k]-(b.got[k]|0),avail(k));if(q>0){st.jt[k]-=q;b.got[k]=(b.got[k]|0)+q;moved+=q}}syncJars();
   if(!moved){sfx.no();toast(t('bigNone'));return}
@@ -772,6 +777,7 @@ const EVTS=[{k:'abelhas',ic:'🐝',b:.5,n:['Dia Mundial das Abelhas','World Bee 
  {k:'natal',ic:'🎄',b:.3,n:['Natal','Christmas','Navidad'],f:d=>d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)},
  {k:'ano',ic:'🎆',b:.3,n:['Ano Novo','New Year','Año Nuevo'],f:d=>(d.getMonth()===11&&d.getDate()===31)||(d.getMonth()===0&&d.getDate()===1)},
  {k:'junina',ic:'🌽',b:.3,n:['Festa Junina','June Festival','Fiesta de Junio'],f:d=>d.getMonth()===5&&(d.getDate()===23||d.getDate()===24)},
+ {k:'pascoa',ic:'🐣',b:.3,n:['Páscoa','Easter','Pascua'],f:d=>{const y=d.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,m=Math.floor((a+11*e+22*l)/451),mo=Math.floor((e+l-7*m+114)/31);return d.getMonth()===mo-1&&d.getDate()===((e+l-7*m+114)%31)+1}},
  {k:'criancas',ic:'🎈',b:.3,n:['Dia das Crianças','Children\'s Day','Día del Niño'],f:d=>d.getMonth()===9&&d.getDate()===12},
  {k:'domingo',ic:'🍯',b:.25,n:['Domingo do Mel','Honey Sunday','Domingo de la Miel'],f:d=>d.getDay()===0}];
 let rushT=0,rushK=-1,evC=null,evCT=-1e9;
@@ -784,7 +790,7 @@ function openJars(){const cap=jarCap(),mx=(st.dsp|0)>=DSPMAX;let h=`<h2>${esc(t(
   h+=`<div class="row"><span style="font-size:28px">🧺</span><div class="tx">${esc(t('dsp'))}: ${st.jars}/${cap}<div class="pb"><i style="width:${Math.min(100,st.jars/cap*100)}%"></i></div><div class="sub">${esc(t('dspTxt',{n:cap}))}</div></div>${mx?`<span class="st">${esc(t('dspMax'))}</span>`:`<button class="btn" data-act="bdsp">${esc(t('dspUp',{n:DSPN}))} ${COIN}${dspPrice()}</button>`}</div>`;
   for(const k of HSP){const n=st.jt[k]|0;if(!n&&!own.includes(k))continue;const d=dyn(k),pr=Math.round(SPPRICE[k]*d*priceMul()),ar=d>1.001?' <b style="color:#2f9a3a">▲</b>':d<.999?' <b style="color:#d93a2b">▼</b>':'';tot+=n*pr;
     h+=`<div class="row${n?'':' dim'}"><span class="jic big">${JARS(k)}</span><div class="tx">${esc(nm(SP[k]))}<div class="sub">${esc(t('jarVal',{p:pr}))}${ar}</div>${resv(k)?`<div class="sub">🔒 ${esc(t('jarRes',{r:Math.min(n,resv(k)),f:avail(k)}))}</div>`:''}</div><b style="font-size:26px;min-width:40px;text-align:right">${n}</b></div>`}
-  h+=`<div class="intro">${esc(t('jarTot',{n:st.jars,c:tot}))}</div><div class="intro">${esc(t('dynInfo'))}</div>`+closeBtn();openSheet('jars',h)}
+  h+=polRows();h+=`<div class="intro">${esc(t('jarTot',{n:st.jars,c:tot}))}</div><div class="intro">${esc(t('dynInfo'))}</div>`+closeBtn();openSheet('jars',h)}
 const rushLb=document.createElement('div');rushLb.className='lb sign';rushLb.style.fontSize='12px';rushLb.addEventListener('click',()=>{ac();shopToggle()});
 function shopToggle(){st.shopOff=!st.shopOff;if(st.shopOff){custs.forEach(c=>{if(c.state==='wait')custLeave(c)});sfx.drop();toast(t('shopClosedT'))}else{custT=0;sfx.chime();toast(t('shopOpenT'))}save()}$('#labels').appendChild(rushLb);
 function rushUI(show){if(!show||!st.cust1){rushLb.style.display='none';return}const e=todayEv(),k=Math.max(0,rushK),s=st.shopOff?'🔴 '+t('shopOff'):'🟢 '+t('shopOn')+' · '+['😴','🙂','🔥'][k]+' '+t('rush'+k)+(e?' · '+e.ic:'');if(rushLb.dataset.s!==s){rushLb.dataset.s=s;rushLb.textContent=s;rushLb.classList.toggle('off',!!st.shopOff)}placeC(rushLb,shop.localToWorld(tmp.set(-.2,0,1.9)),170,28)}
@@ -801,7 +807,7 @@ const pileM=[];function postBoxes(){const n=Math.min(6,((st.post&&st.post.list)|
   while(pileM.length>n)S.remove(pileM.pop())}
 const postMax=()=>{const L=lvlOf(st.xp).L;return L<10?2:L<18?3:4};
 const canPack=o=>Object.keys(o.it).every(k=>(st.jt[k]|0)>=o.it[k]);
-function genOrder(){const L=lvlOf(st.xp).L,P=st.post;let pool=ownedSp();if(!pool.length)pool=['eu'];const sh=pool.slice().sort(()=>Math.random()-.5),ns=L>=12&&sh.length>1&&Math.random()<.5?2:1,it={};
+function genOrder(){const L=lvlOf(st.xp).L,P=st.post;let pool=ownedSp();if(!pool.length)pool=['eu'];const sh=pool.slice().sort(()=>Math.random()-.5),ns=L>=12&&sh.length>1&&Math.random()<.5?2:1,it={};if(pool.includes('mandacaia')&&Math.random()<.6){sh.splice(sh.indexOf('mandacaia'),1);sh.unshift('mandacaia')}
   for(let i=0;i<ns;i++)it[sh[i]]=Math.min(12,2+Math.floor(Math.random()*(2+L/5)));let v=0;for(const k in it)v+=it[k]*(k==='eu'?JARP:SPPRICE[k]);
   P.seq=(P.seq|0)+1;return {id:P.seq,it,pay:Math.max(10,Math.round(v*1.5/5)*5),exp:now()+rnd(150,240)*1000*tsv(),who:PNAMES[Math.floor(Math.random()*PNAMES.length)],city:PCITY[Math.floor(Math.random()*PCITY.length)],pk:false}}
 const TRK={g:null,st:'none',wait:6};let postAcc=0;
@@ -867,7 +873,7 @@ function makeCard(){const W0=720,H0=960,c=document.createElement('canvas');c.wid
   const isl=Object.keys(LANDS).filter(k=>st.land[k]).length,cs=[['🍯',S0.honey|0,t('cHon')],['🫙',S0.sell|0,t('cSell')],['🏝️',isl,t('cIsl')]];
   cs.forEach(([ic,v,lb],i)=>{const X=60+i*210;x.fillStyle='rgba(255,255,255,.85)';rrect(x,X,808,180,96,22);x.fill();x.fillStyle='#6b4226';x.font='800 34px '+F;x.fillText(ic+' '+v,X+90,842);x.font='600 22px '+F;x.fillText(lb,X+90,880)});
   x.font='800 34px '+F;x.fillStyle='#6b4226';x.fillText(t('shareCall'),W0/2,936);try{return c.toDataURL('image/png')}catch(e){return ''}}
-let gateAns=0;function openGate(){const a=3+Math.floor(Math.random()*6),b=3+Math.floor(Math.random()*6);gateAns=a*b;const op=[gateAns,gateAns+a,gateAns-b].sort(()=>Math.random()-.5);
+let gateAns=0,gateNx='share';function openGate(nx){gateNx=nx||'share';const a=3+Math.floor(Math.random()*6),b=3+Math.floor(Math.random()*6);gateAns=a*b;const op=[gateAns,gateAns+a,gateAns-b].sort(()=>Math.random()-.5);
   openSheet('gate',`<h2>👨‍👩‍👧 ${esc(t('gateT'))}</h2><p style="font-size:22px;text-align:center">${esc(t('gateQ',{a,b}))}</p><div class="acts">${op.map(v=>`<button class="btn" data-act="gate" data-k="${v}">${v}</button>`).join('')}</div>`+closeBtn('later'))}
 function openShareCard(){shareImg=makeCard();if(!shareImg){toast(t('gateNo'));return}openSheet('share',`<h2>📤 ${esc(t('shareT'))}</h2><img src="${shareImg}" alt="" style="width:100%;border-radius:18px;border:3px solid #6b4226;display:block"><div class="acts"><button class="btn alt" data-act="close">${esc(t('later'))}</button><button class="btn" data-act="doshare">📤 ${esc(t('shareB'))}</button></div>`)}
 async function doShare(){const L=lvlOf(st.xp).L,txt=t('shareTxt',{n:L,x:nm(rankOf(L))});try{if(window.NativeShare){await NativeShare.share(shareImg,txt,SHARE_URL,t('shareT'));return}
@@ -1096,8 +1102,8 @@ function misUI(){syncMain();const m=MAIN[st.main.i],tr=$('#track');
 
 /* ---------- painéis ---------- */
 let pvLook=null,sheetKind='',sheetCtx=null,wTab='char',sTab='seeds',prevCam=null;
-function openSheet(kind,html){const keep=sheetKind===kind?$('#sheet').scrollTop:0;sheetKind=kind;const sh=$('#sheet');sh.innerHTML=html;sh.scrollTop=keep;sh.classList.toggle('war',kind==='war'||kind==='lvl');sh.className=sh.className.replace(/\bsh-\w+/g,'').trim();sh.classList.add('sh-'+kind);sh.classList.add('on');$('#back').classList.toggle('clear',kind==='war');$('#back').style.display='block'}
-function closeSheet(){if(sheetKind==='war'||pvLook){pvLook=null;buildAvatar()}if(prevCam){camGoal={t:prevCam.t,z:prevCam.z};prevCam=null;AV.state='idle';AV.wait=1}sheetKind='';$('#sheet').classList.remove('on');$('#back').style.display='none'}
+function openSheet(kind,html){if(restOn()&&!['rest','gate','pais'].includes(kind))return;const keep=sheetKind===kind?$('#sheet').scrollTop:0;sheetKind=kind;const sh=$('#sheet');sh.innerHTML=html;sh.scrollTop=keep;sh.classList.toggle('war',kind==='war'||kind==='lvl');sh.className=sh.className.replace(/\bsh-\w+/g,'').trim();sh.classList.add('sh-'+kind);sh.classList.add('on');$('#back').classList.toggle('clear',kind==='war');$('#back').style.display='block'}
+function closeSheet(){if(sheetKind==='rest'&&restOn())return;if(sheetKind==='war'||pvLook){pvLook=null;buildAvatar()}if(prevCam){camGoal={t:prevCam.t,z:prevCam.z};prevCam=null;AV.state='idle';AV.wait=1}sheetKind='';$('#sheet').classList.remove('on');$('#back').style.display='none'}
 const rwTxt=rw=>[rw.c?COIN+rw.c:'',rw.u?esc(nameOf(rw.u)):'',rw.u2?esc(nameOf(rw.u2)):'',rw.item?esc(nameOf(rw.item)):''].filter(Boolean).join(' · ');
 const closeBtn=k=>`<div class="acts"><button class="btn alt" data-act="close">${esc(t(k||'done'))}</button></div>`;
 const lockBtn=k=>`<button class="btn alt" data-act="lockd">${LOCK}${esc(lvlReq(k)?t('lvlN',{n:lvlReq(k)}):t('quest')+questOf(k))}</button>`;
@@ -1120,11 +1126,11 @@ function seedIcon(k){const f=FL[k],tr=TR[k];
   return `<svg viewBox="0 0 40 40">${Array.from({length:10},(_,i)=>`<ellipse cx="20" cy="9" rx="4" ry="8" fill="${hex(f.petal)}" stroke="#d9c9a0" stroke-width="1" transform="rotate(${i*36} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="7" fill="${hex(f.center)}"/></svg>`}
 function freeSlot(){for(let s=0;s<slotPos.length;s++)if(st.land[slotLand[s]]&&!st.hives.some(h=>h.s===s))return s;return -1}
 function openShop(){const tabs=['seeds','trees','hives','help','up','deco','lands','bridges','clothes'];let h=`<h2>${esc(t('shop'))}</h2><div class="tabs">${tabs.map(k=>`<button data-act="stab" data-k="${k}" aria-pressed="${k===sTab}">${esc(t('t'+k))}</button>`).join('')}</div>`;
-  if(sTab==='seeds'||sTab==='trees'){const src=sTab==='seeds'?FL:TR;for(const k in src){const o=src[k],price=sTab==='seeds'?o.cost*2:o.cost,n=st.seeds[k]||0;
-    h+=`<div class="row${unl(k)?'':' dim'}">${seedIcon(k)}<div class="tx">${esc(nm(o))}<div class="sub">${esc(o.orq?t('orqOnly'):t(sTab==='seeds'?'pack':'sapling'))}${n?' · '+esc(t('have',{n})):''}</div></div>${unl(k)?`<button class="btn" data-act="bseed" data-k="${k}">${COIN}${price}</button>`:lockBtn(k)}</div>`}}
+  if(sTab==='seeds'||sTab==='trees'){const src=sTab==='seeds'?FL:TR;for(const k in src){if(src[k].bento&&!unl(k))continue;const o=src[k],price=sTab==='seeds'?o.cost*2:o.cost,n=st.seeds[k]||0;
+    h+=`<div class="row${unl(k)?'':' dim'}">${seedIcon(k)}<div class="tx">${esc(nm(o))}<div class="sub">${esc(o.orq?t('orqOnly'):t(sTab==='seeds'?'pack':'sapling'))}${bloomNow(k)?' · '+esc(t('seaTag')):''}${n?' · '+esc(t('have',{n})):''}</div></div>${unl(k)?`<button class="btn" data-act="bseed" data-k="${k}">${COIN}${price}</button>`:lockBtn(k)}</div>`}}
   else if(sTab==='hives'){for(const k in HT){const d=HT[k];h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${d.pol?'🌸 '+esc(t('polB')):esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="bhive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}}
   else if(sTab==='help'){h+=openHelpers()}
-  else if(sTab==='up'){h+=`<div class="intro">${esc(t('upIntro'))}</div>`;st.hives.forEach((x,hi)=>{const lv=x.lv|0,d=HT[x.type],mx=maxStar();if(d.pol)return;h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))} ${'★'.repeat(lv)}${'☆'.repeat(Math.max(0,mx-lv))}<div class="sub">${JAR}${jarsOf(x)}${lv<mx?' → '+(jarsOf(x)+1):''} · ${esc(t('perHarvest'))}</div></div>${lv<mx?`<button class="btn" data-act="bup" data-k="${hi}">${COIN}${upPrice(x)}</button>`:`<span class="st">${esc(t('maxLv'))}</span>`}</div>`})}
+  else if(sTab==='up'){h+=`<div class="intro">${esc(t('upIntro'))}</div>`;st.hives.forEach((x,hi)=>{const lv=x.lv|0,d=HT[x.type],mx=maxStar();if(d.pol)return;h+=`<div class="row">${hiveIcon(x.type)}<div class="tx">${esc(nm(d))} ${'★'.repeat(lv)}${'☆'.repeat(Math.max(0,mx-lv))}<div class="sub">${JAR}${jarsOf(x)}${lv<mx?' → '+(jarsOf(x)+1):''} · ${esc(t('perHarvest'))} · 🌼${st.pl[d.sp]|0}</div></div>${lv<mx?`<button class="btn" data-act="bup" data-k="${hi}">${COIN}${upPrice(x)} 🌼${polCost(x)}</button>`:`<span class="st">${esc(t('maxLv'))}</span>`}</div>`+splitRow(x,hi)})}
   else if(sTab==='deco')h+=decoTabHTML();
   else if(sTab==='lands'){h+=`<div class="intro">${esc(t('expIntro'))}</div>`;for(const id in EXP){const x=EXP[id],own=st.land[id];h+=`<div class="row"><svg viewBox="0 0 40 40"><rect x="3" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="15" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><rect x="27" y="14" width="10" height="10" rx="2" fill="#8a5a33"/><path d="M20 30v8M16 34h8" stroke="#2fa84f" stroke-width="3"/></svg><div class="tx">${esc(nm(x))}<div class="sub">${esc(t('d_'+id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:`<button class="btn" data-act="bexp" data-k="${id}">${COIN}${x.p}</button>`}</div>`}
   for(const id in LANDS){const L=LANDS[id],own=st.land[id],ok=landOk(id);h+=`<div class="row${ok||own?'':' dim'}"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="17" ry="8" fill="#8fd16a"/><path d="M5 23l15 14 15-14" fill="#b9824f"/><circle cx="14" cy="17" r="4" fill="#58b84c"/><circle cx="26" cy="18" r="3" fill="#ffd23f"/></svg><div class="tx">${esc(nm(L))}<div class="sub">${esc(t('d_'+id))}</div></div>${own?`<span class="st">${esc(t('yours'))}</span>`:ok?`<button class="btn" data-act="bland" data-k="${id}">${COIN}${L.p}</button>`:`<span class="st no">${LOCK}${esc(landNeed(id))}</span>`}</div>`}}
@@ -1160,12 +1166,14 @@ function openBees(){const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[
   openSheet('bees',h+closeBtn())}
 function adsToday(){const dk=dkey(new Date());if(!st.ads||st.ads.d!==dk)st.ads={d:dk,n:0};return st.ads}
 let adBusy=false;function playAd(cb){if(adBusy)return;adBusy=true;const done=cb;cb=()=>{adBusy=false;done()};if(window.NativeAds){if(BUS){BUS.mus.gain.value=0;BUS.amb.gain.value=0}window.NativeAds.show().then(ok=>{applyVol();if(ok)cb();else{adBusy=false;toast(t('adFail'))}});return}const o=$('#ad');o.classList.add('on');let n=3;$('#adN').textContent=n;const iv=setInterval(()=>{n--;$('#adN').textContent=n;if(n<=0){clearInterval(iv);o.classList.remove('on');cb()}},1000)}
-function openAds(){const a=adsToday(),left=3-a.n;let h=`<h2>${esc(t('bonus'))}</h2><div class="intro">${esc(t('adsTxt'))} ${esc(left>0?t('adsLeft',{n:left}):t('adsNone'))}</div>`;
-  for(const k of['rain','fruit','turbo'])h+=`<div class="row"><div class="tx">${esc(t('b_'+k))}<div class="sub">${esc(t('b_'+k+'T'))}</div></div><button class="btn" data-act="ad" data-k="${k}" ${left>0?'':'disabled'}>▶ ${esc(t('watch'))}</button></div>`;
+const ADMAX=5;function openAds(){const a=adsToday(),left=ADMAX-a.n;let h=`<h2>${esc(t('bonus'))}</h2><div class="intro">${esc(t('adsTxt'))} ${esc(left>0?t('adsLeft',{n:left}):t('adsNone'))}</div>`;
+  for(const k of['rain','fruit','turbo',...(Object.values(st.of||{}).some(O=>O.r&&O.e>now())?['ofic']:[]),...(((st.post&&st.post.list)||[]).some(o=>!o.pk)?['post']:[])])h+=`<div class="row"><div class="tx">${esc(t('b_'+k))}<div class="sub">${esc(t('b_'+k+'T'))}</div></div><button class="btn" data-act="ad" data-k="${k}" ${left>0?'':'disabled'}>▶ ${esc(t('watch'))}</button></div>`;
   openSheet('ads',h+closeBtn())}
 function boost(k){const T=now();if(k==='rain'){st.plots.forEach(p=>{if(p&&stageF(p)<3)p.at=T-FL[p.t].grow*1000*tsv()});st.trees.forEach(p=>{if(p&&stageT(p)==='muda'){p.at=T-TR[p.t].grow*1000*tsv();p.cyc=T}})}
   else if(k==='fruit'){st.trees.forEach(p=>{if(p&&stageT(p)!=='fruto'){const d=TR[p.t];p.at=Math.min(p.at,T-d.grow*1000*tsv());p.cyc=T-(d.leaves+d.bloom)*1000*tsv()}})}
   else if(k==='turbo')st.turbo=T+120000;
+  else if(k==='ofic'){for(const q in st.of){const O=st.of[q];if(O.r&&O.e>T)O.e=T}}
+  else if(k==='post'){((st.post&&st.post.list)||[]).forEach(o=>{if(!o.pk)o.exp+=15*60e3*tsv()/6})}
   syncPlants(true);sfx.fanfare();burst(AV.pos.clone().setY(2.5),[0x8fd3ff,0xffd23f,0x8be37a],30,4);save();ui()}
 function openHiveShop(s){sheetCtx=s;let h=`<h2>${esc(t('hiveShop'))}</h2>`;const natOnly=slotLand[s]==='meliponario';if(natOnly)h+=`<div class="intro">${esc(t('natOnly'))}</div>`;
   for(const k in HT){const d=HT[k];if(natOnly&&d.sp==='eu')continue;h+=`<div class="row${unl(k)?'':' dim'}">${hiveIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('species',{x:nm(SP[d.sp])}))} · ${d.pol?'🌸 '+esc(t('polB')):esc(t('cap',{n:d.cap,b:d.bees}))}</div></div>${unl(k)?`<button class="btn" data-act="hive" data-k="${k}">${COIN}${hivePrice(k)}</button>`:lockBtn(k)}</div>`}
@@ -1189,9 +1197,10 @@ const BUYS=['bseed','bhive','bland','bexp','hive','land','wbuy','bup','bdeco','h
 const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;ac();const a=b.dataset.act,i=+b.dataset.i,k=b.dataset.k;
   if(BUYS.includes(a)&&b.dataset.cf&&Date.now()-(+b.dataset.cft||0)<400)return;
   if(BUYS.includes(a)&&!b.dataset.cf){b.dataset.cf='1';b.dataset.cft=Date.now();const o=b.innerHTML;b.innerHTML=esc(t('confirm'))+' '+o;b.classList.add('cf');sfx.pop();setTimeout(()=>{if(b.isConnected){delete b.dataset.cf;b.innerHTML=o;b.classList.remove('cf')}},3000);return}
+  if(vilaAct(a,k,i))return;
   if(a==='close')closeSheet();
-  else if(a==='ad'){const ad=adsToday();if(ad.n>=3)return;b.disabled=true;playAd(()=>{if(ad.n>=3)return;ad.n++;boost(k);toast(t('b_'+k));openAds()})}
-  else if(a==='dblaway'){const ad=adsToday();if(ad.n>=3||b.disabled){closeSheet();return}const amt=Math.max(2,Math.ceil(+k/5));b.disabled=true;playAd(()=>{if(ad.n>=3)return;ad.n++;const m=giveJars('eu',amt);closeSheet();sfx.honey();toast(m);save();ui()})}
+  else if(a==='ad'){const ad=adsToday();if(ad.n>=ADMAX)return;b.disabled=true;playAd(()=>{if(ad.n>=ADMAX)return;ad.n++;boost(k);toast(t('b_'+k));openAds()})}
+  else if(a==='dblaway'){const ad=adsToday();if(ad.n>=ADMAX||b.disabled){closeSheet();return}const amt=Math.max(2,Math.ceil(+k/5));b.disabled=true;playAd(()=>{if(ad.n>=ADMAX)return;ad.n++;const m=giveJars('eu',amt);closeSheet();sfx.honey();toast(m);save();ui()})}
   else if(a==='gift'||a==='gift2'){b.disabled=true;playAd(()=>{const two=a==='gift2';if((st.daily.g|0)!==(two?1:0))return;st.daily.g=two?2:1;const m=giveJars('eu',3);if(two)ev('gift');sfx.honey();toast(m+(two?' · +20 ⭐':''));save();ui();misUI();if(sheetKind==='mis')openMis()})}
   else if(a==='dblchest'){if(st.daily.ad)return;b.disabled=true;playAd(()=>{if(st.daily.ad)return;st.daily.ad=true;give({c:40});misUI()})}
   else if(a==='lockd'){sfx.no();toast(t('needQuest'))}
@@ -1215,7 +1224,7 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='hwork'){const[hk,il]=k.split('|');st.hw=st.hw||{};if(il)st.hw[hk]=il;else delete st.hw[hk];if(HRT[hk])HRT[hk].tg=null;sfx.pop();save();openHelper(hk)}
   else if(a==='bup')upHive(+k);
   else if(a==='share'){sfx.pop();openGate()}
-  else if(a==='gate'){if(+k===gateAns){sfx.chime();openShareCard()}else{sfx.no();toast(t('gateNo'));closeSheet()}}
+  else if(a==='gate'){if(+k===gateAns){sfx.chime();if(gateNx==='pais')openPar();else if(gateNx==='rest')restMore();else openShareCard()}else{sfx.no();toast(t('gateNo'));closeSheet()}}
   else if(a==='doshare'){sfx.pop();doShare()}
   else if(a==='mute'){st.vol=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});st.vol.m=!st.vol.m;applyVol();save();openCfg()}
   else if(a==='bdeco')buyDeco(k);
@@ -1264,7 +1273,7 @@ function treeTap(i){const p=st.trees[i],at=treePos[i].clone().setY(3.4);
 function hiveTap(hi){const h=st.hives[hi],o=hiveRT[hi],d=HT[h.type];squash(o.b,.12);if(d.pol){sfx.chime();burst(o.topW,[0xff8fb1,0xffd23f,0x8be37a],14,2.5);toast(t('pol_'+d.sp));return}
   if(h.honey<capOf(h)){sfx.drop();floatTxt(t('of',{a:h.honey,b:capOf(h)}),o.topW,HONEYI);return}
   const nj=jarsOf(h),n=Math.min(nj,jarSpace());if(n<1){sfx.no();floatTxt(t('dspFull'),o.topW,JARS(d.sp));dspNag();return}
-  h.honey=n<nj?Math.max(0,capOf(h)-Math.ceil(capOf(h)*n/nj)):0;addJar(d.sp,n);sfx.honey();burst(o.topW,[0xffc928,0xf0a020,0xffe08a],18,3,.1);floatTxt(t('jarsPlus',{n}),o.topW,JARS(d.sp));if(n<nj)dspNag();ev('honey');ui()}
+  h.honey=n<nj?Math.max(0,capOf(h)-Math.ceil(capOf(h)*n/nj)):0;addJar(d.sp,n);addPol(d.sp,n);sfx.honey();burst(o.topW,[0xffc928,0xf0a020,0xffe08a],18,3,.1);floatTxt(t('jarsPlus',{n}),o.topW,JARS(d.sp));if(n<nj)dspNag();ev('honey');ui()}
 let nagT=0;function dspNag(){if(now()-nagT>2e4){nagT=now();toast(t('dspFullT'))}}
 // presentes (vídeo, baús) nunca se perdem: o que não cabe vira moedas pelo preço base
 function takeJars(n){while(n>0){const k=HSP.slice().sort((a,b)=>avail(b)-avail(a))[0];if(!k||avail(k)<1)break;st.jt[k]--;n--}syncJars()}
@@ -1326,7 +1335,7 @@ function updBee(b,dt,time){const home=hiveRT[b.hi].home;
     if(b.t>=1){if(b.state==='toFlower'){if(!tgOk(b)){decide(b);return}const nc=necOf(b.tg[0],b.tg[1]),pol=HT[st.hives[b.hi].type].pol;if(nc.n<1&&!pol){decide(b);return}if(!pol)nc.n--;b.state='atFlower';b.wait=rnd(.9,1.4);const[k,i]=b.tg;wiggle(k==='f'?plantRT[i]&&plantRT[i].g:treeRT[i]&&treeRT[i].g);burst(b.g.position.clone(),[0xffe36b,0xffffff],6,1,.05)}
       else{const h=st.hives[b.hi];if(!HT[h.type].pol)h.honey=Math.min(capOf(h),h.honey+b.carry);b.carry=0;b.bag.visible=false;sfx.pop();squash(hiveRT[b.hi].b,.05);save();b.state='rest';b.wait=2.5}}}
   else if(b.state==='atFlower'){if(!tgOk(b)){decide(b);return}b.wait-=dt;const c=tgPos(b);b.g.position.set(c.x+Math.cos(time*3+b.ang)*.25,c.y,c.z+Math.sin(time*3+b.ang)*.25);
-    if(b.wait<=0){if(b.tg[0]==='f'){const p=st.plots[b.tg[1]];p.v=(p.v|0)+1;b.carry=FL[p.t].pollen}else b.carry=2;b.bag.visible=true;flyTo(b,home,'toHome')}}
+    if(b.wait<=0){if(b.tg[0]==='f'){const p=st.plots[b.tg[1]];p.v=(p.v|0)+1;b.carry=FL[p.t].pollen;if(FL[p.t].res)st.prp+=.5}else{const q=st.trees[b.tg[1]];b.carry=q&&bloomNow(q.t)?3:2}b.bag.visible=true;flyTo(b,home,'toHome')}}
   else if(b.state==='rest'){b.wait-=dt;if(b.wait<=0)decide(b)}
   else if(b.state==='inside'){if(!RAIN.on){b.g.visible=true;b.g.position.copy(home);decide(b)}}
   else{b.ang+=dt*.9;tmp.set(home.x+Math.cos(b.ang)*1.8,home.y+2+Math.sin(b.ang*2)*.35,home.z+Math.sin(b.ang)*1.8);b.g.position.lerp(tmp,1-Math.exp(-3*dt));
@@ -1358,7 +1367,7 @@ function up(e){const g=gest;ptr.delete(e.pointerId);if(g&&g.m==='drag'){if(g.mov
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();camGoal=null;cam.zoom=Math.max(.16,Math.min(2.6,cam.zoom*Math.exp(-e.deltaY*.0012)));cam.updateProjectionMatrix()},{passive:false});
 function tap(x,y){mv.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(mv,cam);
-  for(const h of ray.intersectObjects(S.children,true)){let o=h.object;if(o.userData.skip||!visible(o))continue;while(o&&!o.userData.kind)o=o.parent;if(!o)continue;const u=o.userData;
+  for(const h of ray.intersectObjects(S.children,true)){let o=h.object;if(o.userData.skip||!visible(o))continue;while(o&&!o.userData.kind)o=o.parent;if(!o)continue;const u=o.userData;if(vilaTap(u,h))return;
     if(u.kind==='plot'||u.kind==='flower'){if(plotLand[u.i]&&!st.land[plotLand[u.i]])landTap(plotLand[u.i]);else plotTap(u.i)}
     else if(u.kind==='tspot'||u.kind==='tree')treeTap(u.i);else if(u.kind==='hive')hiveTap(u.hi);else if(u.kind==='slot')openHiveShop(u.s);
     else if(u.kind==='land')landTap(u.id);else if(u.kind==='cust')sell(u.ci);else if(u.kind==='npc')npcTap(u.npc);else if(u.kind==='post'){sfx.pop();openPost()}else if(u.kind==='truck')hornS();else if(u.kind==='bridge'){sfx.pop();openBridge(u.k)}else if(u.kind==='deco')decoTap(u.id);else if(u.kind==='helper'||u.kind==='house'){sfx.giggle();openHelper(u.k)}else if(u.kind==='shop')sell();
@@ -1415,7 +1424,7 @@ $('#arrRot').addEventListener('click',()=>{ac();const k=ARR.sel;if(k&&k[0]==='d'
 $('#pCoins').addEventListener('click',()=>{ac();sfx.pop();openInv()});$('#pJars').addEventListener('click',()=>{ac();sfx.pop();openJars()});$('#pLvl').addEventListener('click',()=>{ac();sfx.pop();openLvl()});
 $('#snd').addEventListener('click',()=>{ac();openCfg()});
 function openCfg(){const v=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});const row=(k,ic)=>`<div class="row"><span style="font-size:26px">${ic}</span><div class="tx">${esc(t('v_'+k))}<input type="range" min="0" max="100" value="${Math.round(v[k]*100)}" data-vol="${k}" style="width:100%;height:34px;accent-color:#f0a020"></div></div>`;
-  openSheet('cfg',`<h2>${esc(t('settings'))}</h2><button class="btn${v.m?'':' alt'}" data-act="mute" style="width:100%;margin-bottom:8px">${v.m?'🔇':'🔊'} ${esc(t(v.m?'unmute':'muteAll'))}</button>${row('mus','🎵')}${row('amb','🐝')}${row('sfx','👆')}`+closeBtn())}
+  openSheet('cfg',`<h2>${esc(t('settings'))}</h2><button class="btn${v.m?'':' alt'}" data-act="mute" style="width:100%;margin-bottom:8px">${v.m?'🔇':'🔊'} ${esc(t(v.m?'unmute':'muteAll'))}</button>${row('mus','🎵')}${row('amb','🐝')}${row('sfx','👆')}<button class="btn alt" data-act="vpar" style="width:100%;margin-top:10px">${esc(t('parIn'))}</button>`+closeBtn())}
 $('#sheet').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.vol;if(!k)return;st.vol=Object.assign({mus:.5,amb:.6,sfx:.9},st.vol||{});st.vol[k]=(+e.target.value)/100;applyVol();save();if(k==='sfx')sfx.pop()});
 $('#rst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=t('sure');return}noSave=true;try{localStorage.removeItem(KEY);localStorage.removeItem(BAK);localStorage.removeItem('colmeia-feliz-proto-v1');sessionStorage.setItem('cf-reset','1')}catch(_){}
   const go=()=>location.reload();if(NS)Promise.all([NS.del('save'),NS.del('save-bak')]).then(go,go);else go()});
@@ -1426,7 +1435,7 @@ let offAdd=offGain();
 function fairSell(){const cap=jarCap(),had=st.jars;let n=0,c=0;while(had-n>cap){const k=HSP.slice().sort((a,b)=>avail(b)-avail(a))[0];if(avail(k)<1)break;st.jt[k]--;n++;c+=SPPRICE[k]}syncJars();st.coins+=c;return n?{n,c,had,cap}:null}
 let fair=null;if(st.fairDue){delete st.fairDue;fair=fairSell();save()}
 function showFair(f){openSheet('away',`<h2>🎪 ${esc(t('fairT'))}</h2><p>${esc(t('fairTxt',f))}</p><div class="acts"><button class="btn" data-act="close">${esc(t('done'))}</button></div>`)}
-function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.replace('<svg','<svg style="width:28px;height:28px;vertical-align:-7px"')} ${esc(t('offline',{n}))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('done'))}</button>${adsToday().n<3?`<button class="btn" data-act="dblaway" data-k="${n}">▶ ${esc(t('dbl'))}</button>`:''}</div>`)}
+function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.replace('<svg','<svg style="width:28px;height:28px;vertical-align:-7px"')} ${esc(t('offline',{n}))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('done'))}</button>${adsToday().n<ADMAX?`<button class="btn" data-act="dblaway" data-k="${n}">▶ ${esc(t('dbl'))}</button>`:''}</div>`)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();nsFlush(true);if(BUS){BUS.mus.gain.cancelScheduledValues(0);BUS.mus.gain.value=0;BUS.amb.gain.value=0;BUS.sfx.gain.value=0}if(AC)AC.suspend().catch(()=>{});return}if(AC)AC.resume().then(()=>{if(AC)musT=AC.currentTime+.1;applyVol()}).catch(()=>{});applyVol();if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
 periods();st.hives.forEach((h,i)=>addHiveRT(i,false));HB=new Set();st.dp.forEach(o=>dpAdd(o,false));buildPort();beauCalc();for(const k in (st.helpers||{}))if(HELP[k])helperOn(k);((st.post&&st.post.list)||[]).forEach(o=>o.ld=0);postBoxes();syncPlants();buildAvatar();landsUI();ui();applyLang();
 // ---------- céu pelo relógio de verdade (dia, pôr do sol, noite), chuva com arco-íris e bichinhos soltos ----------
@@ -1455,14 +1464,16 @@ const AMD=new THREE.Object3D();
 // borboletas de dia (2 desenhos por quadro para as 6: asas e corpos em instâncias)
 const BF=(()=>{const n=6,wg=new THREE.PlaneGeometry(.34,.28);wg.translate(.17,0,0);wg.rotateX(-Math.PI/2);
   const W=new THREE.InstancedMesh(wg,new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.7}),n*2),B=new THREE.InstancedMesh(SPH,new THREE.MeshStandardMaterial({color:0x3b2412,roughness:.7}),n),c=new THREE.Color();
-  [0xff8fb1,0xffd23f,0x5ec8ff,0xff9a1f,0xc79bff,0xffffff].forEach((h,i)=>{W.setColorAt(i*2,c.setHex(h));W.setColorAt(i*2+1,c)});
-  for(const o of[W,B]){o.frustumCulled=false;o.userData.skip=true;o.visible=false;S.add(o)}
-  return {W,B,n,s:[...Array(n)].map(()=>({p:new V3(),tg:null,w:0,h:0,ph:Math.random()*6.28,sp:rnd(1.4,2.2),on:false}))}})();
+  Object.keys(CF2.V.BUG).forEach((k,i)=>{W.setColorAt(i*2,c.setHex(CF2.V.BUG[k].c));W.setColorAt(i*2+1,c)});
+  for(const o of[W,B]){o.frustumCulled=false;o.userData.skip=true;o.visible=false;S.add(o)}W.userData={kind:'amb',bf:1};
+  return {W,B,n,s:Object.keys(CF2.V.BUG).map(sp=>({sp,p:new V3(),tg:null,w:0,h:0,ph:Math.random()*6.28,v:rnd(1.4,2.2),on:false}))}})();
+// o que cada bichinho precisa para aparecer (maracujá, árvore com fruta, bebedouro...)
+const AMQ={sempre:true,flor:true};function ambQ(){const fr=st.trees.filter((p,i)=>p&&visTree(i)&&stageT(p)==='fruto').length;AMQ.maracuja=st.plots.some((p,i)=>p&&p.t==='maracuja'&&visPlot(i)&&stageF(p)>=2);AMQ.fruta=fr>=1;AMQ.frutas=fr>=2;AMQ.agua=birdSpots().length>0}
 function bflyTick(dt,time){const on=DAY.night<.4&&!RAIN.on,d=AMD;BF.W.visible=BF.B.visible=on;if(!on){for(const b of BF.s){b.on=false;b.tg=null}return}
-  BF.s.forEach((b,i)=>{if(!b.on){const q=ambPick(ambIsl());b.p.set(q.x+rnd(-3,3),2.5,q.z+rnd(-3,3));b.on=true;b.tg=null}
+  BF.s.forEach((b,i)=>{if(!AMQ[CF2.V.BUG[b.sp].q]){if(b.on){b.on=false;b.tg=null;d.scale.set(0,0,0);d.updateMatrix();BF.W.setMatrixAt(i*2,d.matrix);BF.W.setMatrixAt(i*2+1,d.matrix);BF.B.setMatrixAt(i,d.matrix)}return}if(!b.on){const q=ambPick(ambIsl());b.p.set(q.x+rnd(-3,3),2.5,q.z+rnd(-3,3));b.on=true;b.tg=null}
     if(!b.tg){const q=ambPick(ambIsl());b.tg=new V3(q.x,.9,q.z);b.w=0}
     const dv=tmp.copy(b.tg).sub(b.p),L=dv.length(),fly=L>.12;
-    if(fly){dv.multiplyScalar(Math.min(L,dt*b.sp)/L);b.p.add(dv);b.h=Math.atan2(dv.x,dv.z)}else if(!b.w)b.w=rnd(1.2,3);else if((b.w-=dt)<=0){b.w=0;b.tg=null}
+    if(fly){dv.multiplyScalar(Math.min(L,dt*b.v)/L);b.p.add(dv);b.h=Math.atan2(dv.x,dv.z)}else if(!b.w)b.w=rnd(1.2,3);else if((b.w-=dt)<=0){b.w=0;b.tg=null}
     const f=Math.sin(time*(fly?20:6)+b.ph)*.95;d.position.set(b.p.x+Math.sin(time*2+b.ph)*.2,b.p.y+Math.sin(time*3.1+b.ph)*.18+(fly?.25:0),b.p.z+Math.cos(time*1.7+b.ph)*.2);
     d.scale.set(1,1,1);d.rotation.set(0,b.h,f,'YXZ');d.updateMatrix();BF.W.setMatrixAt(i*2,d.matrix);
     d.scale.set(-1,1,1);d.rotation.set(0,b.h,-f,'YXZ');d.updateMatrix();BF.W.setMatrixAt(i*2+1,d.matrix);
@@ -1470,18 +1481,19 @@ function bflyTick(dt,time){const on=DAY.night<.4&&!RAIN.on,d=AMD;BF.W.visible=BF
   BF.W.instanceMatrix.needsUpdate=BF.B.instanceMatrix.needsUpdate=true}
 // passarinhos: pulam no chão e voam de um canto a outro; enfeites que atraem passarinhos (bebedouro, casinha, chafariz...) chamam mais
 const birds=[],BIRDC=[0xd98b4a,0xf2c94c,0x4a7ac9,0x8a6a4a,0xe86a4a];
-function birdMk(i){const g=new THREE.Group(),c=BIRDC[i%BIRDC.length],P=mkP(g,[]);P.s(c,0,.2,0,.13,.12,.17);P.s(i%5===1?0xfff1a8:c,0,.17,.04,.1,.08,.12);P.s(c,0,.32,.12,.09);const bk=P.k(0xffb030,0,.31,.22,.03,.08,6);bk.rotation.x=Math.PI/2;P.s(0x222222,.05,.34,.17,.018);P.s(0x222222,-.05,.34,.17,.018);P.b(c,0,.22,-.18,.1,.03,.14);
-  bake(g,'bird'+(i%BIRDC.length)).forEach(m=>m.castShadow=false);g.userData.skip=true;g.visible=false;g.scale.setScalar(.85);S.add(g);return {g,p:new V3(),a:new V3(),b:new V3(),t:1,fly:0,w:0,hop:0}}
+const BSL=['sabia','bemtevi','ticotico','sanhaco','tie','sabia','bemtevi'];
+function birdMk(i){const sp=BSL[i],D=CF2.V.BIRD[sp],g=new THREE.Group(),c=D.c,P=mkP(g,[]);P.s(c,0,.2,0,.13,.12,.17);P.s(D.b,0,.17,.04,.1,.08,.12);P.s(sp==='tie'?D.b:c,0,.32,.12,.09);if(sp==='bemtevi')P.s(0xffffff,0,.37,.12,.093,.025,.093);const bk=P.k(sp==='sabia'?0xd8b030:0x3a3a3a,0,.31,.22,.03,.08,6);bk.rotation.x=Math.PI/2;P.s(0x222222,.05,.34,.17,.018);P.s(0x222222,-.05,.34,.17,.018);P.b(sp==='tie'?0x2a1010:c,0,.22,-.18,.1,.03,.14);
+  bake(g,'bird'+sp).forEach(m=>m.castShadow=false);g.userData={kind:'amb',k:'p:'+sp};g.visible=false;g.scale.setScalar(.85);S.add(g);return {sp,g,p:new V3(),a:new V3(),b:new V3(),t:1,fly:0,w:0,hop:0}}
 function birdSpots(){const s=[];for(const d of st.dp)if(DC[d.k]&&DC[d.k].fx==='bird'&&dpRT[d.i])s.push(dpRT[d.i].p);return s}
-function birdTick(dt,time){const sp=birdSpots(),want=DAY.night<.5&&!RAIN.on?Math.min(7,2+sp.length):0;while(birds.length<7)birds.push(birdMk(birds.length));
-  birds.forEach((b,i)=>{if(i>=want){b.g.visible=false;return}if(!b.g.visible){const q=ambPick(ambIsl());b.p.set(q.x,0,q.z);b.g.visible=true;b.w=rnd(1,4);b.fly=0}
+function birdTick(dt,time){const sp=birdSpots(),day=DAY.night<.5&&!RAIN.on;while(birds.length<7)birds.push(birdMk(birds.length));
+  birds.forEach((b,i)=>{if(!day||!(i<3||(i===3&&AMQ.fruta)||(i===4&&AMQ.agua)||(i===5&&sp.length>=2)||(i===6&&sp.length>=3))){b.g.visible=false;return}if(!b.g.visible){const q=ambPick(ambIsl());b.p.set(q.x,0,q.z);b.g.visible=true;b.w=rnd(1,4);b.fly=0}
     if(b.fly){b.t=Math.min(1,b.t+dt/b.fly);b.g.position.lerpVectors(b.a,b.b,b.t);b.g.position.y=Math.sin(b.t*Math.PI)*3.5;b.g.rotation.x=-.3;if(b.t>=1){b.fly=0;b.p.copy(b.b);b.g.rotation.x=0;b.w=rnd(2,6)}return}
     b.w-=dt;b.hop-=dt;if(b.hop<=0){b.hop=rnd(.4,1.2);const a=Math.random()*6.28,q=b.p.clone().add(new V3(Math.cos(a)*.35,0,Math.sin(a)*.35)),L=islAt(q),I=ISL(L);if(L===islAt(b.p)&&Math.hypot(q.x-I.c.x,q.z-I.c.z)<I.r-1.5){b.p.copy(q);b.g.rotation.y=a+Math.PI/2}}
     b.g.position.set(b.p.x,Math.max(0,Math.sin(b.hop*9))*.12,b.p.z);
     if(b.w<=0){const near=sp.length&&Math.random()<.6?sp[Math.floor(Math.random()*sp.length)]:null,q=near?near.clone().add(new V3(rnd(-1.5,1.5),0,rnd(-1.5,1.5))):ambPick(ambIsl());if(!owned(islAt(q))){b.w=2;return}b.a.copy(b.p);b.b.set(q.x,0,q.z);b.t=0;b.fly=Math.max(1,b.a.distanceTo(b.b)/6);b.g.rotation.y=Math.atan2(b.b.x-b.a.x,b.b.z-b.a.z)}})}
 // beija-flor: para no ar diante das flores abertas
 const HUM=(()=>{const g=new THREE.Group(),P=mkP(g,[]);P.s(0x2fbf71,0,0,0,.07,.07,.16);P.s(0x2fbf71,0,.06,.13,.06);P.s(0xe0306a,0,.01,.1,.05,.04,.04);const bk=P.c(0x222222,0,.06,.27,.008,.16);bk.rotation.x=Math.PI/2;P.b(0x1f7a4a,0,0,-.17,.06,.01,.1);bake(g,'hum').forEach(m=>m.castShadow=false);
-  const wm=new THREE.MeshStandardMaterial({color:0xd8f3ff,transparent:true,opacity:.45,roughness:.7}),wl=mesh(SPH,wm,.1,.05,0,.12,.02,.05),wr=mesh(SPH,wm,-.1,.05,0,.12,.02,.05);wl.castShadow=wr.castShadow=false;g.add(wl,wr);g.userData.skip=true;g.visible=false;S.add(g);return {g,wl,wr,p:new V3(),tg:null,dw:0}})();
+  const wm=new THREE.MeshStandardMaterial({color:0xd8f3ff,transparent:true,opacity:.45,roughness:.7}),wl=mesh(SPH,wm,.1,.05,0,.12,.02,.05),wr=mesh(SPH,wm,-.1,.05,0,.12,.02,.05);wl.castShadow=wr.castShadow=false;g.add(wl,wr);g.userData={kind:'amb',k:'p:beijaflor'};g.visible=false;S.add(g);return {g,wl,wr,p:new V3(),tg:null,dw:0}})();
 function humTick(dt,time){const H=HUM,fl=[];if(DAY.night<.4&&!RAIN.on)st.plots.forEach((p,i)=>{if(p&&visPlot(i)&&stageF(p)===3)fl.push(i)});if(!fl.length){H.g.visible=false;H.tg=null;return}
   if(!H.g.visible){const q=plotPos[fl[0]];H.p.set(q.x+4,2.5,q.z+2);H.g.visible=true}
   if(!H.tg){const i=fl[Math.floor(Math.random()*fl.length)],q=plotPos[i];H.tg=new V3(q.x,FL[st.plots[i].t].h+.55,q.z+.42);H.dw=rnd(1.2,2.5)}
@@ -1516,8 +1528,196 @@ function rainTick(dt,time){const n0=Date.now();if(!st.rn&&started&&time>240&&!RA
   if(RN.o.visible){const A=Math.min(80,24/cam.zoom),H=16;for(let i=0;i<RN.n;i++){const d=RN.d[i];d.y-=dt*d.v*1.6;if(d.y<0){d.y+=1;d.x=rnd(-1,1);d.z=rnd(-1,1)}const x=TGT.x+d.x*A,z=TGT.z+d.z*A,y=d.y*H,j=i*6;RN.p[j]=x;RN.p[j+1]=y;RN.p[j+2]=z;RN.p[j+3]=x-.08;RN.p[j+4]=y-.8;RN.p[j+5]=z}RN.g.attributes.position.needsUpdate=true}
   // o arco-íris fica no céu, atrás das ilhas (é um desenho da página, sem custo para o 3D)
   if(RAIN.bow>0)RAIN.bow=Math.max(0,RAIN.bow-dt);const bk=RAIN.bow>0?Math.min(1,RAIN.bow/6,(55-RAIN.bow)/4):0;if(Math.abs(bk-RAIN.bk)>.02||(!bk&&RAIN.bk)){RAIN.bk=bk;const e=$('#bow');if(e)e.style.opacity=(bk*.85).toFixed(2)}}
-function ambTick(dt,time){skyT-=dt;if(skyT<=0){skyT=4;skyTick()}rainTick(dt,time);ffTick(dt,time);bflyTick(dt,time);birdTick(dt,time);humTick(dt,time);wildTick(dt,time)}
+function ambTick(dt,time){skyT-=dt;if(skyT<=0){skyT=4;skyTick();ambQ()}rainTick(dt,time);ffTick(dt,time);bflyTick(dt,time);birdTick(dt,time);humTick(dt,time);wildTick(dt,time)}
 skyTick();
+// ---------- Fase 3: a Vila — estações, presente do dia, área dos pais, Seu Bento, museu, projetos, oficinas e feira ----------
+const VV=CF2.V,VILAL=4;Object.assign(XP,{prod:4,proj:40,mus:3,psell:1,fe:10});
+const dayN=(d=new Date())=>Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5),todayN=()=>dayN(new Date());
+function vInit(){st.pl=st.pl||{};st.prp=+st.prp||0;st.pd=st.pd||{};st.of=st.of||{};st.pj=st.pj||{i:0,got:{}};st.pjd=st.pjd||[];st.mu=st.mu||{s:{},r:{}};st.mur=st.mur||{};st.bt=st.bt||{};st.par=st.par||{nt:{},lim:0};st.par.nt=st.par.nt||{};st.ptm=st.ptm||{d:'',s:0,x:0};st.res=st.res||{}}
+vInit();
+// estações do hemisfério sul
+const seaTree=()=>{const m=new Date().getMonth();return VV.SCN.find(q=>q.m.includes(m))||null};
+const seaK=()=>{const m=new Date().getMonth();for(const k in VV.SEA)if(VV.SEA[k].m.includes(m))return k;return 'ver'};
+function seaLine(){const S=VV.SEA[seaK()],f=Object.keys(VV.BLO).filter(k=>bloomNow(k)&&(FL[k]||TR[k])&&unl(k)).map(k=>nm(FL[k]||TR[k]));return S.ic+' '+(f.length?t('seaNow',{x:nm(S),f:f.join(', ')}):nm(S))}
+// itens que a Vila pede: j:espécie (potes), p:produto, pl:espécie (pólen), prp (própolis)
+const itHave=k=>{const[a,b]=k.split(':');return a==='j'?avail(b):a==='p'?(st.pd[b]|0):a==='pl'?(st.pl[b]|0):a==='prp'?Math.floor(st.prp):0};
+function itTake(k,n){const[a,b]=k.split(':');if(a==='j'){st.jt[b]=Math.max(0,st.jt[b]-n);syncJars()}else if(a==='p'){st.pd[b]=(st.pd[b]|0)-n;if(st.pd[b]<=0)delete st.pd[b]}else if(a==='pl')st.pl[b]=Math.max(0,(st.pl[b]|0)-n);else if(a==='prp')st.prp=Math.max(0,st.prp-n)}
+const itIc=k=>{const[a,b]=k.split(':');return a==='j'?`<span class="jic big">${JARS(b)}</span>`:`<span style="font-size:30px;width:42px;text-align:center;flex:none">${a==='p'?VV.PR[b].ic:a==='pl'?'🌼':'🟤'}</span>`};
+const itNm=k=>{const[a,b]=k.split(':');return a==='j'?nm(SP[b]):a==='p'?nm(VV.PR[b]):a==='pl'?t('pol')+' · '+nm(SP[b]):t('prp')};
+const itTxt=o=>Object.keys(o).map(k=>{const[a,b]=k.split(':');return (a==='j'?'🍯':a==='p'?VV.PR[b].ic:a==='pl'?'🌼':'🟤')+o[k]+(a==='j'||a==='pl'?' '+nm(SP[b]):'')}).join(' + ');
+// pólen (vem junto com o mel da colheita) e própolis (resina do alecrim-do-campo)
+function addPol(sp,n){if(n>0)st.pl[sp]=(st.pl[sp]|0)+n}
+const polCost=h=>[2,4,7,10,14][h.lv|0]||14,splitCost=sp=>({['j:'+sp]:2,['pl:'+sp]:4,prp:2});
+function splitHive(hi){const h=st.hives[hi];if(!h)return;const d=HT[h.type];if(d.sp==='eu'||d.pol)return;if((h.lv|0)<1){sfx.no();toast(t('splitNeed'));return}
+  const c=splitCost(d.sp);for(const k in c)if(itHave(k)<c[k]){sfx.no();toast(t('ofNeed')+': '+itTxt(c));return}
+  const s=freeSlot();if(s<0){sfx.no();toast(t('noSlot'));return}
+  for(const k in c)itTake(k,c[k]);st.hives.push({s,type:h.type,honey:0});addHiveRT(st.hives.length-1,true);sfx.fanfare();toast(t('splitOk'));ev('hive');save();ui();if(sheetKind==='shop')openShop()}
+function splitRow(x,hi){const d=HT[x.type];if(d.sp==='eu'||d.pol)return '';const c=splitCost(d.sp),ok=(x.lv|0)>=1&&Object.keys(c).every(k=>itHave(k)>=c[k]);
+  return `<div class="row" style="margin-top:-4px"><span style="font-size:22px">✂️</span><div class="tx"><div class="sub">${esc(t('splitT',{c:itTxt(c)}))}${(x.lv|0)<1?' · '+esc(t('splitNeed')):''}</div></div><button class="btn alt" data-act="vsplit" data-k="${hi}" ${ok?'':'disabled'}>${esc(t('split'))}</button></div>`}
+// lugar automático para os prédios da Vila (sem entrar no modo Arrumar)
+function vilaPref(){const L=owned('praca')?'praca':'main',I=ISL(L);return L==='main'?new V3(I.c.x-6,0,I.c.z+5):I.c.clone()}
+function vilaPlace(k,pref){if(!DC[k]||st.dp.some(d=>d.k===k)||(st.inv[k]|0)>0)return null;const d={i:(st.dpn=(st.dpn|0)+1),k,l:'main',x:0,z:0,r:0};st.dp.push(d);const p=freeSpot('d'+d.i,pref||vilaPref());
+  if(!p){st.dp.pop();st.inv[k]=(st.inv[k]|0)+1;return null}const L=islAt(p),c=ISL(L).c;Object.assign(d,{l:L,x:Math.round((p.x-c.x)*100)/100,z:Math.round((p.z-c.z)*100)/100});dpAdd(d,true);save();return p}
+const vilaAt=k=>{const d=st.dp.find(q=>q.k===k);return d&&dpRT[d.i]?dpRT[d.i]:null};
+
+// ---------- presente do dia (sem sequência e sem sorteio: a mesma roda de presentes, um por dia) ----------
+const giftDue=()=>lvlOf(st.xp).L>=2&&st.gd!==dkey(new Date());
+function giftWhat(){const n=todayN(),L=lvlOf(st.xp).L,fes=Object.keys(FES).find(k=>fesOn(k));
+  if(fes){const ks=Object.keys(DC).filter(k=>DC[k].fes===fes).sort((a,b)=>DC[a].p-DC[b].p),k=ks.find(q=>!decoOwn(q))||ks[n%ks.length];if(k)return {d:k}}
+  const kind=VV.GIFT[n%VV.GIFT.length];
+  if(kind==='seed'){const fl=Object.keys(FL).filter(k=>unl(k)&&!FL[k].orq);return {s:fl[n%fl.length]||'margarida',n:5}}
+  if(kind==='coin')return {c:30+L*4};
+  if(kind==='deco'){const ks=VV.GDECO.filter(k=>DC[k]&&L>=(DC[k].lv|0));return {d:ks[n%ks.length]||'vaso'}}
+  if(kind==='pol'){const o=ownedSp();return {pl:o[n%Math.max(1,o.length)]||'eu',n:3}}
+  return {prp:2}}
+function giftTxt(g){return g.d?nm(DC[g.d]):g.s?t('gSeed',{n:g.n,x:nm(FL[g.s])}):g.c?'+'+g.c+' 🪙':g.pl?t('gPol',{n:g.n,x:nm(SP[g.pl])}):t('gPrp',{n:g.prp})}
+function giftIc(g){return g.d?dIcon(g.d):g.s?seedIcon(g.s):`<span style="font-size:34px">${g.c?'🪙':g.pl?'🌼':'🟤'}</span>`}
+function openGift(){const g=giftWhat();openSheet('gift',`<h2>🎁 ${esc(t('giftT'))}</h2><div class="intro">${esc(t('giftTxt'))}</div><div class="row">${giftIc(g)}<div class="tx" style="font-size:18px">${esc(giftTxt(g))}</div></div><div class="acts"><button class="btn" data-act="vgift">🎁 ${esc(t('giftGet'))}</button></div>`)}
+function takeGift(){if(!giftDue())return;const g=giftWhat();st.gd=dkey(new Date());
+  if(g.d)st.inv[g.d]=(st.inv[g.d]|0)+1;else if(g.s){st.seeds[g.s]=(st.seeds[g.s]|0)+g.n;if(!st.unl.includes(g.s)&&!unl(g.s))st.unl.push(g.s)}else if(g.c)st.coins+=g.c;else if(g.pl)addPol(g.pl,g.n);else st.prp+=g.prp;
+  closeSheet();sfx.fanfare();burst(AV.pos.clone().setY(2.5),[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a],22,3.2,.08);toast('🎁 '+giftTxt(g));save();ui();seedsUI();if(g.d)dpPlace(g.d)}
+
+function polRows(){const own=ownedSp();let h=`<h3>🌼 ${esc(t('pol'))} · 🟤 ${esc(t('prp'))}</h3><div class="intro">${esc(t('polTxt'))}</div><div class="chips">`;for(const k of HSP){if(!own.includes(k)&&!(st.pl[k]|0))continue;h+=`<span class="chip">🌼 ${esc(nm(SP[k]))}: ${st.pl[k]|0}</span>`}h+=`<span class="chip">🟤 ${esc(t('prp'))}: ${Math.floor(st.prp)}</span></div>`;if(unl('alecrim'))h+=`<div class="intro">${esc(t('prpTxt'))}</div>`;return h}
+// ---------- área dos pais (protegida pela continha): avisos e limite de tempo ----------
+function openPar(){const P=st.par,N=!!window.NativeNotif,m=Math.round((st.ptm.s|0)/60);let h=`<h2>👨‍👩‍👧 ${esc(t('parT'))}</h2><div class="intro">${esc(t('parTxt'))}</div><h3>${esc(t('ntT'))}</h3>`;if(!N)h+=`<div class="intro">${esc(t('ntWeb'))}</div>`;
+  for(const k of['cheia','ofic','bento']){const on=!!P.nt[k];h+=`<div class="row"><div class="tx">${esc(t('nt_'+k))}</div><button class="btn${on?'':' alt'}" data-act="vnt" data-k="${k}" aria-pressed="${on}">${esc(t(on?'ntOn':'ntOff'))}</button></div>`}
+  h+=`<h3>${esc(t('limT'))}</h3><div class="chips">${[0,15,30,45,60,90].map(n=>`<button class="chip" data-act="vlim" data-k="${n}" aria-pressed="${(P.lim|0)===n}" style="${(P.lim|0)===n?'background:#ffd23f':''}">${esc(n?t('limMin',{n}):t('limNone'))}</button>`).join('')}</div><div class="intro">${esc(t('limToday',{n:m}))}</div>`;
+  openSheet('pais',h+closeBtn())}
+function ntToggle(k){const P=st.par;P.nt[k]=P.nt[k]?0:1;save();openPar();if(P.nt[k]&&window.NativeNotif)NativeNotif.perm().then(ok=>{if(!ok){P.nt[k]=0;save();toast(t('ntDenied'));if(sheetKind==='pais')openPar()}})}
+function ntPlan(){const N=window.NativeNotif;if(!N||!st.par)return;const on=st.par.nt||{},L=[],T=now(),ti='Colmeia Feliz';
+  if(on.cheia){let mx=0;for(const h of st.hives){if(HT[h.type].pol)continue;const left=capOf(h)-h.honey;if(left>0)mx=Math.max(mx,left*30*tsv()*1000)}if(mx>0)L.push({id:11,title:ti,body:t('nb_cheia'),at:T+Math.max(mx,30*60e3)})}
+  if(on.ofic)Object.keys(VV.OF).forEach((k,i)=>{const O=st.of[k];if(O&&O.r&&O.e>T)L.push({id:20+i,title:ti,body:t('nb_ofic',{x:nm(VV.PR[O.r])}),at:O.e})});
+  if(on.bento&&lvlOf(st.xp).L>=VV.BENTO.lvl){const n=todayN(),b=st.bt,nx=b.last==null?n+1:Math.max(n+1,b.last+3),d=new Date();d.setHours(10,0,0,0);L.push({id:30,title:ti,body:t('nb_bento'),at:d.getTime()+(nx-n)*864e5})}
+  N.set(L)}
+function ntClear(){if(window.NativeNotif)NativeNotif.set([])}
+document.addEventListener('visibilitychange',()=>{if(document.hidden===true)ntPlan();else ntClear()});addEventListener('pagehide',ntPlan);ntClear();
+function restOn(){const p=st.ptm||{},lim=(st.par&&st.par.lim)|0;return lim>0&&p.d===dkey(new Date())&&(p.s|0)>=lim*60+(p.x|0)}
+function openRest(){if(ARR.on)arrSet(false,true);openSheet('rest',`<h2>🌙 ${esc(t('restT'))}</h2><p style="font-size:19px;text-align:center">${esc(t('restTxt'))}</p><div class="acts"><button class="btn alt" data-act="vrest">👨‍👩‍👧 ${esc(t('restMore'))}</button></div>`)}
+function restMore(){st.ptm.x=(st.ptm.x|0)+15*60;save();closeSheet();sfx.chime()}
+function limTick(dt){const dk=dkey(new Date());if(st.ptm.d!==dk)st.ptm={d:dk,s:0,x:0};if(!started||document.hidden===true)return;st.ptm.s+=dt;if(restOn()&&!['rest','gate'].includes(sheetKind))openRest()}
+
+// ---------- Seu Bento, botânico: passa a cada 3 dias e espera a criança voltar ----------
+const BT={g:null,el:null,p:null};
+const btHere=()=>{if(lvlOf(st.xp).L<VV.BENTO.lvl)return false;const n=todayN(),b=st.bt;return b.met===n||b.last==null||n-b.last>=3};
+function btSpawn(){const o=helperMesh('bento',{c:VV.BENTO.c,hat:VV.BENTO.hat,sk:VV.BENTO.sk});const g=o.g;g.userData={kind:'bento'};const P=mkP(o.b,[]);P.b(0x8a5a33,0,.95,-.36,.42,.5,.22);P.b(0x5a7a2a,0,1.2,-.36,.44,.08,.24);bake(o.b,'btpack');
+  const p=PORT.land.clone().multiplyScalar(1-2.2/PORT.land.length());g.position.copy(p);g.rotation.y=Math.atan2(-p.x,-p.z);S.add(g);BT.g=g;BT.p=p;
+  const el=document.createElement('div');el.className='lb bubble';el.textContent='🎒';el.style.display='none';el.addEventListener('click',()=>{ac();openBento()});$('#labels').appendChild(el);BT.el=el}
+function btOff(){if(BT.g)S.remove(BT.g);if(BT.el)BT.el.remove();BT.g=BT.el=null}
+function btOffer(){const L=lvlOf(st.xp).L,o=[{k:'urucum',n:3,p:60}];const sea=Object.keys(FL).find(k=>bloomNow(k)&&unl(k)&&k!=='urucum');if(sea)o.push({k:sea,n:4,p:Math.round(FL[sea].cost*1.2)});return o}
+function openBento(){const n=todayN();st.bt.met=n;st.bt.last=n;save();let h=`<h2>🎒 ${esc(nm(VV.BENTO))}</h2><div class="intro">${esc(t('btHi'))}</div>`;
+  for(const o of btOffer())h+=`<div class="row">${seedIcon(o.k)}<div class="tx">${esc(t('btSeed',{x:nm(FL[o.k]),n:o.n}))}<div class="sub">${esc(o.k==='urucum'?t('btUru'):t('seaTag'))}</div></div><button class="btn" data-act="vbt" data-k="${o.k}">${COIN}${o.p}</button></div>`;
+  const pf=Object.keys(VV.PF),fk=pf[n%pf.length];h+=`<div class="row"><span style="font-size:28px">🌿</span><div class="tx"><div class="sub">${esc(nm({n:VV.PF[fk]}))}</div></div></div><div class="intro">${esc(t('btBye'))}</div>`;openSheet('bento',h+closeBtn())}
+function btBuy(k){const o=btOffer().find(q=>q.k===k);if(!o||!pay(o.p))return;st.seeds[k]=(st.seeds[k]|0)+o.n;if(!st.unl.includes(k))st.unl.push(k);sel=k;sfx.coin();toast(t('bought'));save();ui();seedsUI();openBento()}
+
+// ---------- Museu das Abelhas: tudo que aparece pela primeira vez; registra com um toque ----------
+const MUR={abelhas:()=>Object.keys(SP).map(k=>'a:'+k),flores:()=>Object.keys(FL).map(k=>'f:'+k),arvores:()=>Object.keys(TR).map(k=>'t:'+k),bichos:()=>[...Object.keys(VV.BUG).map(k=>'b:'+k),...Object.keys(VV.BIRD).map(k=>'p:'+k)]};
+function muItem(k){const[a,b]=k.split(':');if(a==='a')return SP[b]&&{n:SP[b].n,f:SP[b].f,c:SP[b].c,ic:'🐝'};if(a==='f')return FL[b]&&{n:FL[b].n,f:VV.PF[b],c:FL[b].petal,ic:'🌼'};if(a==='t')return TR[b]&&{n:TR[b].n,f:VV.PF[b],c:TR[b].fruit,ic:'🌳'};
+  if(a==='b')return VV.BUG[b]&&{n:VV.BUG[b].n,f:VV.BUG[b].f,c:VV.BUG[b].c,ic:'🦋',q:VV.BUG[b].q};if(a==='p')return VV.BIRD[b]&&{n:VV.BIRD[b].n,f:VV.BIRD[b].f,c:VV.BIRD[b].b,ic:b==='beijaflor'?'🐦':'🐤',q:VV.BIRD[b].q};return null}
+function muSee(k){if(st.mu.s[k]||!muItem(k))return;st.mu.s[k]=1;if(started)toast(t('musNew',{x:nm(muItem(k))}))}
+function muScan(){SPK().forEach(sp=>muSee('a:'+sp));BF.s.forEach(b=>{if(b.on&&BF.W.visible)muSee('b:'+b.sp)});birds.forEach(b=>{if(b.g.visible)muSee('p:'+b.sp)});if(HUM.g.visible)muSee('p:beijaflor');st.plots.forEach((p,i)=>{if(p&&FL[p.t]&&visPlot(i)&&stageF(p)>=2)muSee('f:'+p.t)});st.trees.forEach((p,i)=>{if(p&&TR[p.t]&&visTree(i)){const s=stageT(p);if(s==='flor'||s==='fruto')muSee('t:'+p.t)}})}
+const SPK=()=>[...new Set(st.hives.map(h=>HT[h.type].sp))];
+function muIcon(k){const it=muItem(k),[a,b]=k.split(':');if((a==='f'||a==='t')&&st.mu.s[k])return seedIcon(b);const c='#'+(it.c>>>0).toString(16).padStart(6,'0');return `<span style="flex:none;width:44px;height:44px;border-radius:50%;background:${st.mu.s[k]?c:'#d8d2c8'};display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid #fff;box-shadow:0 2px 0 #c9850f">${st.mu.s[k]?it.ic:'❔'}</span>`}
+let muTab='abelhas',muShow=null;
+function openMu(){let h=`<h2>🏛️ ${esc(t('musT'))}</h2><div class="intro">${esc(t('musTxt'))}</div><div class="tabs">${VV.ROOMS.map(R=>{const ks=MUR[R.k](),r=ks.filter(k=>st.mu.r[k]).length,nw=ks.some(k=>st.mu.s[k]&&!st.mu.r[k]);return `<button data-act="vmut" data-k="${R.k}" aria-pressed="${R.k===muTab}">${R.ic} ${esc(nm(R))} ${r}/${ks.length}${nw?' ✨':''}</button>`}).join('')}</div>`;
+  const R=VV.ROOMS.find(q=>q.k===muTab),ks=MUR[R.k](),rn=ks.filter(k=>st.mu.r[k]).length;h+=`<div class="row">${dIcon(R.rw)}<div class="tx">${esc(t('musRw',{x:nm(DC[R.rw])}))}<div class="pb"><i style="width:${rn/ks.length*100}%"></i></div><div class="sub">${esc(t('musN',{a:rn,b:ks.length}))}${st.mur[R.k]?' · ✅':''}</div></div></div>`;
+  for(const k of ks){const it=muItem(k),sn=!!st.mu.s[k],rg=!!st.mu.r[k];h+=`<div class="row${sn?'':' dim'}"${muShow===k?' style="background:#fff3c4"':''}>${muIcon(k)}<div class="tx">${sn?esc(nm(it)):'???'}<div class="sub">${rg?esc(nm({n:it.f})):sn?'✨':esc(it.q?t('q_'+it.q):t('musHint'))}</div></div>${sn&&!rg?`<button class="btn" data-act="vmur" data-k="${k}">${esc(t('musReg'))}</button>`:''}</div>`}
+  openSheet('mu',h+closeBtn())}
+function muReg(k){if(!st.mu.s[k]||st.mu.r[k])return;const it=muItem(k);st.mu.r[k]=1;muShow=k;sfx.chime();ev('mus');toast(t('musGot',{x:nm(it)}));
+  for(const R of VV.ROOMS){if(st.mur[R.k])continue;if(MUR[R.k]().every(q=>st.mu.r[q])){st.mur[R.k]=1;st.inv[R.rw]=(st.inv[R.rw]|0)+1;setTimeout(()=>{sfx.fanfare();toast(t('musRoom',{x:nm(R)}))},900)}}save()}
+function muTapReg(k){muSee(k);if(!st.mu.s[k])return;const[a]=k.split(':');muTab=a==='a'?'abelhas':a==='f'?'flores':a==='t'?'arvores':'bichos';if(!st.mu.r[k])muReg(k);muShow=k;openMu()}
+
+// ---------- oficinas: transformam mel em produtos que valem mais ----------
+const prMs=r=>VV.PR[r].m*60e3*tsv()/6,fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return s<60?s+'s':Math.ceil(s/60)+' min'};
+const ofReady=k=>{const O=st.of[k];return !!(O&&O.r&&now()>=O.e)};
+function ofCollect(k){const O=st.of[k];if(!ofReady(k))return false;const r=O.r;st.pd[r]=(st.pd[r]|0)+1;O.r=null;O.e=0;O.an=0;ev('prod');sfx.coin();toast(VV.PR[r].ic+' '+t('ofReady',{x:nm(VV.PR[r])}));const A=vilaAt(k);if(A)burst(A.p.clone().setY(2),[0xffd23f,0xffffff,0xff8fb1],14,2,.07);save();ui();return true}
+function ofStart(k,r){const O=st.of[k],R=VV.PR[r];if(!O||O.r||!R||!VV.OF[k].r.includes(r))return;for(const i in R.in)if(itHave(i)<R.in[i]){sfx.no();toast(t('ofNeed')+': '+itTxt(R.in));return}
+  for(const i in R.in)itTake(i,R.in[i]);O.r=r;O.e=now()+prMs(r);O.an=0;sfx.plant();const A=vilaAt(k);if(A)squash(A.g,.1);save();ui();openOfic(k)}
+function openOfic(k){ofCollect(k);const W=VV.OF[k],O=st.of[k];if(!O){const P=VV.PJ.find(q=>q.rw.of===k);openSheet('ofic',`<h2>${W.ic} ${esc(nm(W))}</h2><div class="intro">🔒 ${esc(t('ofLock',{x:P?nm(P):''}))}</div>`+closeBtn());return}
+  let h=`<h2>${W.ic} ${esc(nm(W))}</h2>`;if(O.r){const R=VV.PR[O.r],T=prMs(O.r),lf=O.e-now();h+=`<div class="row"><span style="font-size:30px">${R.ic}</span><div class="tx">${esc(t('ofBusy',{x:nm(R),t:fmtT(lf)}))}<div class="pb"><i style="width:${Math.min(100,(1-lf/T)*100)}%"></i></div></div></div>`}else h+=`<div class="intro">${esc(t('ofIdle'))}</div>`;
+  for(const r of W.r){const R=VV.PR[r],ok=!O.r&&Object.keys(R.in).every(i=>itHave(i)>=R.in[i]);h+=`<div class="row${ok||O.r?'':' dim'}"><span style="font-size:30px">${R.ic}</span><div class="tx">${esc(nm(R))}<div class="sub">${esc(itTxt(R.in))} · ⏱️${esc(t('ofTime',{n:Math.max(1,Math.round(prMs(r)/6e4))}))}</div><div class="sub">${COIN}${R.v}${st.pd[r]?' · '+esc(t('have',{n:st.pd[r]})):''}</div></div><button class="btn" data-act="vofm" data-k="${k}|${r}" ${ok?'':'disabled'}>${esc(t('ofMake'))}</button></div>`}
+  h+=`<div class="acts"><button class="btn alt" data-act="vgo" data-k="prod">🧺 ${esc(t('pdT'))}</button><button class="btn alt" data-act="close">${esc(t('done'))}</button></div>`;openSheet('ofic',h);sheetCtx=k}
+const pdPrice=r=>Math.round(VV.PR[r].v*priceMul());
+function openProd(){let h=`<h2>🧺 ${esc(t('pdT'))}</h2><div class="intro">${esc(t('pdTxt'))}</div>`;const ks=Object.keys(st.pd).filter(k=>st.pd[k]>0&&VV.PR[k]);if(!ks.length)h+=`<div class="intro">${esc(t('pdNone'))}</div>`;
+  for(const r of ks)h+=`<div class="row"><span style="font-size:30px">${VV.PR[r].ic}</span><div class="tx">${esc(nm(VV.PR[r]))}<div class="sub">${esc(t('have',{n:st.pd[r]}))}</div></div><button class="btn" data-act="vps" data-k="${r}">${esc(t('sell1'))} ${COIN}${pdPrice(r)}</button></div>`;openSheet('prod',h+closeBtn())}
+function pdSell(r){if(!(st.pd[r]>0))return;const c=pdPrice(r);st.pd[r]--;if(!st.pd[r])delete st.pd[r];st.coins+=c;st.stats=st.stats||{};ev('psell');ev('sell');sfx.coin();floatTxt('+'+c,AV.pos.clone().setY(2.4),COIN);save();ui();openProd()}
+// restaurante: destino do mel de mandaçaia
+const RSN=5,rsPrice=()=>Math.round(SPPRICE.mandacaia*1.5*priceMul()),rsLeft=()=>{const dk=dkey(new Date());if(!st.rs||st.rs.d!==dk)st.rs={d:dk,n:0};return RSN-st.rs.n};
+function openRest2(){const L=rsLeft();openSheet('rs',`<h2>🍽️ ${esc(t('rsT'))}</h2><div class="intro">${esc(t('rsTxt',{n:RSN,p:rsPrice()}))}</div><div class="row"><span class="jic big">${JARS('mandacaia')}</span><div class="tx">${esc(nm(SP.mandacaia))}<div class="sub">${esc(t('have',{n:avail('mandacaia')}))} · ${esc(t('rsLeft',{n:L}))}</div></div><button class="btn" data-act="vrs" ${L>0&&avail('mandacaia')>0?'':'disabled'}>${esc(t('sell1'))} ${COIN}${rsPrice()}</button></div>`+closeBtn())}
+function rsSell(){if(rsLeft()<1||avail('mandacaia')<1)return;st.jt.mandacaia--;syncJars();st.rs.n++;const c=rsPrice();st.coins+=c;ev('sell');sfx.coin();save();ui();openRest2()}
+
+// ---------- Projetos da Vila: um por vez; terminar muda o mapa ----------
+const pjCur=()=>VV.PJ[st.pj.i]||null;
+function pjReady(){const P=pjCur();return !!P&&lvlOf(st.xp).L>=P.lv&&Object.keys(P.need).some(k=>(st.pj.got[k]|0)<P.need[k]&&itHave(k)>0)}
+function openProj(){const P=pjCur(),L=lvlOf(st.xp).L;let h=`<h2>📋 ${esc(t('pjT'))}</h2><div class="intro">${esc(t('pjTxt'))}</div>`;
+  if(st.pjd.length)h+=`<div class="chips">${st.pjd.map(k=>{const q=VV.PJ.find(x=>x.k===k);return q?`<span class="chip">✅ ${q.ic} ${esc(nm(q))}</span>`:''}).join('')}</div>`;
+  if(!P)h+=`<div class="intro">${esc(t('pjAll'))}</div>`;
+  else if(L<P.lv)h+=`<div class="row dim"><span style="font-size:30px">${P.ic}</span><div class="tx">${esc(nm(P))}<div class="sub">${LOCK}${esc(t('pjNext',{n:P.lv}))}</div></div></div>`;
+  else{h+=`<h3>${P.ic} ${esc(nm(P))}</h3><div class="intro">${esc(nm({n:P.d}))}</div>`;for(const k in P.need){const n=P.need[k],g=Math.min(n,st.pj.got[k]|0),hv=itHave(k);
+      h+=`<div class="row">${itIc(k)}<div class="tx">${esc(itNm(k))}<div class="pb"><i style="width:${g/n*100}%"></i></div><div class="sub">${g}/${n} · ${esc(t('pjHave',{n:hv}))}</div></div>${g>=n?'<span class="st">✅</span>':`<button class="btn" data-act="vpj" data-k="${k}" ${hv>0?'':'disabled'}>${esc(t('pjGive'))}</button>`}</div>`}
+    if(P.rw.br&&!pjBridges(true))h+=`<div class="intro">${esc(t('pjNoBr'))}</div>`}
+  openSheet('pj',h+closeBtn())}
+function pjGive(k){const P=pjCur();if(!P||lvlOf(st.xp).L<P.lv||!(k in P.need))return;const need=P.need[k]-(st.pj.got[k]|0),n=Math.min(need,itHave(k));if(n<1)return;itTake(k,n);st.pj.got[k]=(st.pj.got[k]|0)+n;sfx.drop();
+  if(Object.keys(P.need).every(q=>(st.pj.got[q]|0)>=P.need[q]))pjFinish();else{save();ui();openProj()}}
+function pjBridges(dry){let n=0;for(const e of EDGES){if(e.p||st.br[e.k]||!owned(e.a)||!owned(e.b))continue;n++;if(!dry)st.br[e.k]='pedra'}if(n&&!dry)landsUI();return n}
+function pjFinish(){const P=pjCur();if(!P)return;st.pjd.push(P.k);st.pj={i:st.pj.i+1,got:{}};const R=P.rw;let at=null;
+  if(R.of){st.of[R.of]=st.of[R.of]||{r:null,e:0};at=vilaPlace(R.of)}if(R.dc)at=vilaPlace(R.dc)||at;if(R.res){st.res[R.res]=1}if(R.br){const n=pjBridges(false);if(n)toast(t('pjBr',{n}))}if(R.c)st.coins+=R.c;
+  closeSheet();sfx.fanfare();ev('proj');toast(t('pjDone',{x:nm(P)})+(R.c?' +'+R.c+' 🪙':''));if(R.res)setTimeout(()=>toast(t('resHi',{x:nm(VV.RES[R.res])})),2600);
+  if(at){camGoal={t:at.clone().setY(.6),z:Math.max(cam.zoom,1.1)};burst(at.clone().setY(1.5),[0xff6f61,0x5ec8ff,0xffd23f,0x8be37a,0xc79bff],30,3.5,.09)}save();ui()}
+// moradores novos: ficam perto do prédio deles
+const RESRT={};
+function resTick(time){for(const k in st.res){const D=VV.RES[k];if(!D)continue;const A=vilaAt(D.at);let R=RESRT[k];if(!A){if(R){S.remove(R.g);delete RESRT[k]}continue}
+    if(!R){const o=helperMesh('res'+k,{c:D.c,hat:D.hat,sk:D.sk});o.g.userData={kind:'res',k};S.add(o.g);R=RESRT[k]={g:o.g,b:o.b}}
+    const ry=A.g.rotation.y,off=D.at==='coreto'?[0,0]:[.9,1.9],y=D.at==='coreto'?.45:0;R.g.position.set(A.p.x+off[0]*Math.cos(ry)+off[1]*Math.sin(ry),y,A.p.z-off[0]*Math.sin(ry)+off[1]*Math.cos(ry));R.g.rotation.y=ry+Math.sin(time*.4+k.length)*.5;R.b.position.y=Math.abs(Math.sin(time*(D.at==='coreto'?6:2)))*.06}}
+function resTap(k){const D=VV.RES[k];if(!D)return;sfx.giggle();const R=RESRT[k];if(R)squash(R.g,.15);toast(nm(D)+': '+nm({n:D.ph}))}
+
+// ---------- Feira da Vila: todo domingo, metas contra o próprio jogo ----------
+const weekK=()=>{const d=new Date(),m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));return 'w'+dkey(m)},feNow=()=>new Date().getDay()===0;
+function feState(){const w=weekK();if(!st.fe||st.fe.w!==w)st.fe={w,b:null,g:[0,0,0],tr:0};if(feNow()&&!st.fe.b)st.fe.b=Object.assign({},st.stats||{});return st.fe}
+function feGoals(){let h=7;for(const ch of weekK())h=(h*31+ch.charCodeAt(0))>>>0;const a=VV.FEIRA.filter(g=>(g.k!=='prod'||Object.keys(st.of).length)&&(g.k!=='post'||lvlOf(st.xp).L>=POSTL)),out=[];while(out.length<3&&a.length){h=(h*1103515245+12345)>>>0;out.push(a.splice(h%a.length,1)[0])}return out}
+const feN=g=>Math.max(1,Math.round(g.b+lvlOf(st.xp).L*g.l)),feP=g=>{const F=st.fe;return F&&F.b?((st.stats||{})[g.k]|0)-(F.b[g.k]|0):0};
+const feClaim=()=>{if(!feNow())return false;const F=feState();return feGoals().some((g,i)=>!F.g[i]&&feP(g)>=feN(g))};
+function openFeira(){let h=`<h2>🎪 ${esc(t('feT'))}</h2><div class="intro">${esc(t('feTxt'))}</div>`;if(!feNow()){openSheet('fe',h+`<div class="intro">${esc(t('feSoon'))}</div>`+closeBtn());return}
+  const F=feState(),G=feGoals(),L=lvlOf(st.xp).L;G.forEach((g,i)=>{const n=feN(g),p=Math.min(n,feP(g));h+=qrow(nm({n:g.n}).replace('{n}',n),p,n,`🎀 ${COIN}${20+L*2}`,F.g[i]?'<span class="st">🎀</span>':`<button class="btn" data-act="vfe" data-i="${i}" ${p>=n?'':'disabled'}>${esc(t('claim'))}</button>`)});
+  if(F.tr)h+=`<div class="intro">${esc(t('feGot'))}</div>`;openSheet('fe',h+closeBtn())}
+function feGet(i){const F=feState(),g=feGoals()[i];if(!g||F.g[i]||feP(g)<feN(g))return;F.g[i]=1;const c=20+lvlOf(st.xp).L*2;st.coins+=c;sfx.chime();toast(t('feRib',{c}));ev('fe');
+  if(F.g.every(Boolean)&&!F.tr){F.tr=1;st.trophy=(st.trophy|0)+1;setTimeout(()=>{sfx.fanfare();toast(t('feTro'));burst(AV.pos.clone().setY(2.5),[0xffd23f,0xffffff,0xff6f61],30,3.5,.09)},800)}save();ui();openFeira()}
+
+// ---------- a Vila: um botão que junta tudo ----------
+function openVila(){const L=lvlOf(st.xp).L;if(L<VILAL){openSheet('vila',`<h2>🏘️ ${esc(t('vilaT'))}</h2><div class="intro">${LOCK}${esc(t('vilaLock',{n:VILAL}))}</div>`+closeBtn());return}
+  const e=todayEv(),sc=seaTree();let h=`<h2>🏘️ ${esc(t('vilaT'))}</h2><div class="intro">${esc(t('vilaIntro'))}</div><div class="chips"><span class="chip">${esc(seaLine())}</span>${sc?`<span class="chip">🌳 ${esc(t('seaTree',{x:nm({n:sc.n})}))}</span>`:''}${e?`<span class="chip">${e.ic} ${esc(nm(e))}</span>`:''}</div>`;
+  const row=(ic,tit,sub,k,lab,hot)=>`<div class="row"><span style="font-size:30px">${ic}</span><div class="tx">${esc(tit)}${sub?`<div class="sub">${esc(sub)}</div>`:''}</div><button class="btn${hot?'':' alt'}" data-act="vgo" data-k="${k}">${esc(lab)}${hot?' ✨':''}</button></div>`;
+  if(giftDue())h+=row('🎁',t('giftT'),t('giftTxt'),'gift',t('giftGet'),1);
+  if(btHere())h+=row('🎒',nm(VV.BENTO),t('btHere'),'bento',t('btGo'),st.bt.met!==todayN());
+  const P=pjCur();h+=row('📋',t('pjT'),P?(L<P.lv?t('pjNext',{n:P.lv}):nm(P)):t('pjAll'),'pj',t('btGo'),pjReady());
+  const mk=VV.ROOMS.reduce((a,R)=>a+MUR[R.k]().filter(k=>st.mu.r[k]).length,0),mt=VV.ROOMS.reduce((a,R)=>a+MUR[R.k]().length,0),mn=Object.keys(st.mu.s).some(k=>!st.mu.r[k]);h+=row('🏛️',t('musT'),t('musN',{a:mk,b:mt}),'mu',t('btGo'),mn);
+  for(const k in VV.OF){const O=st.of[k];if(!O)continue;const W=VV.OF[k];h+=row(W.ic,nm(W),O.r?(ofReady(k)?t('ofReady',{x:nm(VV.PR[O.r])}):t('ofBusy',{x:nm(VV.PR[O.r]),t:fmtT(O.e-now())})):t('ofIdle'),'of:'+k,t('btGo'),ofReady(k))}
+  const np=Object.values(st.pd).reduce((a,n)=>a+n,0);if(np||Object.keys(st.of).length)h+=row('🧺',t('pdT'),t('have',{n:np}),'prod',t('btGo'));
+  if(st.pjd.includes('restaurante'))h+=row('🍽️',t('rsT'),t('rsLeft',{n:rsLeft()}),'rs',t('btGo'));
+  h+=row('🎪',t('feT'),feNow()?t('feToday'):t('feSoon'),'fe',t('btGo'),feClaim());
+  h+=`<div class="intro">🌼 ${esc(t('pol'))}: ${HSP.map(k=>(st.pl[k]|0)?nm(SP[k])+' '+(st.pl[k]|0):'').filter(Boolean).join(' · ')||0} · 🟤 ${esc(t('prp'))}: ${Math.floor(st.prp)}</div>`;
+  openSheet('vila',h+closeBtn())}
+function vilaGo(k){if(k==='gift')openGift();else if(k==='bento'){if(BT.g)camGoal={t:BT.g.position.clone().setY(.6),z:Math.max(cam.zoom,1.2)};openBento()}else if(k==='pj')openProj();else if(k==='mu')openMu();else if(k==='prod')openProd();else if(k==='rs')openRest2();else if(k==='fe')openFeira();else if(k.startsWith('of:'))openOfic(k.slice(3))}
+function vilaOpen(v){if(v==='quadro')openProj();else if(v==='museu')openMu();else if(VV.OF[v])openOfic(v);else if(v==='restaurante')openRest2();else if(v==='coreto'){if(st.res.tonico)resTap('tonico');else{sfx.chime();toast(nm(DC.coreto))}}}
+const vDotOn=()=>lvlOf(st.xp).L>=VILAL&&(giftDue()||(btHere()&&st.bt.met!==todayN())||pjReady()||Object.keys(st.mu.s).some(k=>!st.mu.r[k])||Object.keys(st.of).some(ofReady)||feClaim());
+// ações das telas da Vila (chamado no começo do sheetClick)
+function vilaAct(a,k,i){if(a==='vgo')vilaGo(k);else if(a==='vgift')takeGift();else if(a==='vnt')ntToggle(k);else if(a==='vlim'){st.par.lim=+k;save();openPar()}else if(a==='vpar'){sfx.pop();openGate('pais')}
+  else if(a==='vrest'){openGate('rest')}else if(a==='vbt')btBuy(k);else if(a==='vmut'){muTab=k;muShow=null;sfx.pop();openMu()}else if(a==='vmur'){muReg(k);openMu()}else if(a==='vpj')pjGive(k);
+  else if(a==='vofm'){const[w,r]=k.split('|');ofStart(w,r)}else if(a==='vps')pdSell(k);else if(a==='vrs')rsSell();else if(a==='vfe')feGet(i);else if(a==='vsplit')splitHive(+k);else return false;return true}
+// toques no mundo: Seu Bento, moradores, bichinhos (registra no museu com um toque)
+function vilaTap(u,h){if(u.kind==='bento'){sfx.giggle();openBento();return true}if(u.kind==='res'){resTap(u.k);return true}
+  if(u.kind==='amb'){let k=u.k;if(u.bf&&h&&h.instanceId!=null){const b=BF.s[h.instanceId>>1];k=b&&b.on?'b:'+b.sp:null}if(k){sfx.giggle();muTapReg(k)}return !!k}return false}
+// relógio da Vila: uma vez por segundo
+let vAcc=0,vShown=0,vScan=0;
+function vilaTick(dt,time){limTick(dt);vAcc+=dt;resTick(time);if(BT.el){const sh=started&&!sheetKind&&!ARR.on&&BT.g;BT.el.style.display=sh?'':'none';if(sh)placeC(BT.el,tmp.copy(BT.g.position).setY(2.6),40,40)}
+  if(vAcc<1)return;vAcc=0;const L=lvlOf(st.xp).L;
+  $('#bVila').style.display=L>=VILAL?'':'none';$('#vilaDot').classList.toggle('on',vDotOn());
+  if(L>=VILAL&&!st.vl&&started){st.vl=1;vilaPlace('quadro');vilaPlace('museu');toast(t('vilaOpen'));save()}
+  const bh=btHere();if(bh&&!BT.g){btSpawn();if(started&&st.bt.ann!==todayN()&&st.bt.met!==todayN()){st.bt.ann=todayN();toast(t('btArr'));save()}}else if(!bh&&BT.g)btOff();
+  if((vScan+=1)>=2){vScan=0;muScan()}
+  for(const k in st.of)if(ofReady(k)&&!st.of[k].an){st.of[k].an=1;if(started)toast(VV.PR[st.of[k].r].ic+' '+t('ofReady',{x:nm(VV.PR[st.of[k].r])}))}
+  if(feNow())feState();
+  if(started&&!sheetKind&&!ARR.on&&giftDue()&&time>4&&time-vShown>60){vShown=time;openGift()}}
+tool('#bVila',openVila);
 let tick=0,time=0,ptick=0;const clock=new THREE.Clock();
 let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){const tn=performance.now();if(tn-lastFrm<31)return;lastFrm=tn}if(document.hidden===true)return;const dt=Math.min(.05,clock.getDelta());time+=dt;
   if(!started)theta+=dt*.06;
@@ -1532,7 +1732,7 @@ let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){
   for(const q of parts)if(q.life>0){q.life-=dt;q.v.y-=q.gr*dt;q.m.position.addScaledVector(q.v,dt);if(q.life<=0)q.m.visible=false}
   for(const c of clouds){c.userData.a+=dt*.012;c.position.x=-2+Math.cos(c.userData.a)*c.userData.r;c.position.z=-2+Math.sin(c.userData.a)*c.userData.r}
   plantRT.forEach((r,i)=>{if(r)r.g.rotation.z=Math.sin(time*1.5+i)*.04});
-  if(started)custTick(dt);dpAnim(time);ambTick(dt,time);beauT-=dt;if(beauT<=0){beauT=1.5;beauCalc()}beauUI(started&&!sheetKind);
+  if(started)custTick(dt);dpAnim(time);ambTick(dt,time);vilaTick(dt,time);beauT-=dt;if(beauT<=0){beauT=1.5;beauCalc()}beauUI(started&&!sheetKind);
   const show=started&&!sheetKind&&!ARR.on;occ=[];
   st.hives.forEach((h,i)=>{const o=hiveRT[i],cap=capOf(h),full=!HT[h.type].pol&&h.honey>=cap;o.b.rotation.z=full?Math.sin(time*6)*.02:0;o.drips.forEach(d=>d.visible=full);
     const s=HT[h.type].pol?'p':full?'f':'b'+h.honey;if(o.st!==s){o.st=s;o.el.innerHTML=s==='p'?`<div class="badge" style="background:#ff8fb1">🌸 ${esc(t('polB'))}</div>`:full?`<div class="badge">${esc(t('full'))}</div>`:`<div class="hm"><i style="width:${h.honey/cap*100}%"></i></div>`}

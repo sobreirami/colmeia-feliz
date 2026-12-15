@@ -46,3 +46,37 @@ window.NativeSave = {
   set: (key, value) => Preferences.set({ key, value }).catch(() => {}),
   del: (key) => Preferences.remove({ key }).catch(() => {}),
 };
+
+// Avisos (notificações locais): começam desligados e só os pais ligam, na área protegida pela continha.
+// O jogo agenda ao sair (visibilitychange/pagehide) e apaga tudo ao voltar. Alarmes não exatos:
+// nunca abre a tela "Alarmes e lembretes" e não precisa de SCHEDULE_EXACT_ALARM (removida no manifest).
+import { LocalNotifications } from '@capacitor/local-notifications';
+const CH = 'colmeia';
+let chan = null;
+const channel = () => chan || (chan = LocalNotifications.createChannel({
+  id: CH, name: 'Colmeia Feliz', description: 'Avisos que os pais ligaram na área dos pais', importance: 3, visibility: 1,
+}).catch(() => {}));
+async function perm() {
+  try {
+    let p = await LocalNotifications.checkPermissions();
+    if (p.display !== 'granted') p = await LocalNotifications.requestPermissions();
+    return p.display === 'granted';
+  } catch (e) { return false; }
+}
+let queue = Promise.resolve();
+function set(list) {
+  queue = queue.then(async () => {
+    const p = await LocalNotifications.getPending();
+    if (p.notifications.length) await LocalNotifications.cancel({ notifications: p.notifications.map(n => ({ id: n.id })) });
+    const now = Date.now(), L = (list || []).filter(n => n.at > now + 5000);
+    if (!L.length) return;
+    if ((await LocalNotifications.checkPermissions()).display !== 'granted') return;
+    await channel();
+    await LocalNotifications.schedule({ notifications: L.map(n => ({
+      id: n.id, title: n.title, body: n.body, channelId: CH, isExactNotification: false,
+      schedule: { at: new Date(n.at), allowWhileIdle: true },
+    })) });
+  }).catch(() => {});
+  return queue;
+}
+window.NativeNotif = { perm, set };

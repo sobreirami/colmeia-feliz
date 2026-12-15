@@ -407,6 +407,66 @@
       f: P => { const Q = quad(P, { ry: PI / 2, s: 1.35, c: WHT, sp: BLK, n: 0xffb3c8, e: 'cai', horn: CRM, leg: .38 }); Q.s(0xffb3c8, 0, .43, -.05, .12, .08, .1); Q.s(GOLD, 0, .56, .54, .05) }
     }
   };
+  // ---- prédios da Vila (fase 3): aparecem quando um projeto termina; não são vendidos na loja ----
+  const sign = (P, c, y, z, w) => { P.b(W3, 0, y, z, (w || .9) + .08, .36, .05); P.b(c, 0, y, z + .03, w || .9, .28, .02) };
+  const awning = (P, w, y, z, c1, c2) => { const n = Math.round(w / .22); for (let i = 0; i < n; i++) { const a = P.b(i % 2 ? c1 : c2, -w / 2 + (i + .5) * w / n, y, z, w / n, .05, .5); a.rotation.x = .45 } };
+  Object.assign(C.D, {
+    quadro: {
+      c: 'vila', vila: 'quadro', n: ['Quadro de projetos', 'Project board', 'Tablero de proyectos'], p: 0, lv: 0, b: 1, fp: [1.6, .7],
+      f: P => { for (const x of [-.65, .65]) P.c(W2, x, .8, 0, .07, 1.6); P.b(W1, 0, 1.15, 0, 1.4, .9, .08); P.b(0xc9a16b, 0, 1.15, .05, 1.28, .78, .02); const r = P.k(RED, 0, 1.78, 0, .95, .3, 4); r.rotation.y = PI / 4; r.scale.z = .3;
+        [[-.4, 1.3, YEL], [0, 1.32, PNK], [.4, 1.28, BLU], [-.25, .95, LGR], [.25, .95, WHT]].forEach(([x, y, c]) => { P.b(c, x, y, .07, .3, .26, .01); P.s(RED, x, y + .1, .08, .025) }) }
+    },
+    museu: {
+      c: 'vila', vila: 'museu', n: ['Museu das Abelhas', 'Bee Museum', 'Museo de las Abejas'], p: 0, lv: 0, b: 4, fp: [3.2, 2.6],
+      f: P => { P.b(STN, 0, .1, 0, 3.1, .2, 2.5); P.b(0xd8d2c8, 0, .25, .1, 2.9, .1, 2.2); P.b(CRM, 0, 1.05, -.3, 2.6, 1.6, 1.4); for (const x of [-1.1, -.37, .37, 1.1]) P.c(WHT, x, 1.05, .7, .13, 1.6, .13, 10);
+        P.b(0xd8d2c8, 0, 1.92, .1, 2.9, .14, 2.2); const r = P.k(0xe8e2d6, 0, 2.35, .1, 1.9, .7, 4); r.rotation.y = PI / 4; r.scale.z = .62; P.b(W3, 0, .75, .41, .6, 1, .04);
+        const b = P.n(0, 2.25, .98, 0, .5); b.s(YEL, 0, 0, 0, .35, .3, .42); for (const z of [-.12, .12]) b.s(BLK, 0, 0, z, .36, .31, .07); b.s(WHT, .2, .2, 0, .2, .08, .12); b.s(WHT, -.2, .2, 0, .2, .08, .12) }
+    },
+    velaria: {
+      c: 'vila', vila: 'velaria', n: ['Velaria', 'Candle shop', 'Velería'], p: 0, lv: 0, b: 3, fp: [2.4, 2.2],
+      f: P => { house(P, 0xfff1d6, 0x8a6aa8, 1.9, 1.5, 1.7); P.b(W3, -.4, .55, .86, .5, 1.05, .04); P.b(BLU, .45, 1, .86, .42, .4, .03); sign(P, CRM, 1.72, .9, .8); P.c(WHT, -.1, 1.72, .95, .07, .22); P.l(0xffc96b, -.1, 1.88, .95, .05, .08, .05); P.c(0xffd23f, .15, 1.7, .95, .06, .18); P.l(0xffc96b, .15, 1.84, .95, .04, .07, .04) }
+    },
+    padaria: {
+      c: 'vila', vila: 'padaria', n: ['Padaria', 'Bakery', 'Panadería'], p: 0, lv: 0, b: 3, fp: [2.4, 2.2],
+      f: P => { house(P, 0xffe0b0, 0xd9774a, 1.9, 1.5, 1.7); P.b(W3, -.4, .55, .86, .5, 1.05, .04); P.b(BLU, .45, 1, .86, .42, .4, .03); P.b(STN, .55, 2.2, -.3, .3, .8, .3); awning(P, 1.9, 1.38, .98, WHT, RED); sign(P, CRM, 1.72, .9, .8); P.s(0xd9a05b, 0, 1.73, .95, .2, .09, .07) }
+    },
+    casacha: {
+      c: 'vila', vila: 'casacha', n: ['Casa de Chá', 'Tea house', 'Casa de Té'], p: 0, lv: 0, b: 3, fp: [2.4, 2.4],
+      f: P => { P.c(0xe8f7e0, 0, .75, 0, .95, 1.5, .95, 12); P.k(0x58b84c, 0, 1.85, 0, 1.25, .8, 12); P.b(W3, 0, .55, .93, .5, 1.05, .05); P.b(BLU, -.6, 1, .72, .34, .34, .03).rotation.y = -.6; P.b(BLU, .6, 1, .72, .34, .34, .03).rotation.y = .6;
+        const t = P.n(0, 2.4, 0, 0, .8); t.s(WHT, 0, 0, 0, .25, .2, .25); t.c(WHT, .25, .05, 0, .03, .2).rotation.z = -.8; t.s(WHT, 0, .2, 0, .06) }
+    },
+    doceria: {
+      c: 'vila', vila: 'doceria', n: ['Doceria', 'Candy shop', 'Dulcería'], p: 0, lv: 0, b: 3, fp: [2.4, 2.2],
+      f: P => { house(P, 0xffd6e5, 0xff8fb1, 1.9, 1.5, 1.7); P.b(W3, -.4, .55, .86, .5, 1.05, .04); P.b(BLU, .45, 1, .86, .42, .4, .03); awning(P, 1.9, 1.38, .98, WHT, PNK); const L = P.n(.95, 0, .9); L.c(WHT, 0, .55, 0, .03, 1.1); L.t(PNK, 0, 1.2, 0, .16, .07, PI * 2); L.s(YEL, 0, 1.2, 0, .1, .1, .04) }
+    },
+    restaurante: {
+      c: 'vila', vila: 'restaurante', n: ['Restaurante da Vila', 'Village restaurant', 'Restaurante del Pueblo'], p: 0, lv: 0, b: 4, fp: [3, 2.6],
+      f: P => { house(P, 0xfff3dc, 0x3d8a4a, 2.4, 1.6, 1.8); P.b(W3, 0, .55, .91, .6, 1.05, .04); for (const x of [-.8, .8]) P.b(BLU, x, 1, .91, .45, .4, .03); awning(P, 2.4, 1.45, 1.05, WHT, 0x3d8a4a); sign(P, CRM, 1.85, .95, 1.1);
+        P.c(WHT, 0, 1.85, 1, .12, .02).rotation.x = PI / 2; for (const x of [-.9, .9]) { P.c(W1, x, .35, 1.45, .28, .05); P.c(W2, x, .18, 1.45, .04, .35) } }
+    },
+    coreto: {
+      c: 'vila', vila: 'coreto', n: ['Coreto da Praça', 'Bandstand', 'Quiosco de música'], p: 0, lv: 0, b: 6, fp: [3, 3], seat: [[0, 1.2, 0]],
+      f: P => { P.c(STN, 0, .2, 0, 1.4, .4, 1.4, 8); P.c(CRM, 0, .42, 0, 1.3, .05, 1.3, 8); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2 + PI / 8; P.c(WHT, Math.cos(a) * 1.15, 1.25, Math.sin(a) * 1.15, .06, 1.6) } P.k(RED, 0, 2.4, 0, 1.55, .9, 8); P.s(YEL, 0, 2.9, 0, .12);
+        const G = P.g('bob', 0, 2.2, 0, 2); G.s(BLK, 0, 0, 0, .06); G.c(BLK, .05, .12, 0, .012, .24) }
+    },
+    // ---- prêmios do Museu das Abelhas: um por sala completa ----
+    vitrineFavo: {
+      c: 'abelhas', mus: 'abelhas', n: ['Vitrine do favo dourado', 'Golden honeycomb case', 'Vitrina del panal dorado'], p: 0, lv: 0, b: 6, fp: [1.4, 1.2],
+      f: P => { P.b(W3, 0, .35, 0, 1.2, .7, 1); P.b(W1, 0, .72, 0, 1.25, .05, 1.05); for (let i = 0; i < 7; i++) { const a = i / 6 * PI * 2, r = i ? .22 : 0, h = P.c(GOLD, Math.cos(a) * r, 1.05, Math.sin(a) * r * .2, .12, .08, .12, 6); h.rotation.x = PI / 2 } P.b(GLASS, 0, 1.1, 0, 1.1, .7, .9) }
+    },
+    arcoFlores: {
+      c: 'jardim', mus: 'flores', n: ['Arco de flores do museu', 'Museum flower arch', 'Arco de flores del museo'], p: 0, lv: 0, b: 6, fp: [2.4, .8],
+      f: P => { for (const x of [-1, 1]) P.c(W1, x, .9, 0, .07, 1.8); P.t(LEAF, 0, 1.8, 0, 1, .09, PI); for (let i = 0; i <= 12; i++) { const a = i / 12 * PI; P.s([PNK, YEL, PUR, WHT, ORG][i % 5], Math.cos(a), 1.8 + Math.sin(a), 0, .13) } flowers(P, -1, .25, 5, .3, [PNK, YEL]); flowers(P, 1, .25, 5, .3, [PUR, WHT]) }
+    },
+    pomarMini: {
+      c: 'jardim', mus: 'arvores', n: ['Árvore dourada do museu', 'Museum golden tree', 'Árbol dorado del museo'], p: 0, lv: 0, b: 6, fp: [1.6, 1.6],
+      f: P => { P.c(TER, 0, .25, 0, .5, .5, .4, 12); P.c(W2, 0, 1, 0, .1, 1.5); P.s(GRN, 0, 1.9, 0, .7, .6, .7); P.s(LEAF, .3, 2.2, .1, .45); P.s(LEAF, -.3, 2.15, -.1, .45); for (const [x, y, z] of [[.4, 1.8, .45], [-.45, 1.9, .35], [.1, 2.4, .4], [-.2, 1.6, -.5], [.5, 2.1, -.3]]) P.s(GOLD, x, y, z, .1) }
+    },
+    ninhoGrande: {
+      c: 'bichos', mus: 'bichos', n: ['Torre dos passarinhos', 'Bird and butterfly tower', 'Torre de pájaros'], p: 0, lv: 0, b: 6, fp: [1.4, 1.4], fx: 'bird',
+      f: P => { P.c(W2, 0, 1.1, 0, .1, 2.2); for (const [y, c, s] of [[.9, YEL, .9], [1.6, BLU, .8], [2.3, RED, .7]]) { const n = P.n(0, y, 0, y, s); house(n, c, W3, .6, .5, .5); n.c(BLK, 0, .25, .26, .07, .02).rotation.x = PI / 2 } const G = P.g('float', .5, 1.4, .3, 1.5); G.s(ORG, -.07, 0, 0, .09, .01, .07); G.s(ORG, .07, 0, 0, .09, .01, .07) }
+    }
+  });
   // textos da loja de enfeites e da beleza
   Object.assign(C.T, {
     dcIntro: ['Compre quantos quiser e coloque em qualquer ilha. Enfeites deixam a ilha mais bonita, e ilha bonita atrai mais visitantes e clientes.', 'Buy as many as you like and place them on any island. Decorations make an island prettier, and pretty islands bring more visitors and customers.', 'Compra todos los que quieras y ponlos en cualquier isla. Los adornos embellecen la isla, y una isla bonita atrae más visitantes y clientes.'],
