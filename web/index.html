@@ -109,6 +109,7 @@ body.arr .arrbar{display:flex}body.arr .seeds,body.arr #track{display:none}#bArr
 #ad.on{display:flex}#ad .tv{width:120px;height:90px;border-radius:18px;background:#ffd45c;display:grid;place-items:center;font-size:40px;color:#4a2c12}
 #ad b{font-size:44px}
 .fast{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}.fast input{width:22px;height:22px}
+.tst{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}.tst select{font:inherit;font-size:16px;min-height:40px;border-radius:10px;border:2px solid var(--edge);background:#fff8e6;padding:0 8px}
 .row .pb{height:8px;background:#f1e2bd;border-radius:5px;overflow:hidden;margin-top:4px}
 .row .pb i{display:block;height:100%;background:#f0a020}
 .row>svg{width:40px;height:40px;flex:none}.row>.dth{width:56px;height:56px;flex:none;margin:-4px 0}.arrbar .btn.alt{min-height:40px;padding:0 12px}
@@ -190,6 +191,7 @@ body.arr .arrbar{display:flex}body.arr .seeds,body.arr #track{display:none}#bArr
     <button id="play" data-t="play"></button>
     <div class="langs" id="langs"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
     <label class="fast"><input type="checkbox" id="fast"> <span data-t="fastLbl"></span></label>
+    <label class="tst"><span data-t="tstLbl"></span> <select id="tstL"><option value="">–</option><option>30</option><option>45</option><option>60</option><option>75</option><option>90</option><option>105</option><option>120</option></select></label>
     <div class="note" data-t="saved"></div>
     <button id="rst" data-t="reset"></button>
   </div>
@@ -294,7 +296,7 @@ const T={
  b_fruit:['Frutas maduras','Ripe fruit','Fruta madura'],b_fruitT:['Todas as árvores ficam com frutas','All trees get fruit','Todos los árboles tienen fruta'],
  b_turbo:['Abelhas turbo','Turbo bees','Abejas turbo'],b_turboT:['Abelhas voam 2x mais rápido por 2 minutos','Bees fly 2x faster for 2 minutes','Las abejas vuelan 2x más rápido por 2 minutos'],
  dbl:['Dobrar com vídeo','Double with video','Duplicar con video'],away:['Enquanto você estava fora','While you were away','Mientras no estabas'],
- fastLbl:['Tempos rápidos (modo de teste)','Fast timers (test mode)','Tiempos rápidos (modo de prueba)'],
+ fastLbl:['Tempos rápidos (modo de teste)','Fast timers (test mode)','Tiempos rápidos (modo de prueba)'],tstLbl:['Teste: pular para o nível','Test: jump to level','Prueba: saltar al nivel'],
  lvlN:['Nível {n}','Level {n}','Nivel {n}'],expIntro:['Para ter mais canteiros, árvores e colmeias, compre expansões e ilhas. Também dá para tocar nos ícones no mapa.','To get more beds, trees and hives, buy expansions and islands. You can also tap the icons on the map.','Para tener más canteros, árboles y colmenas, compra ampliaciones e islas. También puedes tocar los íconos en el mapa.'],
  d_apiario:['6 espaços para colmeias','6 hive spaces','6 espacios para colmenas'],d_jardim:['6 canteiros e 3 árvores','6 beds and 3 trees','6 canteros y 3 árboles'],d_prado:['9 canteiros','9 flower beds','9 canteros'],
  d_meliponario:['4 espaços para colmeias de abelhas nativas','4 hive spaces for native bees','4 espacios para colmenas de abejas nativas'],d_frutas:['5 espaços para árvores','5 tree spots','5 espacios para árboles'],
@@ -1471,6 +1473,8 @@ function applyLang(){document.documentElement.lang=st.lang==='pt'?'pt-BR':st.lan
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-tl]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.tl)));
   document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));seedsUI();landsUI();misUI();$('#rst').dataset.arm='';for(const o of hiveRT)if(o)o.st=''}
 $('#fast').checked=st.fast!==false;$('#fast').addEventListener('change',e=>{st.fast=e.target.checked;save();syncPlants()});
+// só no protótipo (o build esconde): pula para um nível para testar os mundos, com moedas para comprar ilhas e caixas
+$('#tstL').addEventListener('change',e=>{const L=+e.target.value;e.target.value='';if(!L)return;let x=0;for(let k=1;k<L;k++)x+=need(k);if(st.xp<x){st.xp=x;st.coins+=30000}save();ui();ac();sfx.fanfare()});
 $('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();st.lang=b.dataset.l;sfx.pop();save();applyLang()});
 $('#play').addEventListener('click',()=>{if(fair){const f=fair;fair=null;setTimeout(()=>{showFair(f);ui()},900);if(offAdd>0){const n=offAdd;setTimeout(()=>toast(t('offline',{n})),3500);offAdd=0}}else if(offAdd>0){const n=offAdd;setTimeout(()=>showAway(n),900);offAdd=0}ac();startBuzz();sfx.fanfare();started=true;$('#start').classList.add('hidden');setTimeout(()=>{const e=todayEv();if(e)toast(e.ic+' '+t('evToday',{x:nm(e),b:Math.round(e.b*100)}))},2500);$('#game').classList.remove('hidden');camGoal={t:new V3(0,.6,.4),z:1}});
 $('#bHome').addEventListener('click',()=>{if(ARR.on)arrSet(false);closeSheet();started=false;$('#game').classList.add('hidden');$('#start').classList.remove('hidden')});

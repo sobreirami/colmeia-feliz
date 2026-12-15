@@ -10,6 +10,7 @@ const swaps = [
   ['<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', '<script src="lib/three.min.js"></script>'],
   ['const tsv=()=>st.fast===false?6:1;', 'const tsv=()=>6;'],
   ['<label class="fast">', '<label class="fast" style="display:none">'],
+  ['<label class="tst">', '<label class="tst" style="display:none">'],
 ];
 for (const [a, b] of swaps) {
   if (!html.includes(a)) throw new Error('Trecho não encontrado: ' + a);
