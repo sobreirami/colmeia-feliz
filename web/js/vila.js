@@ -179,7 +179,7 @@
     btHi: ['Olá! Sou o Seu Bento, botânico. Ando pelas vilas com sementes de plantas que as abelhas adoram.', 'Hello! I am Mr. Bento, a botanist. I travel with seeds of plants bees love.', '¡Hola! Soy Don Bento, botánico. Viajo con semillas de plantas que les encantan a las abejas.'],
     btBye: ['Volto daqui a uns dias. Se você não estiver, eu espero!', 'I will be back in a few days. If you are not here, I will wait!', 'Vuelvo en unos días. ¡Si no estás, te espero!'],
     btSeed: ['Sementes de {x} ×{n}', '{x} seeds ×{n}', 'Semillas de {x} ×{n}'],
-    btUru: ['As abelhas grandes adoram urucum. Só eu tenho essa semente!', 'Big bees love annatto. Only I have this seed!', '¡A las abejas grandes les encanta el achiote. Solo yo tengo esta semilla!'],
+    btUru: ['As abelhas grandes adoram urucum. Comigo sai mais barato que na Loja!', 'Big bees love annatto. It costs less with me than in the Shop!', '¡A las abejas grandes les encanta el achiote. Conmigo sale más barato que en la Tienda!'],
     btHere: ['🎒 Seu Bento está na Vila hoje', '🎒 Mr. Bento is in the village today', '🎒 Don Bento está en el pueblo hoy'],
     btGo: ['Ver', 'See', 'Ver'],
     btArr: ['Seu Bento chegou com sementes! 🎒', 'Mr. Bento arrived with seeds! 🎒', '¡Llegó Don Bento con semillas! 🎒'],
