@@ -1,0 +1,51 @@
+// Colmeia Feliz 2.0: dados dos mundos, enfeites, museu e textos novos (PT / EN / ES).
+// Só dados: o jogo (index.html) lê window.CF2. Cores em hexadecimal, ângulos em graus, distâncias em metros.
+window.CF2 = {
+  // Mundos. Todos usam os mesmos ids de ilha; muda o nome, a posição, a cor e o que vive em cada um.
+  // a: ângulo em volta da ilha principal; d: distância do centro; D: distância das ilhas de fora (passam pela ilha "from").
+  W: {
+    sitio: {
+      n: ['Sítio', 'Farm', 'Granja'], lvl: 1, R: 14,
+      pal: { g: 0x8fd16a, r1: 0x82c75d, r2: 0x9bdc72, s: 0xb9824f, k: 0x9a6a3f, rock: 0xa9a39a, lf1: 0x58b84c, lf2: 0x6fcf5f, bu: 0x4fa845, trunk: 0x8a5a33, path: 0xd9bf8a, water: 0x6cc6ff, dots: [0xff8fb1, 0xffd23f, 0xffffff, 0xb58ae6] },
+      lands: {
+        apiario: { n: ['Ilha do Apiário', 'Apiary Island', 'Isla del Colmenar'], a: -10, d: 32, r: 12, p: 120, j: 0 },
+        jardim: { n: ['Ilha das Flores', 'Flower Island', 'Isla de las Flores'], a: 247, d: 32, r: 12, p: 250, j: 4 },
+        prado: { n: ['Ilha do Prado', 'Meadow Island', 'Isla de la Pradera'], a: 195.6, d: 32, r: 12, p: 400, j: 6, lvl: 6 },
+        meliponario: { n: ['Ilha das Nativas', 'Native Bee Island', 'Isla de las Nativas'], a: 92.8, d: 32, r: 12, p: 600, j: 8, lvl: 9 },
+        frutas: { n: ['Ilha das Frutas', 'Fruit Island', 'Isla de las Frutas'], a: 298.4, d: 32, r: 12, p: 800, j: 10, lvl: 12 },
+        praca: { n: ['Ilha da Praça', 'Plaza Island', 'Isla de la Plaza'], a: 144.2, d: 32, r: 12, p: 300, j: 6, lvl: 8 },
+        mata: { n: ['Ilha da Mata', 'Forest Island', 'Isla del Bosque'], a: 41.4, d: 32, r: 12, p: 1500, j: 15, lvl: 21, lots: 1 },
+        arco: { n: ['Ilha Arco-íris', 'Rainbow Island', 'Isla Arcoíris'], a: 247, D: 60, r: 13, p: 15000, j: 30, lvl: 30, from: 'jardim' },
+        real: { n: ['Ilha Real', 'Royal Island', 'Isla Real'], a: -10, D: 60, r: 13, p: 20000, j: 30, lvl: 30, from: 'apiario' },
+        castelo: { n: ['Ilha do Castelo', 'Castle Island', 'Isla del Castillo'], a: 144.2, D: 60, r: 13, p: 25000, j: 30, lvl: 30, from: 'praca' }
+      },
+      // pontes extras entre ilhas vizinhas (fecham caminhos em círculo)
+      loops: [['apiario', 'mata'], ['mata', 'meliponario'], ['meliponario', 'praca'], ['praca', 'prado'], ['prado', 'jardim'], ['jardim', 'frutas'], ['frutas', 'apiario']]
+    }
+  },
+  // estilos de ponte: preço em moedas para construir ou trocar
+  BR: {
+    madeira: { n: ['Ponte de madeira', 'Wooden bridge', 'Puente de madera'], p: 150 },
+    corda: { n: ['Ponte de corda', 'Rope bridge', 'Puente colgante'], p: 250 },
+    pedra: { n: ['Ponte de pedra', 'Stone bridge', 'Puente de piedra'], p: 400 }
+  },
+  T: {
+    arr: ['Arrumar', 'Arrange', 'Ordenar'],
+    arrTip: ['Arraste canteiros, árvores e caixas para qualquer espaço livre das suas ilhas.', 'Drag flower beds, trees and hives to any free spot on your islands.', 'Arrastra canteros, árboles y colmenas a cualquier espacio libre de tus islas.'],
+    arrNo: ['Aqui não cabe', 'It does not fit here', 'Aquí no cabe'],
+    arrOk: ['Mudou de lugar!', 'Moved!', '¡Cambió de lugar!'],
+    arrHold: ['Arraste para mudar de lugar', 'Drag to move it', 'Arrastra para moverlo'],
+    tbridges: ['Pontes', 'Bridges', 'Puentes'],
+    brIntro: ['Ligue ilhas vizinhas com pontes. Os ajudantes e os visitantes cortam caminho por elas.', 'Link neighboring islands with bridges. Helpers and visitors take the shortcut.', 'Une islas vecinas con puentes. Los ayudantes y visitantes toman el atajo.'],
+    brOf: ['{a} e {b}', '{a} and {b}', '{a} y {b}'],
+    brBuild: ['Construir', 'Build', 'Construir'],
+    brNow: ['Estilo atual', 'Current style', 'Estilo actual'],
+    brChange: ['Trocar', 'Change', 'Cambiar'],
+    brDone: ['Ponte pronta!', 'Bridge built!', '¡Puente listo!'],
+    brNeed: ['Compre as duas ilhas primeiro', 'Buy both islands first', 'Compra las dos islas primero'],
+    brNone: ['Compre ilhas vizinhas para ligar com pontes.', 'Buy neighboring islands to link them with bridges.', 'Compra islas vecinas para unirlas con puentes.'],
+    landJars: ['e {n} potes de mel para a ponte', 'and {n} honey jars for the bridge', 'y {n} frascos de miel para el puente'],
+    needJarsN: ['Faltam {n} potes de mel', '{n} more honey jars needed', 'Faltan {n} frascos de miel'],
+    mainIsl: ['Ilha principal', 'Main island', 'Isla principal']
+  }
+};
