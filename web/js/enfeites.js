@@ -468,6 +468,183 @@
     }
   });
   // textos da loja de enfeites e da beleza
+  // ---------------- Do mundo: os biomas (fase 4). Bichos, uma peça típica e o prêmio da sala do museu ----------------
+  const GLD = 0xff9a1f, GLD2 = 0xffb340, RIO = { c: 0x4f8f86, o: { roughness: .15 } }, BAIA = { c: 0x5a9fb4, o: { roughness: .15 } };
+  // palmeira de folhas compridas (açaí, juçara) e de leque (buriti, carandá)
+  const palm = (P, x, z, h, fc, n) => { n = n || 7; P.ct(0x8a6a4a, x, h / 2, z, .06, .1, h, 8); for (let i = 0; i < n; i++) { const q = P.n(x, h, z, i / n * PI * 2); const f = q.s(fc || 0x3f9a3a, .42, -.1, 0, .48, .05, .12); f.rotation.z = -.4 } P.s(0x6b8e3a, x, h, z, .1) };
+  const fan = (P, x, z, h) => { P.ct(0x7a6a5a, x, h / 2, z, .08, .12, h, 8); for (let i = 0; i < 9; i++) { const q = P.n(x, h + .05, z, i / 9 * PI * 2); const f = q.b(0x5aa04a, .38, .12, 0, .7, .03, .16); f.rotation.z = .5 } };
+  // macaquinho sentado (mico-leão, sagui): rabo comprido, juba ou tufos brancos
+  const monkey = (P, o) => {
+    const Q = P.g('bob', o.x || 0, o.y || 0, o.z || 0, o.sp || 1.2, o.ph); Q.o.rotation.y = o.ry || 0; Q.o.scale.setScalar(o.s || 1);
+    Q.s(o.c, 0, .26, 0, .17, .22, .15); Q.s(o.m || o.c, 0, .55, .04, .19, .17, .18); Q.s(o.f, 0, .53, .17, .085, .09, .05); eyes(Q, .57, .21, .035, .018);
+    for (const s of [-1, 1]) { Q.ln(o.c, s * .12, .34, .06, s * .16, .12, .16, .035); Q.s(o.c, s * .09, .06, .08, .06, .05, .09) }
+    if (o.tuft) for (const s of [-1, 1]) Q.s(WHT, s * .17, .58, .02, .05, .07, .04);
+    for (let i = 0; i < 6; i++) { const a = i / 6, b = (i + 1) / 6; Q.ln(o.rg && i % 2 ? o.rg : o.c, 0, .14 - a * .35, -.12 - Math.sin(a * 1.4) * .3, 0, .14 - b * .35, -.12 - Math.sin(b * 1.4) * .3, .03) }
+    return Q
+  };
+  const stork = (Q, nc, y) => { Q.c(nc, 0, y + .08, .13, .07, .25, .07); Q.t(0xe3262f, 0, y, .12, .075, .03, PI * 2, PI / 2) };
+  Object.assign(C.D, {
+    // Mata Atlântica
+    mico: {
+      c: 'mundo', w: 'mata', n: ['Mico-leão-dourado', 'Golden lion tamarin', 'Tití león dorado'], p: 300, lv: 30, b: 3, fp: [1.2, 1.2],
+      f: P => { P.c(W2, 0, .2, 0, .3, .4, .3, 10); P.c(0xa8744a, 0, .41, 0, .27, .02, .27, 10); monkey(P, { y: .42, c: GLD, m: GLD2, f: 0x6b3d22, s: 1.1 }) }
+    },
+    tucano: {
+      c: 'mundo', w: 'mata', n: ['Tucano', 'Toucan', 'Tucán'], p: 280, lv: 31, b: 3, fp: [1, 1],
+      f: P => { P.c(W2, 0, .25, 0, .22, .5, .22, 10); const Q = bird(P, { y: .5, s: 1.25, c: BLK, w: BLK, h: BLK, bk: ORG, bl: .1, lg: .06, lc: BLU, an: 'bob', sp: 1.4 }); Q.s(WHT, 0, .36, .2, .11, .1, .06); const k = Q.k(ORG, 0, .44, .5, .08, .4, 10); k.rotation.x = PI / 2; Q.s(BLK, 0, .44, .7, .03) }
+    },
+    sagui: {
+      c: 'mundo', w: 'mata', n: ['Saguis no galho', 'Marmosets on a branch', 'Tities en la rama'], p: 260, lv: 32, b: 3, fp: [1.4, 1],
+      f: P => { P.c(W2, 0, .35, 0, .07, .7, .07, 8); P.c(W2, 0, .7, 0, .05, 1.3, .05, 8).rotation.z = PI / 2; const o = { c: 0x8a7a6a, m: 0x5a4a3a, f: 0xe8d8c0, tuft: 1, rg: 0x3a2a1a }; monkey(P, Object.assign({ x: -.32, y: .72, s: .7 }, o)); monkey(P, Object.assign({ x: .34, y: .72, s: .6, ph: 1.3, ry: .4 }, o)) }
+    },
+    bromelias: {
+      c: 'mundo', w: 'mata', n: ['Bromélias na pedra', 'Bromeliads on a rock', 'Bromelias en la roca'], p: 180, lv: 30, b: 3, fp: [1.4, 1.2],
+      f: P => { P.s(0x8c9a86, 0, .25, 0, .6, .35, .5); P.s(0x7c8a76, .35, .15, .2, .3, .2, .3);
+        [[-.2, .55, .05, 1, RED], [.25, .45, .15, .8, ORG], [.45, .25, .35, .6, PNK]].forEach(([x, y, z, s, c]) => { const Q = P.n(x, y, z, 0, s); for (let i = 0; i < 7; i++) { const q = Q.n(0, 0, 0, i / 7 * PI * 2); const l = q.s(0x3fa04a, .18, .08, 0, .22, .04, .07); l.rotation.z = .6 } Q.k(c, 0, .2, 0, .06, .3, 8) }) }
+    },
+    cachoeira: {
+      c: 'mundo', w: 'mata', mus: 'w_mata', n: ['Cachoeira da Mata', 'Forest waterfall', 'Cascada del bosque'], p: 0, lv: 0, b: 6, fp: [2.4, 2],
+      f: P => { P.c(WATER, 0, .04, .35, .95, .06, .6, 24); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; rock(P, Math.cos(a), .35 + Math.sin(a) * .65, .8, 0x8c9a86) }
+        P.s(0x7d8a78, 0, .6, -.6, .9, .65, .45); P.s(0x8c9a86, -.55, 1.05, -.65, .45, .5, .4); P.s(0x8c9a86, .55, 1.1, -.62, .45, .55, .4); P.s(0x6f7c6a, 0, 1.35, -.7, .5, .35, .35);
+        const G = P.g('flick', 0, .75, -.25, 1); G.b(STREAM, 0, 0, 0, .45, 1.3, .08); G.s(WHT, 0, -.62, .1, .3, .08, .15);
+        bush(P, -.9, -.3, .7, 0x2f8a3a); bush(P, .95, -.2, .6, 0x2f8a3a); flowers(P, .7, .7, 4, .2, [RED, PNK]) }
+    },
+    // Caatinga
+    tatu: {
+      c: 'mundo', w: 'caatinga', n: ['Tatus-bola', 'Three-banded armadillos', 'Tatús bolita'], p: 320, lv: 45, b: 3, fp: [1.4, 1],
+      f: P => { const Q = P.g('bob', -.25, 0, 0, .8); Q.s(0xb8865a, 0, .22, 0, .26, .2, .34); for (let i = -2; i <= 2; i++) Q.t(0x9a6a40, 0, .22, i * .1, .24, .02, PI); Q.s(0xc99a6a, 0, .16, .36, .09, .08, .12);
+        for (const s of [-1, 1]) Q.k(0xc99a6a, s * .05, .26, .34, .03, .08, 4); eyes(Q, .2, .43, .04, .015); for (const sx of [-1, 1]) for (const sz of [-1, 1]) Q.c(0x9a6a40, sx * .12, .04, sz * .18, .035, .08);
+        const t = Q.k(0x9a6a40, 0, .12, -.36, .04, .12, 6); t.rotation.x = -PI / 2;
+        const B = P.g('rockx', .42, 0, .1, 1.2); B.s(0xb8865a, 0, .17, 0, .17); for (let i = 0; i < 3; i++) B.t(0x9a6a40, 0, .17, 0, .172, .015, PI * 2, 0, i * .6 - .6, 0) }
+    },
+    asabranca: {
+      c: 'mundo', w: 'caatinga', n: ['Asa-branca na cerca', 'Picazuro pigeons on a fence', 'Palomas en la cerca'], p: 240, lv: 46, b: 2, fp: [1.4, .6],
+      f: P => { for (const x of [-.6, .6]) P.c(0x8a7d70, x, .45, 0, .06, .9, .06, 8); for (const y of [.4, .75]) P.b(0x8a7d70, 0, y, 0, 1.4, .06, .05);
+        const o = { c: 0x8a8a9a, w: 0xe8e8ee, h: 0x7a7a8a, bk: BLK, bl: .07, lg: .04, lc: 0xc0504a }; bird(P, Object.assign({ x: .25, y: .78, ry: PI / 2, s: .9, an: 'peck', sp: .8 }, o)); bird(P, Object.assign({ x: -.35, y: .78, ry: -PI / 2, s: .8, an: 'bob', sp: 1.1 }, o)) }
+    },
+    calango: {
+      c: 'mundo', w: 'caatinga', n: ['Calango na pedra', 'Lizard on a rock', 'Lagartija en la piedra'], p: 200, lv: 47, b: 2, fp: [1.2, 1],
+      f: P => { P.s(0xc9b8a0, 0, .2, 0, .55, .28, .45); const Q = P.g('breathe', 0, .44, 0, 1.6); Q.o.rotation.y = .5; Q.s(0x7a9a4a, 0, .04, 0, .1, .06, .26); Q.s(0x8aa85a, 0, .06, .27, .07, .05, .09); eyes(Q, .1, .32, .04, .015);
+        Q.ln(0x7a9a4a, 0, .03, -.22, .12, .02, -.55, .03); for (const sx of [-1, 1]) for (const sz of [-1, 1]) Q.ln(0x6a8a3a, sx * .07, .03, sz * .12, sx * .17, -.02, sz * .16, .02); for (let i = 0; i < 4; i++) Q.s(0xd9c27a, 0, .09, -.12 + i * .08, .025) }
+    },
+    mandacaru: {
+      c: 'mundo', w: 'caatinga', n: ['Mandacaru florido', 'Flowering mandacaru cactus', 'Mandacarú en flor'], p: 150, lv: 45, b: 3, fp: [1.2, 1.2],
+      f: P => { const G = 0x4f8f4a; P.c(G, 0, 1, 0, .2, 2, .2, 10); P.s(G, 0, 2, 0, .2, .1, .2); for (const s of [-1, 1]) { P.c(G, s * .3, .9, 0, .07, .3, .07, 8).rotation.z = PI / 2; P.c(G, s * .42, 1.25, 0, .13, .8, .13, 10); P.s(G, s * .42, 1.65, 0, .13, .07, .13) }
+        P.s(WHT, 0, 2.08, 0, .12, .07, .12); P.s(YEL, 0, 2.12, 0, .04); P.s(0xe3262f, .42, 1.72, 0, .06); rock(P, .5, .4, .8, 0xc9b8a0); rock(P, -.45, .35, .6, 0xc9b8a0) }
+    },
+    carranca: {
+      c: 'mundo', w: 'caatinga', mus: 'w_caatinga', n: ['Carranca do São Francisco', 'São Francisco river figurehead', 'Mascarón del São Francisco'], p: 0, lv: 0, b: 6, fp: [1.4, 1.4],
+      f: P => { P.c(W2, 0, .35, 0, .45, .7, .45, 12); P.c(W1, 0, .71, 0, .5, .04, .5, 12); P.c(W2, 0, 1.05, -.05, .14, .7, .14, 8); const H = P.n(0, 1.5, .05);
+        for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; H.s(i % 2 ? 0x2a1a10 : 0x4a2a14, Math.cos(a) * .36, Math.sin(a) * .36, -.08, .16, .16, .12) }
+        H.s(0xd9663a, 0, 0, 0, .34, .36, .3); for (const s of [-1, 1]) { H.s(WHT, s * .13, .1, .26, .08, .07, .04); H.s(BLK, s * .13, .1, .3, .035); H.k(0xd9663a, s * .26, .3, .02, .06, .14, 4).rotation.z = -s * .4 }
+        H.s(0x8a2a1a, 0, -.12, .26, .16, .08, .06); for (let i = -2; i <= 2; i++) H.b(WHT, i * .05, -.07, .3, .03, .04, .02); H.s(0xc9552e, 0, 0, .32, .06, .08, .07) }
+    },
+    // Amazônia
+    boto: {
+      c: 'mundo', w: 'amazonia', n: ['Boto-cor-de-rosa', 'Pink river dolphin', 'Delfín rosado'], p: 420, lv: 60, b: 4, fp: [2, 2],
+      f: P => { P.c(RIO, 0, .04, 0, .9, .06, .9, 24); for (let i = 0; i < 14; i++) { const a = i / 14 * PI * 2; rock(P, Math.cos(a) * .95, Math.sin(a) * .95, .7, 0x7d7a6a) }
+        const G = P.g('float', 0, .1, 0, 1.6); G.o.rotation.y = .6; const b = G.s(0xff9fbf, 0, .12, 0, .16, .15, .42); b.rotation.x = -.35; G.c(0xff9fbf, 0, .26, .45, .04, .3, .04, 8).rotation.x = PI / 2 - .35;
+        G.s(0xffb3cc, 0, .26, .22, .13); eyes(G, .3, .32, .07, .02); G.b(0xf08aa8, 0, .3, -.05, .03, .12, .2); G.s(0xf08aa8, 0, 0, -.42, .14, .03, .07) }
+    },
+    arara: {
+      c: 'mundo', w: 'amazonia', n: ['Arara no poleiro', 'Macaw on a perch', 'Guacamayo en la percha'], p: 380, lv: 61, b: 3, fp: [1, 1],
+      f: P => { P.c(W2, 0, .7, 0, .05, 1.4, .05, 8); P.c(W2, 0, 1.4, 0, .04, .7, .04, 8).rotation.z = PI / 2; P.c(W1, 0, .03, 0, .3, .06, .3, 12);
+        const Q = bird(P, { y: 1.28, s: 1.15, c: 0xe3262f, w: 0x2f6fd6, h: 0xe3262f, bk: 0xf3e2c0, bl: .12, lg: .02, lc: 0x5a5a5a, an: 'bob', sp: .9 }); Q.s(YEL, 0, .26, -.05, .21, .06, .12);
+        const t = Q.b(0xe3262f, 0, .1, -.45, .08, .03, .55); t.rotation.x = .9; Q.s(WHT, 0, .44, .26, .06, .05, .03) }
+    },
+    preguica: {
+      c: 'mundo', w: 'amazonia', n: ['Preguiça no galho', 'Sloth on a branch', 'Perezoso en la rama'], p: 400, lv: 62, b: 3, fp: [1.8, .8],
+      f: P => { for (const x of [-.75, .75]) P.c(W2, x, .8, 0, .07, 1.6, .07, 8); P.c(W2, 0, 1.55, 0, .06, 1.6, .06, 8).rotation.z = PI / 2; bush(P, -.85, 0, .5, 0x237f3a); bush(P, .9, 0, .5, 0x237f3a);
+        const G = P.g('sway', 0, 1.55, 0, .6); G.s(0xa8916a, 0, -.42, 0, .24, .3, .2); G.s(0xe8dcc0, 0, -.5, .16, .13, .12, .07);
+        for (const s of [-1, 1]) { G.s(0x5a4a3a, s * .06, -.47, .21, .05, .02, .02); G.ln(0xa8916a, s * .16, -.25, 0, s * .2, 0, 0, .05); G.ln(0xa8916a, s * .14, -.62, 0, s * .3, -.02, .05, .05) } G.s(BLK, 0, -.53, .22, .02); eyes(G, -.47, .22, .06, .018) }
+    },
+    palafita: {
+      c: 'mundo', w: 'amazonia', n: ['Casa de palafita', 'Stilt house', 'Casa sobre pilotes'], p: 500, lv: 60, b: 4, fp: [2.2, 2.2],
+      f: P => { P.c(RIO, 0, .03, 0, 1.05, .04, 1.05, 4).rotation.y = PI / 4; for (const x of [-.75, .75]) for (const z of [-.75, .75]) P.c(W2, x, .35, z, .06, .7, .06, 8);
+        P.b(W1, 0, .72, 0, 1.8, .08, 1.8); P.b(0xd9b37a, 0, 1.15, -.1, 1.3, .8, 1.1); P.b(W2, 0, 1, .46, .35, .5, .04); P.b(0x9fd3ff, .4, 1.2, .46, .25, .22, .03);
+        const r = P.k(0xc9a16b, 0, 1.85, -.1, 1.15, .7, 4); r.rotation.y = PI / 4; r.scale.z = .85; for (let i = 0; i < 5; i++) P.b(W2, 0, .62 - i * .13, 1 + i * .02, .4, .03, .08); for (const x of [-.25, .25]) P.c(W2, x, .4, 1.02, .02, .6, .02, 6) }
+    },
+    vitoria: {
+      c: 'mundo', w: 'amazonia', mus: 'w_amazonia', n: ['Lago das vitórias-régias', 'Giant water lily pond', 'Lago de victorias regias'], p: 0, lv: 0, b: 6, fp: [2.6, 2.6],
+      f: P => { P.c(RIO, 0, .04, 0, 1.2, .06, 1.2, 28); for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; rock(P, Math.cos(a) * 1.25, Math.sin(a) * 1.25, .7, 0x7d7a6a) }
+        [[-.4, -.3, .55], [.45, .1, .45], [-.1, .55, .35]].forEach(([x, z, r]) => { P.c(0x58b84c, x, .09, z, r, .03, r, 20); P.t(0x8bbf4a, x, .11, z, r, .03, PI * 2, PI / 2) });
+        const G = P.g('breathe', .45, .12, .1, .8); for (let i = 0; i < 8; i++) { const q = G.n(0, 0, 0, i / 8 * PI * 2); const p = q.s(i % 2 ? WHT : 0xffc6d9, .1, .08, 0, .12, .05, .06); p.rotation.z = .5 } G.s(YEL, 0, .1, 0, .05) }
+    },
+    // Cerrado
+    loboguara: {
+      c: 'mundo', w: 'cerrado', n: ['Lobo-guará', 'Maned wolf', 'Aguará guazú'], p: 450, lv: 75, b: 4, fp: [1.6, 1],
+      f: P => { const Q = quad(P, { ry: PI / 2, s: 1.15, c: 0xd9661f, b: 0xe8843a, leg: .55, lc: BLK, e: 'pt', ec: 0xd9661f, n: BLK, t: 'fofo', tc: WHT }); Q.s(BLK, 0, .9, .25, .14, .12, .16) }
+    },
+    tamandua: {
+      c: 'mundo', w: 'cerrado', n: ['Tamanduá-bandeira', 'Giant anteater', 'Oso hormiguero'], p: 450, lv: 76, b: 4, fp: [1.8, 1],
+      f: P => { const Q = P.n(0, 0, 0, PI / 2, 1.1); Q.s(0x6a5a4a, 0, .5, 0, .28, .26, .5); const sb = Q.b(BLK, 0, .55, .12, .58, .1, .12); sb.rotation.x = .6; const wb = Q.b(WHT, 0, .57, .2, .6, .05, .06); wb.rotation.x = .6;
+        Q.s(0x7a6a5a, 0, .58, .48, .13, .13, .18); const sn = Q.c(0x5a4a3a, 0, .5, .75, .045, .45, .045, 8); sn.rotation.x = PI / 2 + .2; Q.s(BLK, 0, .44, .97, .025); eyes(Q, .64, .55, .06, .018); for (const s of [-1, 1]) Q.s(0x5a4a3a, s * .08, .7, .45, .04, .05, .03);
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) Q.c(sz > 0 ? 0xe8e0d0 : 0x4a3a2a, sx * .15, .17, sz * .28, .06, .34);
+        const T = Q.g('wag', 0, .55, -.45, .5); const tl = T.s(0x4a3a2a, 0, .1, -.25, .08, .32, .42); tl.rotation.x = .3 }
+    },
+    seriema: {
+      c: 'mundo', w: 'cerrado', n: ['Seriema', 'Red-legged seriema', 'Chuña'], p: 300, lv: 77, b: 3, fp: [1, 1],
+      f: P => { const Q = bird(P, { s: 1.25, c: 0xc9b08a, w: 0xa89070, h: 0xd8c4a0, bk: 0xe3262f, bl: .14, lg: .55, lc: 0xe3262f, cr: 0x8a7a5a, an: 'peck', sp: .6 }); Q.c(0xc9b08a, 0, .86, .12, .06, .2, .06) }
+    },
+    cupinzeiro: {
+      c: 'mundo', w: 'cerrado', n: ['Cupinzeiro', 'Termite mound', 'Termitero'], p: 160, lv: 75, b: 2, fp: [1.2, 1.2],
+      f: P => { const C1 = 0xb5541e, C2 = 0xa04a1a; P.ct(C1, 0, .55, 0, .25, .55, 1.1, 12); P.s(C2, 0, 1.1, 0, .26, .2, .26); P.s(C1, .3, .3, .2, .3, .3, .28); P.s(C2, -.28, .35, -.15, .28, .35, .26); P.ct(C1, .15, 1.35, .05, .06, .14, .5, 8);
+        for (const [x, y, z] of [[.18, .7, .28], [-.2, .9, .2], [.1, .45, .45]]) P.s(0x3a1a0a, x, y, z, .05, .04, .02) }
+    },
+    buriti: {
+      c: 'mundo', w: 'cerrado', mus: 'w_cerrado', n: ['Vereda dos buritis', 'Buriti palm grove', 'Vereda de buritíes'], p: 0, lv: 0, b: 6, fp: [2.4, 2.2],
+      f: P => { const s = P.b(STREAM, 0, .03, .3, 2.3, .04, .45); s.rotation.y = .25; fan(P, -.6, -.5, 2.2); fan(P, .55, -.35, 1.7); for (let i = 0; i < 7; i++) P.k(0x8fae4a, -1 + i * .33, .2, .85 + (i % 2) * .1, .08, .4, 5); flowers(P, .7, .7, 4, .25, [YEL, WHT]) }
+    },
+    // Pantanal
+    capivara: {
+      c: 'mundo', w: 'pantanal', n: ['Família de capivaras', 'Capybara family', 'Familia de carpinchos'], p: 350, lv: 90, b: 3, fp: [1.8, 1.2],
+      f: P => { const a = { c: 0xa8744a, b: 0x9a6a40, leg: .2, n: 0x8a5a33, t: 'fofo', tc: 0xa8744a }; quad(P, Object.assign({ x: -.25, ry: PI / 2.2, s: 1.3 }, a)); quad(P, Object.assign({ x: .55, z: .25, ry: PI / 1.6, s: .75 }, a)) }
+    },
+    tuiuiu: {
+      c: 'mundo', w: 'pantanal', n: ['Tuiuiú', 'Jabiru stork', 'Tuyuyú'], p: 420, lv: 91, b: 4, fp: [1.2, 1.2],
+      f: P => { const Q = bird(P, { s: 1.35, c: WHT, w: WHT, h: BLK, bk: BLK, bl: .4, lg: .6, lc: BLK, an: 'peck', sp: .5 }); stork(Q, BLK, .87) }
+    },
+    jacare: {
+      c: 'mundo', w: 'pantanal', n: ['Jacaré na prainha', 'Caiman on the sandbank', 'Yacaré en la playita'], p: 420, lv: 92, b: 3, fp: [2.2, 1.2],
+      f: P => { P.c(SAND, 0, .03, 0, 1.05, .06, .6, 20); P.c(BAIA, .55, .035, .3, .5, .05, .3, 16); const Q = P.g('breathe', 0, .06, 0, .7); Q.o.rotation.y = -.2; const D = 0x5a6a3a;
+        Q.s(D, 0, .12, 0, .22, .11, .5); Q.s(D, 0, .13, .58, .14, .08, .2); Q.b(D, 0, .1, .82, .16, .07, .3); for (const s of [-1, 1]) { Q.s(0x6a7a4a, s * .08, .22, .55, .04); Q.s(YEL, s * .08, .24, .57, .02) }
+        const tl = Q.k(D, 0, .1, -.75, .1, .6, 6); tl.rotation.x = -PI / 2; for (let i = 0; i < 6; i++) Q.k(0x4a5a2a, 0, .23, -.35 + i * .13, .03, .07, 4); for (const sx of [-1, 1]) for (const sz of [-1, 1]) Q.ln(D, sx * .16, .08, sz * .25, sx * .3, .02, sz * .32, .04) }
+    },
+    chalana: {
+      c: 'mundo', w: 'pantanal', n: ['Chalana pantaneira', 'Pantanal river boat', 'Chalana pantanera'], p: 520, lv: 90, b: 4, fp: [2.6, 1.4],
+      f: P => { P.c(BAIA, 0, .03, 0, 1.25, .04, .65, 24); const G = P.g('rockx', 0, .12, 0, 1); G.b(WHT, -.1, .15, 0, 1.7, .3, .8); const bw = G.k(WHT, .95, .15, 0, .4, .5, 4); bw.rotation.z = -PI / 2; bw.rotation.x = PI / 4; G.b(BLU, -.1, .3, 0, 1.75, .04, .82);
+        G.b(0xfff1c9, -.3, .55, 0, .9, .45, .65); G.b(RED, -.3, .82, 0, 1.05, .06, .78); for (const x of [-.55, -.15]) G.b(0x9fd3ff, x, .58, .33, .22, .16, .02); G.c(W2, .45, .85, 0, .02, .8, .02, 6); G.b(YEL, .55, 1.15, 0, .2, .12, .01) }
+    },
+    tuiuiuMad: {
+      c: 'mundo', w: 'pantanal', mus: 'w_pantanal', n: ['Tuiuiú de madeira', 'Wooden jabiru sculpture', 'Tuyuyú de madera'], p: 0, lv: 0, b: 6, fp: [1.2, 1.2],
+      f: P => { P.b(W2, 0, .2, 0, .9, .4, .9); P.b(W1, 0, .42, 0, 1, .05, 1); const Q = bird(P, { y: .45, s: 1.5, c: W1, w: 0xb57a42, h: W3, bk: W3, bl: .38, lg: .45, lc: W3 }); stork(Q, W3, .74) }
+    },
+    // Pampa
+    queroquero: {
+      c: 'mundo', w: 'pampa', n: ['Quero-quero e o ninho', 'Southern lapwing and nest', 'Tero y su nido'], p: 260, lv: 105, b: 3, fp: [1.2, 1],
+      f: P => { const Q = bird(P, { x: -.2, s: 1.05, c: 0xb8b8b0, w: 0x8a8a84, h: 0x9a9a92, bk: 0xd9663a, bl: .1, lg: .2, lc: 0xd98a8a, cr: BLK, an: 'bob', sp: 1.2 }); Q.s(BLK, 0, .44, .14, .12, .1, .06); Q.s(WHT, 0, .32, .12, .1, .06, .08);
+        P.t(0xc9a16b, .4, .06, .1, .16, .05, PI * 2, PI / 2); for (const [x, z] of [[.36, .07], [.45, .13], [.4, .16]]) P.s(0xd8c89a, x, .08, z, .045, .035, .055) }
+    },
+    ema: {
+      c: 'mundo', w: 'pampa', n: ['Ema', 'Greater rhea', 'Ñandú'], p: 480, lv: 106, b: 4, fp: [1.4, 1.4],
+      f: P => { const Q = P.g('breathe', 0, 0, 0, .5); Q.o.rotation.y = PI / 3; Q.s(0x9a948a, 0, 1, 0, .42, .38, .52); Q.s(0x7a746a, 0, 1.05, -.35, .3, .28, .25); for (const s of [-1, 1]) { Q.c(0xb8a890, s * .14, .42, 0, .045, .84, .045, 6); Q.s(0xb8a890, s * .14, .03, .06, .06, .03, .1) }
+        Q.ln(0x8a847a, 0, 1.15, .35, 0, 1.75, .55, .06); Q.s(0x8a847a, 0, 1.8, .58, .1, .09, .12); const bk = Q.k(0xd8c89a, 0, 1.78, .72, .035, .14, 6); bk.rotation.x = PI / 2; eyes(Q, 1.84, .66, .05, .02) }
+    },
+    graxaim: {
+      c: 'mundo', w: 'pampa', n: ['Graxaim-do-campo', 'Pampas fox', 'Zorro pampeano'], p: 380, lv: 107, b: 3, fp: [1.4, 1],
+      f: P => { quad(P, { ry: PI / 2.5, s: 1, c: 0x8a8a84, b: 0xd8d2c8, h: 0x9a948a, n: 0xd8d2c8, leg: .3, lc: 0x5a5a54, e: 'pt', ec: 0x7a7a74, t: 'fofo', tc: 0x5a5a54, wag: 1 }) }
+    },
+    cuia: {
+      c: 'mundo', w: 'pampa', n: ['Cuia de chimarrão gigante', 'Giant chimarrão gourd', 'Mate gigante'], p: 220, lv: 105, b: 3, fp: [1, 1],
+      f: P => { P.c(W2, 0, .08, 0, .45, .16, .45, 14); P.s(0x8a9a4a, 0, .65, 0, .42, .5, .42); P.c(0x9aa0a6, 0, 1.08, 0, .33, .08, .33, 16); P.c(0x3f7a2a, 0, 1.12, 0, .3, .02, .3, 16); const b = P.c(MET, .12, 1.4, 0, .025, .8, .025, 8); b.rotation.z = -.25; P.s(MET, .02, 1.05, 0, .05, .03, .05) }
+    },
+    carreta: {
+      c: 'mundo', w: 'pampa', mus: 'w_pampa', n: ['Carreta gaúcha', 'Gaucho ox cart', 'Carreta gaucha'], p: 0, lv: 0, b: 6, fp: [2.8, 1.8],
+      f: P => { for (const z of [-.75, .75]) { P.t(W2, 0, .7, z, .65, .06, PI * 2); for (let i = 0; i < 6; i++) P.b(W1, 0, .7, z, .05, 1.3, .05).rotation.z = i * PI / 6; P.c(W2, 0, .7, z, .1, .1, .1, 8).rotation.x = PI / 2 }
+        P.c(W2, 0, .7, 0, .05, 1.6, .05, 8).rotation.x = PI / 2; P.b(W1, -.1, 1.05, 0, 1.9, .1, 1.3);
+        for (let i = 0; i <= 8; i++) { const a = i / 8 * PI, bx = P.b(0xf3e2c0, -.1, 1.1 + Math.sin(a) * .6, Math.cos(a) * .6, 1.8, .05, .26); bx.rotation.x = PI / 2 - a } P.b(W2, 1.35, .75, 0, 1.2, .07, .07).rotation.z = -.35 }
+    }
+  });
   Object.assign(C.T, {
     dcIntro: ['Compre quantos quiser e coloque em qualquer ilha. Enfeites deixam a ilha mais bonita, e ilha bonita atrai mais visitantes e clientes.', 'Buy as many as you like and place them on any island. Decorations make an island prettier, and pretty islands bring more visitors and customers.', 'Compra todos los que quieras y ponlos en cualquier isla. Los adornos embellecen la isla, y una isla bonita atrae más visitantes y clientes.'],
     dcInv: ['Guardados', 'Stored', 'Guardados'],
