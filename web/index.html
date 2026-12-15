@@ -20,6 +20,7 @@
 html,body{height:100%}
 body{margin:0;overflow:hidden;font:600 16px/1.3 Fredoka,"Baloo 2",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 78% 12%,var(--glow) 0,transparent 18%),linear-gradient(var(--sky1),var(--sky2));-webkit-user-select:none;user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#bow{position:fixed;left:50%;top:7vh;width:min(96vw,130vh);aspect-ratio:2/1;transform:translateX(-50%);z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle farthest-side at 50% 100%,transparent 63%,#c79bff 66%,#5ec8ff 71%,#8be37a 76%,#ffd23f 81%,#ff9a1f 86%,#ff6f61 91%,transparent 95%)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
 .pill{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--edge);border-radius:999px;padding:4px 12px 4px 6px;min-height:44px;box-shadow:0 4px 0 var(--sh);font-size:20px}
@@ -149,7 +150,7 @@ body.arr .arrbar{display:flex}body.arr .seeds,body.arr #track{display:none}#bArr
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Mundo 3D"></canvas>
+<div id="bow" aria-hidden="true"></div><canvas id="c" aria-label="Mundo 3D"></canvas>
 <div id="labels"></div>
 <div id="game" class="hidden">
   <header class="hud">
@@ -463,9 +464,7 @@ fit();addEventListener('resize',fit);
 const hemi=new THREE.HemisphereLight(0xfff6dd,0x88b860,.75);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d0,.85);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:60});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.002;S.add(sun);S.add(sun.target);
-function isDark(){const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-function theme(){const d=isDark();hemi.intensity=d?.5:.75;sun.intensity=d?.6:.85;sun.color.setHex(d?0xc8d4ff:0xfff0d0)}
-theme();const themeObs=new MutationObserver(theme);themeObs.observe(document.documentElement,{attributes:true});
+// a luz do dia segue o relógio de verdade (skyTick, mais abaixo)
 
 const mc={};
 const M=(c,o)=>{const k=c+(o?JSON.stringify(o):'');return mc[k]||(mc[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o||{})))};
@@ -1314,7 +1313,8 @@ function targets(sp){const o=[],orq=sp==='orquidea';st.plots.forEach((p,i)=>{if(
 function tgPos(b){const[k,i]=b.tg;return k==='f'?plotPos[i].clone().setY(FL[st.plots[i].t].h+.55):treePos[i].clone().add(b.off)}
 const tgOk=b=>{if(!b.tg)return false;const[k,i]=b.tg;return k==='f'?!!st.plots[i]&&stageF(st.plots[i])===3:!!st.trees[i]&&stageT(st.trees[i])==='flor'};
 function flyTo(b,to,state){b.from.copy(b.g.position);b.to.copy(to);b.ctrl.copy(b.from).lerp(to,.5);b.ctrl.y+=rnd(1.2,2.4);b.ctrl.x+=rnd(-1.5,1.5);b.ctrl.z+=rnd(-1.5,1.5);b.t=0;b.dur=Math.max(1.2,b.from.distanceTo(to)/(b.speed*(now()<(st.turbo||0)?2:1)));b.state=state}
-function decide(b){const h=st.hives[b.hi],tg=targets(HT[h.type].sp);if((h.honey>=capOf(h)&&!HT[h.type].pol)||!tg.length){b.state='idle';return}
+function decide(b){if(RAIN.on){if(b.state==='rest'){b.state='inside';b.g.visible=false}else flyTo(b,hiveRT[b.hi].home,'toHome');return} // chuva: volta e fica dentro da caixa
+  const h=st.hives[b.hi],tg=targets(HT[h.type].sp);if((h.honey>=capOf(h)&&!HT[h.type].pol)||!tg.length){b.state='idle';return}
   b.tg=tg[Math.floor(Math.random()*tg.length)];const p=FIB[Math.floor(Math.random()*12)];b.off.set(p.x*1.4,2.3+p.y*1.1,p.z*1.4);flyTo(b,tgPos(b),'toFlower')}
 const bz=(a,c,d,k,o)=>{const u=1-k;return o.set(u*u*a.x+2*u*k*c.x+k*k*d.x,u*u*a.y+2*u*k*c.y+k*k*d.y,u*u*a.z+2*u*k*c.z+k*k*d.z)};
 const tmp=new V3(),ahead=new V3();
@@ -1328,6 +1328,7 @@ function updBee(b,dt,time){const home=hiveRT[b.hi].home;
   else if(b.state==='atFlower'){if(!tgOk(b)){decide(b);return}b.wait-=dt;const c=tgPos(b);b.g.position.set(c.x+Math.cos(time*3+b.ang)*.25,c.y,c.z+Math.sin(time*3+b.ang)*.25);
     if(b.wait<=0){if(b.tg[0]==='f'){const p=st.plots[b.tg[1]];p.v=(p.v|0)+1;b.carry=FL[p.t].pollen}else b.carry=2;b.bag.visible=true;flyTo(b,home,'toHome')}}
   else if(b.state==='rest'){b.wait-=dt;if(b.wait<=0)decide(b)}
+  else if(b.state==='inside'){if(!RAIN.on){b.g.visible=true;b.g.position.copy(home);decide(b)}}
   else{b.ang+=dt*.9;tmp.set(home.x+Math.cos(b.ang)*1.8,home.y+2+Math.sin(b.ang*2)*.35,home.z+Math.sin(b.ang)*1.8);b.g.position.lerp(tmp,1-Math.exp(-3*dt));
     ahead.set(home.x+Math.cos(b.ang+.3)*1.8,tmp.y,home.z+Math.sin(b.ang+.3)*1.8);b.g.lookAt(ahead);b.think-=dt;if(b.think<=0){b.think=1.5;decide(b)}}}
 function updAvatar(dt,time){const g=AV.g;if(!g)return;
@@ -1428,12 +1429,101 @@ function showFair(f){openSheet('away',`<h2>🎪 ${esc(t('fairT'))}</h2><p>${esc(
 function showAway(n){openSheet('away',`<h2>${esc(t('away'))}</h2><p>${HONEYI.replace('<svg','<svg style="width:28px;height:28px;vertical-align:-7px"')} ${esc(t('offline',{n}))}</p><div class="acts"><button class="btn alt" data-act="close">${esc(t('done'))}</button>${adsToday().n<3?`<button class="btn" data-act="dblaway" data-k="${n}">▶ ${esc(t('dbl'))}</button>`:''}</div>`)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();nsFlush(true);if(BUS){BUS.mus.gain.cancelScheduledValues(0);BUS.mus.gain.value=0;BUS.amb.gain.value=0;BUS.sfx.gain.value=0}if(AC)AC.suspend().catch(()=>{});return}if(AC)AC.resume().then(()=>{if(AC)musT=AC.currentTime+.1;applyVol()}).catch(()=>{});applyVol();if(!started)return;const n=offGain();syncPlants();if(n>0){save();if(!sheetKind)showAway(n);else toast(t('offline',{n}))}});
 periods();st.hives.forEach((h,i)=>addHiveRT(i,false));HB=new Set();st.dp.forEach(o=>dpAdd(o,false));buildPort();beauCalc();for(const k in (st.helpers||{}))if(HELP[k])helperOn(k);((st.post&&st.post.list)||[]).forEach(o=>o.ld=0);postBoxes();syncPlants();buildAvatar();landsUI();ui();applyLang();
+// ---------- céu pelo relógio de verdade (dia, pôr do sol, noite), chuva com arco-íris e bichinhos soltos ----------
+const SKYK=[[0,0x1a2350,0x45407a,0xc9c4ff,.34,.42],[5.2,0x1a2350,0x45407a,0xc9c4ff,.34,.42],[6.3,0xff9e7a,0xffdcb4,0xfff0c0,.6,.6],[7.6,0x8fd3ff,0xe8f7ff,0xfffbe0,.85,.75],[16.8,0x8fd3ff,0xe8f7ff,0xfffbe0,.85,.75],[18.2,0xff9a6a,0xffd0a0,0xffe0a0,.62,.6],[19.4,0x2a2f66,0x6a5a9a,0xd8c8ff,.4,.46],[24,0x1a2350,0x45407a,0xc9c4ff,.34,.42]];
+const cA=new THREE.Color(),cB=new THREE.Color(),lerpHex=(x,y,k)=>cA.setHex(x).lerp(cB.setHex(y),k).getHex(),hexS=c=>'#'+(c>>>0).toString(16).padStart(6,'0'),clamp01=x=>Math.max(0,Math.min(1,x));
+let DAY={h:12,night:0},skyT=0;const RAIN={on:false,k:0,bow:0,bk:0,force:0};
+function skyTick(){const d=new Date(),h=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;let a=SKYK[0],b=SKYK[0],k=0;for(let i=1;i<SKYK.length;i++)if(h<=SKYK[i][0]){a=SKYK[i-1];b=SKYK[i];k=(h-a[0])/(b[0]-a[0]||1);break}
+  const rk=RAIN.k;let s1=lerpHex(a[1],b[1],k),s2=lerpHex(a[2],b[2],k),gl=lerpHex(a[3],b[3],k);if(rk>.01){s1=lerpHex(s1,0x7d8a99,rk*.7);s2=lerpHex(s2,0xb8c2cc,rk*.7);gl=lerpHex(gl,0xc8d0d8,rk*.8)}
+  const ds=document.documentElement.style;ds.setProperty('--sky1',hexS(s1));ds.setProperty('--sky2',hexS(s2));ds.setProperty('--glow',hexS(gl));
+  sun.intensity=(a[4]+(b[4]-a[4])*k)*(1-.45*rk);hemi.intensity=(a[5]+(b[5]-a[5])*k)*(1-.25*rk);
+  DAY={h,night:clamp01(h<5.6||h>19.4?1:h<6.6?6.6-h:h>18.4?h-18.4:0)};
+  sun.color.setHex(DAY.night>.5?0xc8d4ff:lerpHex(0xfff0d0,0xffb070,clamp01((h-16.8)/1.4)));hemi.color.setHex(lerpHex(0xfff6dd,0xb4c0ff,DAY.night));
+  M(0xffffff,{roughness:1}).color.setHex(lerpHex(DAY.night>.5?0xb8c0e0:0xffffff,0x8a939c,rk))}
+// o sol anda do leste para o oeste e a sombra das coisas anda junto; de noite a luz é da lua
+function sunOff(){const h=DAY.h;let x=8,y=16,z=7;if(h>6&&h<18.6){const az=(h-6)/12.6*Math.PI;x=Math.cos(az)*13;y=4+Math.sin(az)*13}const k=30/Math.hypot(x,y,z);return [x*k,y*k,z*k]}
+// vaga-lumes: pontinhos de luz nas ilhas à noite
+const FF=(()=>{const n=40,g=new THREE.BufferGeometry(),p=new Float32Array(n*3);g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=new THREE.PointsMaterial({color:0xe6ff7a,size:5,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false});
+  const o=new THREE.Points(g,m);o.frustumCulled=false;o.userData.skip=true;o.visible=false;S.add(o);return {o,g,p,m,n,s:[...Array(n)].map(()=>({a:Math.random()*6.28,r:Math.random(),ph:Math.random()*6.28,isl:null}))}})();
+function ffTick(dt,time){const on=DAY.night>.3&&!RAIN.on;FF.m.opacity+=((on?.95:0)-FF.m.opacity)*Math.min(1,dt*1.2);FF.o.visible=FF.m.opacity>.02;if(!FF.o.visible)return;const ids=Object.keys(BEAU);if(!ids.length)return;
+  for(let i=0;i<FF.n;i++){const s=FF.s[i];if(!s.isl||!owned(s.isl))s.isl=ids[i%ids.length];const I=ISL(s.isl),a=s.a+time*.05+Math.sin(time*.3+s.ph)*.4,r=(.25+s.r*.75)*(I.r-1.6);FF.p[i*3]=I.c.x+Math.cos(a)*r;FF.p[i*3+1]=.5+Math.sin(time*1.7+s.ph)*.35+s.r*.9;FF.p[i*3+2]=I.c.z+Math.sin(a)*r}
+  FF.g.attributes.position.needsUpdate=true;FF.m.size=(4+1.5*Math.sin(time*5))*Math.min(1.5,devicePixelRatio)}
+// para onde vão os bichinhos: flores abertas da ilha (ou um ponto qualquer dela); a ilha que a criança está olhando é a preferida
+function ambPick(L){const fl=[];st.plots.forEach((p,i)=>{if(p&&visPlot(i)&&stageF(p)>=2&&stageF(p)<4&&islAt(plotPos[i])===L)fl.push(plotPos[i])});if(fl.length&&Math.random()<.75){const q=fl[Math.floor(Math.random()*fl.length)];return new V3(q.x,0,q.z)}return npcPt(L)}
+function ambIsl(){const L=islAt(TGT);return Math.random()<.7&&owned(L)?L:npcIsl()}
+const AMD=new THREE.Object3D();
+// borboletas de dia (2 desenhos por quadro para as 6: asas e corpos em instâncias)
+const BF=(()=>{const n=6,wg=new THREE.PlaneGeometry(.34,.28);wg.translate(.17,0,0);wg.rotateX(-Math.PI/2);
+  const W=new THREE.InstancedMesh(wg,new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.7}),n*2),B=new THREE.InstancedMesh(SPH,new THREE.MeshStandardMaterial({color:0x3b2412,roughness:.7}),n),c=new THREE.Color();
+  [0xff8fb1,0xffd23f,0x5ec8ff,0xff9a1f,0xc79bff,0xffffff].forEach((h,i)=>{W.setColorAt(i*2,c.setHex(h));W.setColorAt(i*2+1,c)});
+  for(const o of[W,B]){o.frustumCulled=false;o.userData.skip=true;o.visible=false;S.add(o)}
+  return {W,B,n,s:[...Array(n)].map(()=>({p:new V3(),tg:null,w:0,h:0,ph:Math.random()*6.28,sp:rnd(1.4,2.2),on:false}))}})();
+function bflyTick(dt,time){const on=DAY.night<.4&&!RAIN.on,d=AMD;BF.W.visible=BF.B.visible=on;if(!on){for(const b of BF.s){b.on=false;b.tg=null}return}
+  BF.s.forEach((b,i)=>{if(!b.on){const q=ambPick(ambIsl());b.p.set(q.x+rnd(-3,3),2.5,q.z+rnd(-3,3));b.on=true;b.tg=null}
+    if(!b.tg){const q=ambPick(ambIsl());b.tg=new V3(q.x,.9,q.z);b.w=0}
+    const dv=tmp.copy(b.tg).sub(b.p),L=dv.length(),fly=L>.12;
+    if(fly){dv.multiplyScalar(Math.min(L,dt*b.sp)/L);b.p.add(dv);b.h=Math.atan2(dv.x,dv.z)}else if(!b.w)b.w=rnd(1.2,3);else if((b.w-=dt)<=0){b.w=0;b.tg=null}
+    const f=Math.sin(time*(fly?20:6)+b.ph)*.95;d.position.set(b.p.x+Math.sin(time*2+b.ph)*.2,b.p.y+Math.sin(time*3.1+b.ph)*.18+(fly?.25:0),b.p.z+Math.cos(time*1.7+b.ph)*.2);
+    d.scale.set(1,1,1);d.rotation.set(0,b.h,f,'YXZ');d.updateMatrix();BF.W.setMatrixAt(i*2,d.matrix);
+    d.scale.set(-1,1,1);d.rotation.set(0,b.h,-f,'YXZ');d.updateMatrix();BF.W.setMatrixAt(i*2+1,d.matrix);
+    d.scale.set(.03,.03,.13);d.rotation.set(0,b.h,0,'YXZ');d.updateMatrix();BF.B.setMatrixAt(i,d.matrix)});
+  BF.W.instanceMatrix.needsUpdate=BF.B.instanceMatrix.needsUpdate=true}
+// passarinhos: pulam no chão e voam de um canto a outro; enfeites que atraem passarinhos (bebedouro, casinha, chafariz...) chamam mais
+const birds=[],BIRDC=[0xd98b4a,0xf2c94c,0x4a7ac9,0x8a6a4a,0xe86a4a];
+function birdMk(i){const g=new THREE.Group(),c=BIRDC[i%BIRDC.length],P=mkP(g,[]);P.s(c,0,.2,0,.13,.12,.17);P.s(i%5===1?0xfff1a8:c,0,.17,.04,.1,.08,.12);P.s(c,0,.32,.12,.09);const bk=P.k(0xffb030,0,.31,.22,.03,.08,6);bk.rotation.x=Math.PI/2;P.s(0x222222,.05,.34,.17,.018);P.s(0x222222,-.05,.34,.17,.018);P.b(c,0,.22,-.18,.1,.03,.14);
+  bake(g,'bird'+(i%BIRDC.length)).forEach(m=>m.castShadow=false);g.userData.skip=true;g.visible=false;g.scale.setScalar(.85);S.add(g);return {g,p:new V3(),a:new V3(),b:new V3(),t:1,fly:0,w:0,hop:0}}
+function birdSpots(){const s=[];for(const d of st.dp)if(DC[d.k]&&DC[d.k].fx==='bird'&&dpRT[d.i])s.push(dpRT[d.i].p);return s}
+function birdTick(dt,time){const sp=birdSpots(),want=DAY.night<.5&&!RAIN.on?Math.min(7,2+sp.length):0;while(birds.length<7)birds.push(birdMk(birds.length));
+  birds.forEach((b,i)=>{if(i>=want){b.g.visible=false;return}if(!b.g.visible){const q=ambPick(ambIsl());b.p.set(q.x,0,q.z);b.g.visible=true;b.w=rnd(1,4);b.fly=0}
+    if(b.fly){b.t=Math.min(1,b.t+dt/b.fly);b.g.position.lerpVectors(b.a,b.b,b.t);b.g.position.y=Math.sin(b.t*Math.PI)*3.5;b.g.rotation.x=-.3;if(b.t>=1){b.fly=0;b.p.copy(b.b);b.g.rotation.x=0;b.w=rnd(2,6)}return}
+    b.w-=dt;b.hop-=dt;if(b.hop<=0){b.hop=rnd(.4,1.2);const a=Math.random()*6.28,q=b.p.clone().add(new V3(Math.cos(a)*.35,0,Math.sin(a)*.35)),L=islAt(q),I=ISL(L);if(L===islAt(b.p)&&Math.hypot(q.x-I.c.x,q.z-I.c.z)<I.r-1.5){b.p.copy(q);b.g.rotation.y=a+Math.PI/2}}
+    b.g.position.set(b.p.x,Math.max(0,Math.sin(b.hop*9))*.12,b.p.z);
+    if(b.w<=0){const near=sp.length&&Math.random()<.6?sp[Math.floor(Math.random()*sp.length)]:null,q=near?near.clone().add(new V3(rnd(-1.5,1.5),0,rnd(-1.5,1.5))):ambPick(ambIsl());if(!owned(islAt(q))){b.w=2;return}b.a.copy(b.p);b.b.set(q.x,0,q.z);b.t=0;b.fly=Math.max(1,b.a.distanceTo(b.b)/6);b.g.rotation.y=Math.atan2(b.b.x-b.a.x,b.b.z-b.a.z)}})}
+// beija-flor: para no ar diante das flores abertas
+const HUM=(()=>{const g=new THREE.Group(),P=mkP(g,[]);P.s(0x2fbf71,0,0,0,.07,.07,.16);P.s(0x2fbf71,0,.06,.13,.06);P.s(0xe0306a,0,.01,.1,.05,.04,.04);const bk=P.c(0x222222,0,.06,.27,.008,.16);bk.rotation.x=Math.PI/2;P.b(0x1f7a4a,0,0,-.17,.06,.01,.1);bake(g,'hum').forEach(m=>m.castShadow=false);
+  const wm=new THREE.MeshStandardMaterial({color:0xd8f3ff,transparent:true,opacity:.45,roughness:.7}),wl=mesh(SPH,wm,.1,.05,0,.12,.02,.05),wr=mesh(SPH,wm,-.1,.05,0,.12,.02,.05);wl.castShadow=wr.castShadow=false;g.add(wl,wr);g.userData.skip=true;g.visible=false;S.add(g);return {g,wl,wr,p:new V3(),tg:null,dw:0}})();
+function humTick(dt,time){const H=HUM,fl=[];if(DAY.night<.4&&!RAIN.on)st.plots.forEach((p,i)=>{if(p&&visPlot(i)&&stageF(p)===3)fl.push(i)});if(!fl.length){H.g.visible=false;H.tg=null;return}
+  if(!H.g.visible){const q=plotPos[fl[0]];H.p.set(q.x+4,2.5,q.z+2);H.g.visible=true}
+  if(!H.tg){const i=fl[Math.floor(Math.random()*fl.length)],q=plotPos[i];H.tg=new V3(q.x,FL[st.plots[i].t].h+.55,q.z+.42);H.dw=rnd(1.2,2.5)}
+  const dv=tmp.copy(H.tg).sub(H.p),L=dv.length();if(L>.05){dv.multiplyScalar(Math.min(L,dt*7)/L);H.p.add(dv);if(L>.3)H.g.rotation.y=Math.atan2(dv.x,dv.z)}else{H.g.rotation.y=Math.PI;H.dw-=dt;if(H.dw<=0)H.tg=null}
+  H.g.position.set(H.p.x,H.p.y+Math.sin(time*9)*.03,H.p.z);const f=.02+Math.abs(Math.sin(time*80))*.06;H.wl.scale.y=f;H.wr.scale.y=f}
+// flores do mato que nascem sozinhas na beirada das ilhas (4 desenhos por quadro: uma instância por cor)
+const angD=(a,b)=>{let d=Math.abs(a-b)%(Math.PI*2);return d>Math.PI?Math.PI*2-d:d};
+const WILD=(()=>{const ms=[],fl=[],mt=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7});
+  [0xffffff,0xffd23f,0xc79bff,0xff8fb1].forEach((c,j)=>{const g=new THREE.Group(),P=mkP(g,[]);P.c(0x4f9a3a,0,.12,0,.02,.24);for(let i=0;i<5;i++){const a=i/5*6.28;P.s(c,Math.cos(a)*.07,.25,Math.sin(a)*.07,.055,.02,.055)}P.s(0xffb030,0,.26,0,.04);
+    const bm=bake(g,'wild'+j)[0],im=new THREE.InstancedMesh(bm?bm.geometry:SPH,bm?mt:M(c),4);im.frustumCulled=false;im.receiveShadow=true;im.userData.skip=true;S.add(im);ms.push(im);for(let i=0;i<4;i++)fl.push({m:im,i,p:new V3(),ry:0,life:rnd(0,8),max:1,ok:false})});
+  return {ms,fl}})();
+function wildSpot(){const L=ambIsl(),I=ISL(L);for(let k=0;k<8;k++){const a=Math.random()*6.28;
+    if(EDGES.every(e=>{if((e.a!==L&&e.b!==L)||!built(e))return true;const pt=edgePts(e),q=e.a===L?pt.a:pt.b;return angD(Math.atan2(q.z-I.c.z,q.x-I.c.x),a)>.3})&&(L!=='main'||angD(a,PORT.a)>.3)){const r=I.r-rnd(1.5,2.3);return new V3(I.c.x+Math.cos(a)*r,0,I.c.z+Math.sin(a)*r)}}return null}
+function wildTick(dt,time){const d=AMD;d.rotation.set(0,0,0);
+  for(const w of WILD.fl){w.life-=dt;if(w.life<=0){const q=wildSpot();w.ok=!!q;if(q)w.p.copy(q);w.ry=Math.random()*6.28;w.life=w.max=rnd(30,90)}
+    const k=w.ok?Math.min(1,(w.max-w.life)/3,w.life/3):0;d.position.copy(w.p);d.rotation.y=w.ry;d.scale.setScalar(Math.max(.001,k*(1+Math.sin(time*2+w.max)*.04)));d.updateMatrix();w.m.setMatrixAt(w.i,d.matrix)}
+  for(const m of WILD.ms)m.instanceMatrix.needsUpdate=true}
+// chuva: de vez em quando (pelo relógio), rega as flores e deixa um arco-íris; as abelhas voltam para casa
+const hsh=x=>{x=Math.sin(x*12.9898)*43758.5453;return x-Math.floor(x)};
+function rainSched(n){const W=20*60e3,w=Math.floor(n/W);if(hsh(w)<.3){const s=w*W+hsh(w+.37)*(W-120e3);return {s,e:s+90e3}}return null}
+const RN=(()=>{const n=420,g=new THREE.BufferGeometry(),p=new Float32Array(n*6);g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=new THREE.LineBasicMaterial({color:0xdcecff,transparent:true,opacity:0,depthWrite:false});
+  const o=new THREE.LineSegments(g,m);o.frustumCulled=false;o.userData.skip=true;o.visible=false;S.add(o);return {o,g,p,m,n,d:[...Array(n)].map(()=>({x:rnd(-1,1),z:rnd(-1,1),y:Math.random(),v:rnd(.85,1.2)}))}})();
+let rnSnd=null;function rainSnd(k){if(!AC||!BUS)return;if(!rnSnd&&k>.02){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1400;f.Q.value=.5;const g=AC.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(BUS.amb);s.start();rnSnd={s,g}}
+  if(rnSnd){rnSnd.g.gain.value=k*.18;if(k<.01){try{rnSnd.s.stop()}catch(e){}rnSnd=null}}}
+function rainStart(){RAIN.on=true;for(const b of bees)if(b.state==='toFlower'||b.state==='idle'||b.state==='rest')flyTo(b,hiveRT[b.hi].home,'toHome');if(started)toast(t('rainOn'))}
+function rainStop(water){RAIN.on=false;RAIN.bow=DAY.night<.5?55:0;if(!water)return;const T0=now();let n=0;
+  st.plots.forEach(p=>{if(!p||!FL[p.t])return;const f=FL[p.t],a=(T0-p.at)/1000/tsv();if(a<f.grow){p.at-=f.grow*.15*1000*tsv();n++}else if((p.v|0)>0){p.v=Math.max(0,(p.v|0)-2);n++}});
+  if(n){syncPlants();save()}if(started)toast(t(RAIN.bow?'rainOff':'rainOffN'))}
+function rainTick(dt,time){const n0=Date.now();if(!st.rn&&started&&time>240&&!RAIN.on&&DAY.night<.5){st.rn=1;RAIN.force=n0+75e3;save()} // a primeira chuva vem cedo, para a criança conhecer
+  const sc=rainSched(n0),want=!!(sc&&n0>=sc.s&&n0<sc.e)||RAIN.force>n0;if(want&&!RAIN.on)rainStart();else if(!want&&RAIN.on)rainStop(true);
+  const k0=RAIN.k;RAIN.k+=((RAIN.on?1:0)-RAIN.k)*Math.min(1,dt*.7);if(Math.abs(RAIN.k-k0)>.002)skyT=Math.min(skyT,.25);RN.m.opacity=.6*RAIN.k;RN.o.visible=RAIN.k>.02;rainSnd(RAIN.k);
+  if(RN.o.visible){const A=Math.min(80,24/cam.zoom),H=16;for(let i=0;i<RN.n;i++){const d=RN.d[i];d.y-=dt*d.v*1.6;if(d.y<0){d.y+=1;d.x=rnd(-1,1);d.z=rnd(-1,1)}const x=TGT.x+d.x*A,z=TGT.z+d.z*A,y=d.y*H,j=i*6;RN.p[j]=x;RN.p[j+1]=y;RN.p[j+2]=z;RN.p[j+3]=x-.08;RN.p[j+4]=y-.8;RN.p[j+5]=z}RN.g.attributes.position.needsUpdate=true}
+  // o arco-íris fica no céu, atrás das ilhas (é um desenho da página, sem custo para o 3D)
+  if(RAIN.bow>0)RAIN.bow=Math.max(0,RAIN.bow-dt);const bk=RAIN.bow>0?Math.min(1,RAIN.bow/6,(55-RAIN.bow)/4):0;if(Math.abs(bk-RAIN.bk)>.02||(!bk&&RAIN.bk)){RAIN.bk=bk;const e=$('#bow');if(e)e.style.opacity=(bk*.85).toFixed(2)}}
+function ambTick(dt,time){skyT-=dt;if(skyT<=0){skyT=4;skyTick()}rainTick(dt,time);ffTick(dt,time);bflyTick(dt,time);birdTick(dt,time);humTick(dt,time);wildTick(dt,time)}
+skyTick();
 let tick=0,time=0,ptick=0;const clock=new THREE.Clock();
 let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){const tn=performance.now();if(tn-lastFrm<31)return;lastFrm=tn}if(document.hidden===true)return;const dt=Math.min(.05,clock.getDelta());time+=dt;
   if(!started)theta+=dt*.06;
   if(camGoal){const k=1-Math.exp(-4*dt);TGT.lerp(camGoal.t,k);cam.zoom+=(camGoal.z-cam.zoom)*k;cam.updateProjectionMatrix();if(TGT.distanceTo(camGoal.t)<.01&&Math.abs(cam.zoom-camGoal.z)<.005)camGoal=null}
   cam.position.set(TGT.x+Math.sin(theta)*Math.cos(EL)*50,TGT.y+Math.sin(EL)*50,TGT.z+Math.cos(theta)*Math.cos(EL)*50);cam.lookAt(TGT);
-  sun.position.set(TGT.x+8,16,TGT.z+7);sun.target.position.set(TGT.x,0,TGT.z);{const se=Math.round(Math.min(60,Math.max(22,22/cam.zoom)));if(se!==sun.userData.se){sun.userData.se=se;Object.assign(sun.shadow.camera,{left:-se,right:se,top:se,bottom:-se,far:60+se});sun.shadow.camera.updateProjectionMatrix()}}
+  {const so=sunOff();sun.position.set(TGT.x+so[0],so[1],TGT.z+so[2])}sun.target.position.set(TGT.x,0,TGT.z);{const se=Math.round(Math.min(60,Math.max(22,22/cam.zoom)));if(se!==sun.userData.se){sun.userData.se=se;Object.assign(sun.shadow.camera,{left:-se,right:se,top:se,bottom:-se,far:72+se});sun.shadow.camera.updateProjectionMatrix()}}
   for(let k=tw.length-1;k>=0;k--){const o=tw[k];o.t+=dt;const q=Math.min(1,o.t/o.dur);o.fn(q);if(q>=1){tw.splice(k,1);o.done&&o.done()}}
   tick+=dt;if(tick>.3){tick=0;syncPlants(true);necTick()}ptick+=dt;if(ptick>5){ptick=0;periods();misUI();nsFlush()}
   let flying=0;for(const b of bees){updBee(b,dt,time);if(b.state==='toFlower'||b.state==='toHome')flying++}
@@ -1442,7 +1532,7 @@ let lastFrm=0;function frame(){requestAnimationFrame(frame);if(!globalThis.__G){
   for(const q of parts)if(q.life>0){q.life-=dt;q.v.y-=q.gr*dt;q.m.position.addScaledVector(q.v,dt);if(q.life<=0)q.m.visible=false}
   for(const c of clouds){c.userData.a+=dt*.012;c.position.x=-2+Math.cos(c.userData.a)*c.userData.r;c.position.z=-2+Math.sin(c.userData.a)*c.userData.r}
   plantRT.forEach((r,i)=>{if(r)r.g.rotation.z=Math.sin(time*1.5+i)*.04});
-  if(started)custTick(dt);dpAnim(time);beauT-=dt;if(beauT<=0){beauT=1.5;beauCalc()}beauUI(started&&!sheetKind);
+  if(started)custTick(dt);dpAnim(time);ambTick(dt,time);beauT-=dt;if(beauT<=0){beauT=1.5;beauCalc()}beauUI(started&&!sheetKind);
   const show=started&&!sheetKind&&!ARR.on;occ=[];
   st.hives.forEach((h,i)=>{const o=hiveRT[i],cap=capOf(h),full=!HT[h.type].pol&&h.honey>=cap;o.b.rotation.z=full?Math.sin(time*6)*.02:0;o.drips.forEach(d=>d.visible=full);
     const s=HT[h.type].pol?'p':full?'f':'b'+h.honey;if(o.st!==s){o.st=s;o.el.innerHTML=s==='p'?`<div class="badge" style="background:#ff8fb1">🌸 ${esc(t('polB'))}</div>`:full?`<div class="badge">${esc(t('full'))}</div>`:`<div class="hm"><i style="width:${h.honey/cap*100}%"></i></div>`}

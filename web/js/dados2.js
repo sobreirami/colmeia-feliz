@@ -62,6 +62,9 @@ window.CF2 = {
     hJob_plant: ['Cuidando das flores', 'Looking after the flowers', 'Cuidando las flores'],
     hJob_sell: ['Atendendo na barraca', 'Serving at the stall', 'Atendiendo en el puesto'],
     hJob_fruit: ['Colhendo frutas', 'Picking fruit', 'Recogiendo fruta'],
-    hWalk: ['Dando uma volta', 'Taking a walk', 'Dando un paseo']
+    hWalk: ['Dando uma volta', 'Taking a walk', 'Dando un paseo'],
+    rainOn: ['Começou a chover! As abelhas voltaram para casa 🌧️', 'It started raining! The bees went home 🌧️', '¡Empezó a llover! Las abejas volvieron a casa 🌧️'],
+    rainOff: ['A chuva regou as flores! Olha o arco-íris 🌈', 'The rain watered the flowers! Look at the rainbow 🌈', '¡La lluvia regó las flores! Mira el arcoíris 🌈'],
+    rainOffN: ['A chuva regou as flores 🌧️', 'The rain watered the flowers 🌧️', 'La lluvia regó las flores 🌧️']
   }
 };
