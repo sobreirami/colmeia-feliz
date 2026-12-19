@@ -19,3 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# O SDK de anúncios usa o WorkManager, que abre o banco do Room por reflexão logo na
+# abertura do app. Sem esta regra o R8 remove o construtor de WorkDatabase_Impl e a
+# versão da loja fecha antes de mostrar a primeira tela.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
