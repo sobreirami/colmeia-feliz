@@ -70,15 +70,35 @@
     ['festa', '🎉', ['Festas do ano', 'Holidays', 'Fiestas']],
     ['mundo', '🌎', ['Do mundo', 'Local', 'Del mundo']]
   ];
-  // festas: em que dias do ano cada uma vende os enfeites dela
+  // festas: em que dias do ano cada uma vende os enfeites dela (on) e enfeita a barraca e o porto (g: cores e forma do varal).
+  // Quando duas caem juntas, a primeira da lista manda no varal, no aviso e no presente do dia. Mês em md() começa em 0 (janeiro).
   const easter = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = (h + l - 7 * m + 114) % 31 + 1; return new Date(y, mo - 1, da) };
   const md = d => d.getMonth() * 100 + d.getDate();
+  const pas = d => Math.floor((d - easter(d.getFullYear())) / 864e5); // dias desde a Páscoa (o Carnaval é 47 dias antes)
   C.FES = {
-    natal: { ic: '🎄', n: ['Natal', 'Christmas', 'Navidad'], w: ['nov. a jan.', 'Nov to Jan', 'nov. a ene.'], on: d => md(d) >= 1101 || md(d) <= 6 },
-    junina: { ic: '🌽', n: ['Festa Junina', 'June Festival', 'Fiesta de Junio'], w: ['jun. e jul.', 'Jun and Jul', 'jun. y jul.'], on: d => md(d) >= 501 && md(d) <= 631 },
-    pascoa: { ic: '🐰', n: ['Páscoa', 'Easter', 'Pascua'], w: ['perto da Páscoa', 'around Easter', 'cerca de Pascua'], on: d => { const e = easter(d.getFullYear()), x = (d - e) / 864e5; return x >= -21 && x <= 7 } },
-    abelhas: { ic: '🐝', n: ['Dia Mundial das Abelhas', 'World Bee Day', 'Día Mundial de las Abejas'], w: ['maio', 'May', 'mayo'], on: d => md(d) >= 410 && md(d) <= 431 },
-    criancas: { ic: '🎈', n: ['Dia das Crianças', "Children's Day", 'Día del Niño'], w: ['outubro', 'October', 'octubre'], on: d => md(d) >= 901 && md(d) <= 920 }
+    ano: { ic: '🎆', n: ['Ano Novo', 'New Year', 'Año Nuevo'], w: ['fim de dezembro', 'late December', 'fin de diciembre'], g: { c: [WHT, YEL, 0xd8e4f0], s: 'star' }, on: d => md(d) >= 1126 || md(d) <= 10 },
+    natal: { ic: '🎄', n: ['Natal', 'Christmas', 'Navidad'], w: ['nov. a jan.', 'Nov to Jan', 'nov. a ene.'], g: { c: [RED, YEL, 0x8be37a, BLU], s: 'luz' }, on: d => md(d) >= 1015 || md(d) <= 6 },
+    carnaval: { ic: '🎭', n: ['Carnaval', 'Carnival', 'Carnaval'], w: ['perto do Carnaval', 'around Carnival', 'cerca del Carnaval'], g: { c: [PUR, YEL, LGR, PNK, BLU, ORG], s: 'flag' }, on: d => pas(d) >= -61 && pas(d) <= -46 },
+    junina: { ic: '🌽', n: ['Festa Junina', 'June Festival', 'Fiesta de Junio'], w: ['jun. e jul.', 'Jun and Jul', 'jun. y jul.'], g: { c: [RED, YEL, BLU, LGR, PNK, ORG], s: 'flag' }, on: d => md(d) >= 501 && md(d) <= 631 },
+    pascoa: { ic: '🐰', n: ['Páscoa', 'Easter', 'Pascua'], w: ['perto da Páscoa', 'around Easter', 'cerca de Pascua'], g: { c: [PNK, BLU, YEL, PUR, LGR], s: 'ovo' }, on: d => pas(d) >= -21 && pas(d) <= 7 },
+    abelhas: { ic: '🐝', n: ['Dia Mundial das Abelhas', 'World Bee Day', 'Día Mundial de las Abejas'], w: ['maio', 'May', 'mayo'], g: { c: [YEL, BLK], s: 'flag' }, on: d => md(d) >= 410 && md(d) <= 431 },
+    folclore: { ic: '🌪️', n: ['Mês do Folclore', 'Folklore Month', 'Mes del Folclore'], w: ['agosto', 'August', 'agosto'], g: { c: [RED, LGR, ORG], s: 'flag' }, on: d => md(d) >= 701 && md(d) <= 731 },
+    primavera: { ic: '🌸', n: ['Festa da Primavera', 'Spring Festival', 'Fiesta de la Primavera'], w: ['fim de setembro', 'late September', 'fin de septiembre'], g: { c: [PNK, YEL, PUR, WHT], s: 'flor' }, on: d => md(d) >= 815 && md(d) <= 830 },
+    criancas: { ic: '🎈', n: ['Dia das Crianças', "Children's Day", 'Día del Niño'], w: ['outubro', 'October', 'octubre'], g: { c: [RED, BLU, YEL, LGR, PNK], s: 'bola' }, on: d => md(d) >= 901 && md(d) <= 920 }
+  };
+  // um penduricalho da festa pendurado em (0, 0, 0); c é a cor
+  C.PEND = (Q, g, c, i) => {
+    if (g.s === 'luz') Q.l(c, 0, -.09, 0, .07, .09, .07);
+    else if (g.s === 'star') Q.st(c, 0, -.14, 0, .12, .04, 1);
+    else if (g.s === 'ovo') Q.s(c, 0, -.14, 0, .09, .13, .09);
+    else if (g.s === 'bola') Q.s(c, 0, .12, 0, .12, .15, .12).rotation.z = i % 2 ? .15 : -.15;
+    else if (g.s === 'flor') { for (let j = 0; j < 5; j++) { const q = j / 5 * PI * 2; Q.s(c, Math.cos(q) * .07, -.11 + Math.sin(q) * .07, 0, .055, .055, .03) } Q.s(ORG, 0, -.11, .03, .04) }
+    else { const f = Q.kl(c, 0, -.13, 0, .13, .22, 3); f.rotation.x = PI; f.scale.z *= .15 }
+  };
+  // varal da festa: n penduricalhos entre x0 e x1, na altura y (g vem de FES, e é o tamanho deles)
+  C.VARAL = (P, g, x0, x1, y, sag, z, n, e) => {
+    rope(P, 0xe8d2a0, x0, x1, y, sag, z);
+    for (let i = 0; i < n; i++) { const k = (i + .5) / n; C.PEND(P.n(x0 + (x1 - x0) * k, y - Math.sin(k * PI) * sag, z, 0, e || 1), g, g.c[i % g.c.length], i) }
   };
   C.FX = {
     bird: ['Atrai passarinhos', 'Attracts birds', 'Atrae pajaritos'],
@@ -385,6 +405,58 @@
       c: 'festa', fes: 'criancas', n: ['Máquina de bolhas', 'Bubble machine', 'Máquina de burbujas'], p: 120, lv: 2, b: 2, fp: [1, 1],
       f: P => { P.b(BLU, 0, .25, 0, .6, .5, .5); P.c(YEL, 0, .25, .26, .18, .04).rotation.x = PI / 2; P.b(WHT, 0, .52, 0, .5, .04, .4); const G = P.g('float', 0, 1.2, 0, 1); for (const [x, y, z, r] of [[0, .1, .3, .14], [.3, .4, .5, .1], [-.25, .6, .2, .12], [.1, .9, .6, .08], [-.1, -.2, .45, .09]]) G.s({ c: 0xbfe9ff, o: { transparent: true, opacity: .45 } }, x, y, z, r) }
     },
+    // Ano Novo
+    relogioAno: {
+      c: 'festa', fes: 'ano', n: ['Relógio da virada', 'Midnight clock', 'Reloj de Año Nuevo'], p: 150, lv: 2, b: 3, fp: [1.4, 1],
+      f: P => { P.b(BLU, 0, .15, 0, 1.1, .3, .7); P.b(WHT, 0, .75, 0, .45, .95, .4); const F = P.n(0, 1.65, 0); F.c(GOLD, 0, 0, 0, .62, .3).rotation.x = PI / 2; F.c(WHT, 0, 0, .1, .52, .16).rotation.x = PI / 2; for (let i = 0; i < 12; i++) { const a = i * PI / 6; F.s(BLK, Math.sin(a) * .42, Math.cos(a) * .42, .19, i % 3 ? .025 : .045, i % 3 ? .025 : .045, .02) } F.b(BLK, 0, .12, .2, .05, .26, .02); F.b(RED, -.03, .15, .22, .035, .34, .02).rotation.z = .12; F.s(RED, 0, 0, .23, .05); P.st(YEL, 0, 2.42, -.04, .2, .08); for (const x of [-.4, .4]) P.st(YEL, x, .32, .3, .1, .05) }
+    },
+    fogosAno: {
+      c: 'festa', fes: 'ano', n: ['Fogos sem barulho', 'Silent fireworks', 'Fuegos sin ruido'], p: 120, lv: 2, b: 3, fp: [1.4, 1.4], fx: 'luz',
+      f: P => { P.c(W2, 0, .08, 0, .45, .16); [[-.18, .1, RED], [.18, .1, BLU], [0, -.18, PUR]].forEach(([x, z, c]) => { P.c(c, x, .38, z, .09, .5); P.c(YEL, x, .5, z, .095, .06) }); [[0, 2.3, 0, .5, YEL, PNK], [-.45, 1.65, .15, .34, BLU, WHT], [.48, 1.8, -.1, .36, LGR, ORG]].forEach(([x, y, z, r, c, c2], j) => { const G = P.g('spinz', x, y, z, j % 2 ? -.35 : .35, j); G.l(WHT, 0, 0, 0, .06); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2; for (const [q, w] of [[.5, .035], [.78, .045], [1, .06]]) G.l(i % 2 ? c : c2, Math.cos(a) * r * q, Math.sin(a) * r * q, 0, w) } }) }
+    },
+    arcoEstrelas: {
+      c: 'festa', fes: 'ano', n: ['Arco de estrelas', 'Star arch', 'Arco de estrellas'], p: 180, lv: 4, b: 3, fp: [2.8, .8], fx: 'luz',
+      f: P => { P.t(WHT, 0, .3, 0, 1.2, .08, PI); for (const x of [-1.2, 1.2]) { P.c(WHT, x, .16, 0, .09, .32); P.c(BLU, x, .06, 0, .22, .12) } for (let i = 0; i <= 8; i++) { const a = i / 8 * PI; P.st(i % 2 ? WHT : YEL, Math.cos(a) * 1.2, .3 + Math.sin(a) * 1.2, .06, i === 4 ? .28 : .15, .06, 1) } }
+    },
+    // Carnaval
+    mascara: {
+      c: 'festa', fes: 'carnaval', n: ['Máscara de Carnaval', 'Carnival mask', 'Máscara de Carnaval'], p: 60, lv: 1, b: 2, fp: [1.4, .8],
+      f: P => { P.c(W1, 0, .5, 0, .05, 1); P.c(PUR, 0, .05, 0, .35, .1); for (const s of [-1, 1]) { const m = P.s(PUR, s * .3, 1.15, 0, .36, .25, .08); m.rotation.z = s * .25; P.s(BLK, s * .28, 1.15, .07, .15, .1, .04).rotation.z = s * .25; P.s(YEL, s * .6, 1.3, .03, .07) } P.s(GOLD, 0, 1.22, .09, .07); [[-.44, PNK, .5], [-.22, YEL, .2], [0, LGR, 0], [.22, BLU, -.2], [.44, ORG, -.5]].forEach(([x, c, z]) => { const f = P.s(c, x, 1.62 - Math.abs(x) * .3, -.03, .1, .38, .04); f.rotation.z = z }) }
+    },
+    tambores: {
+      c: 'festa', fes: 'carnaval', n: ['Tambores do bloco', 'Parade drums', 'Tambores de la comparsa'], p: 80, lv: 1, b: 2, fp: [1.6, 1.2],
+      f: P => { [[-.4, 0, .34, .6, RED, YEL], [.38, -.12, .28, .8, BLU, WHT], [.12, .36, .2, .34, LGR, PNK]].forEach(([x, z, r, h, c, c2]) => { P.c(c, x, h / 2, z, r, h); P.c(WHT, x, h + .01, z, r * .97, .04); for (const y of [.05, h - .03]) P.t(c2, x, y, z, r, .035, PI * 2, PI / 2); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2, o = P.c(c2, x + Math.cos(a) * r, h / 2, z + Math.sin(a) * r, .018, h * .9); o.rotation.y = -a; o.rotation.x = i % 2 ? .3 : -.3 } }); for (const s of [-1, 1]) { const b = P.c(W1, -.4 + s * .1, .66, .02, .022, .5); b.rotation.set(PI / 2, 0, s * .5); P.s(WHT, -.4 + s * .22, .66, .24, .05) } }
+    },
+    carroAleg: {
+      c: 'festa', fes: 'carnaval', n: ['Carro alegórico da abelha', 'Bee parade float', 'Carroza de la abeja'], p: 220, lv: 4, b: 4, fp: [2.4, 1.6], fx: 'luz',
+      f: P => { P.b(PUR, 0, .45, 0, 2.1, .4, 1.2); P.b(YEL, 0, .68, 0, 2.2, .08, 1.3); for (const x of [-.7, .7]) for (const z of [-.55, .55]) { P.c(BLK, x, .22, z, .22, .14).rotation.x = PI / 2; P.c(YEL, x, .22, z, .1, .16).rotation.x = PI / 2 } for (let i = 0; i < 9; i++) for (const z of [-.67, .67]) P.l([PNK, YEL, BLU, LGR][i % 4], -.96 + i * .24, .68, z, .05); P.c(PNK, -.1, .85, 0, .5, .28); P.c(BLU, -.1, 1.05, 0, .36, .16); const G = P.g('bob', -.1, 1.48, 0, 1.2), B = bee(G, 0, 0, 0, .65); B.o.rotation.y = PI / 2; B.ct(GOLD, 0, .4, .5, .26, .2, .2); for (const x of [-.95, .95]) for (const z of [-.5, .5]) { P.c(WHT, x, 1, z, .025, .6); P.s([PNK, LGR][(x > 0) * 1], x, 1.38, z, .13, .16, .13) } }
+    },
+    // Mês do Folclore (o Dia do Folclore é 22 de agosto)
+    saci: {
+      c: 'festa', fes: 'folclore', n: ['Redemoinho do Saci', "Saci's whirlwind", 'Remolino del Saci'], p: 100, lv: 1, b: 2, fp: [1.2, 1.2],
+      f: P => { P.s(SAND, 0, .03, 0, .5, .05, .5); const G = P.g('spin', 0, 0, 0, 3.2); for (let i = 0; i < 6; i++) G.t({ c: i % 2 ? 0xe6d3a8 : 0xcdb488, o: { transparent: true, opacity: .85 } }, Math.cos(i) * .05, .14 + i * .21, Math.sin(i) * .05, .14 + i * .075, .06, PI * 1.7, PI / 2, 0, i * 1.1); for (const [x, y, z] of [[.35, .6, .1], [-.42, .95, -.1], [.1, .4, -.35], [-.2, 1.2, .42]]) G.s(LEAF, x, y, z, .09, .025, .05); const H = P.g('float', 0, 1.62, 0, 1.2); H.k(RED, 0, .16, 0, .27, .5, 12); H.t(0xd9453a, 0, -.07, 0, .25, .06, PI * 2, PI / 2); H.s(RED, .1, .4, 0, .14, .1, .1) }
+    },
+    boitata: {
+      c: 'festa', fes: 'folclore', n: ['Boitatá, a cobra de luz', 'Boitatá, the glowing snake', 'Boitatá, la serpiente de luz'], p: 180, lv: 3, b: 3, fp: [2.2, 1.4], fx: 'luz',
+      f: P => { P.s(LEAF, 0, .03, 0, 1, .05, .6); for (let i = 0; i < 15; i++) { const k = i / 14, r = .1 + .12 * Math.sin(Math.min(1, k * 1.3) * PI / 2); P.l([0xff7a1f, YEL, 0xff9a1f][i % 3], -.95 + k * 1.6, .18 + Math.max(0, k - .7) * 2, Math.sin(k * 9) * .32 * (1 - k * .5), r) } const H = P.g('sway', .68, .78, .1, .8); H.s(0xff7a1f, .05, .12, .05, .26, .22, .28); for (const s of [-1, 1]) { H.l(WHT, .05 + s * .13, .22, .26, .08); H.s(BLK, .05 + s * .13, .22, .33, .035) } H.t(BLK, .05, .08, .31, .08, .015, PI, 0, 0, PI); for (const [x, h] of [[-.1, .2], [.05, .3], [.2, .2]]) H.l(YEL, x, .34, 0, .06, h * .6, .06) }
+    },
+    iara: {
+      c: 'festa', fes: 'folclore', n: ['Lagoa da Iara', "Iara's pond", 'Laguna de la Iara'], p: 200, lv: 4, b: 4, fp: [2.4, 2],
+      f: P => { P.s(WATER, 0, .03, 0, 1.05, .05, .85); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; rock(P, Math.cos(a) * 1.05, Math.sin(a) * .85, .55, i % 2 ? STN : DST) } rock(P, -.4, -.3, 1.3); const G = P.g('sway', .2, .04, .05, 1); G.ct(0x2fb68a, 0, .3, 0, .1, .22, .6); for (let i = 0; i < 3; i++) G.t(0x6fe0b8, 0, .14 + i * .16, 0, .2 - i * .035, .018, PI * 2, PI / 2); for (const s of [-1, 1]) { const f = G.s(0x4fd0a4, s * .19, .72, 0, .13, .26, .05); f.rotation.z = -s * .8 } for (const [x, z, c] of [[-.62, .3, PNK], [.7, .3, WHT]]) { P.c(GRN, x, .07, z, .17, .02); for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2; P.s(c, x + Math.cos(a) * .07, .13, z + Math.sin(a) * .07, .05, .07, .05) } P.s(YEL, x, .15, z, .035) } P.b(YEL, -.4, .42, -.28, .2, .05, .08) }
+    },
+    // Festa da Primavera (o Dia da Árvore é 21 de setembro)
+    mudaArvore: {
+      c: 'festa', fes: 'primavera', n: ['Muda do Dia da Árvore', 'Arbor Day sapling', 'Arbolito del Día del Árbol'], p: 60, lv: 1, b: 2, fp: [1, 1],
+      f: P => { P.s(W3, 0, .06, 0, .42, .1, .42); P.c(W2, 0, .45, 0, .04, .8); for (const [x, y, z, r] of [[0, 1, 0, .28], [-.18, .8, .05, .19], [.18, .84, -.04, .2]]) P.s(LEAF, x, y, z, r); P.c(W1, .3, .5, 0, .03, 1); P.b(RED, .15, .55, 0, .34, .05, .05); P.b(W1, -.3, .3, .3, .36, .24, .04); P.c(W2, -.3, .12, .28, .025, .26); P.s(LGR, -.3, .3, .33, .06, .08, .02) }
+    },
+    carrinhoFlor: {
+      c: 'festa', fes: 'primavera', n: ['Carrinho de flores', 'Flower cart', 'Carrito de flores'], p: 120, lv: 2, b: 3, fp: [2, 1.2],
+      f: P => { P.b(0x8fd3ff, 0, .55, 0, 1.2, .35, .75); P.b(WHT, 0, .74, 0, 1.28, .06, .83); P.t(W2, .35, .32, .42, .27, .04, PI * 2); P.t(W2, .35, .32, -.42, .27, .04, PI * 2); P.c(W1, -.45, .2, 0, .05, .4); for (const z of [-.3, .3]) { const h = P.c(W1, -.85, .72, z, .03, .6); h.rotation.z = PI / 2 - .2 } const cs = [PNK, YEL, PUR, WHT, RED, ORG]; for (let i = 0; i < 18; i++) { const x = -.5 + (i % 6) * .2, z = -.26 + Math.floor(i / 6) * .26; P.s(LEAF, x, .8, z, .11, .08, .12); P.s(cs[(i * 5) % 6], x, .95 + (i % 3) * .05, z, .1, .08, .1); P.s(YEL, x, 1.02 + (i % 3) * .05, z, .04) } }
+    },
+    borboletas: {
+      c: 'festa', fes: 'primavera', n: ['Dança das borboletas', 'Butterfly dance', 'Danza de las mariposas'], p: 150, lv: 3, b: 3, fp: [1.4, 1.4],
+      f: P => { flowers(P, 0, 0, 14, .6, [PNK, YEL, PUR, WHT]); const G = P.g('spin', 0, 0, 0, .7); [[.45, .8, 0, ORG], [-.3, 1.15, .35, BLU], [-.2, .95, -.42, PNK], [.15, 1.45, .2, YEL]].forEach(([x, y, z, c], j) => { const B = G.n(x, y, z, j * 1.6, 1.1); B.s(BLK, 0, 0, 0, .025, .025, .12); for (const s of [-1, 1]) { B.s(c, s * .12, .05, .03, .12, .02, .1).rotation.z = s * .5; B.s(c, s * .09, .03, -.08, .08, .02, .07).rotation.z = s * .5 } }) }
+    },
     // ---------------- Do mundo: Sítio ----------------
     carroca: {
       c: 'mundo', w: 'sitio', n: ['Carroça de feno', 'Hay cart', 'Carreta de heno'], p: 160, lv: 4, b: 3, fp: [2.6, 1.6],
@@ -655,6 +727,9 @@
     dcPlaceTip: ['Arraste o enfeite para onde quiser e toque em Pronto', 'Drag the decoration wherever you like, then tap Done', 'Arrastra el adorno adonde quieras y toca Listo'],
     dcRot: ['Girar', 'Turn', 'Girar'],
     dcSto: ['Guardar', 'Store', 'Guardar'],
+    fesHi: ['{x} chegou ao sítio! Tem enfeites da festa na Loja', '{x} has come to the farm! Festive decorations are in the Shop', '¡{x} llegó a la granja! Hay adornos de la fiesta en la Tienda'],
+    fesCal: ['Calendário de festas', 'Holiday calendar', 'Calendario de fiestas'],
+    fesCalT: ['Cada festa traz os enfeites dela na época. O que você já tem é seu para sempre.', 'Each holiday brings its own decorations. What you have is yours to keep.', 'Cada fiesta trae sus adornos en su época. Lo que ya tienes es tuyo para siempre.'],
     dcSeason: ['Só na época: {x}', 'Only during: {x}', 'Solo en: {x}'],
     dcNow: ['é agora!', 'now!', '¡ahora!'],
     beauT: ['Beleza', 'Beauty', 'Belleza'],

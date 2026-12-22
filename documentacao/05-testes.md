@@ -25,10 +25,11 @@ Precisa só do Node. O comando usa o fuso de São Paulo, porque festas, feira e 
 | `t10_mundos` | Níveis até 120, viagem e regra de cada bioma |
 | `t11_mundos_macaco` | Ações aleatórias nos seis biomas |
 | `t12_ilhas` | Expansões, árvores nativas e kits |
+| `t13_festas` | Calendário de festas, loja só na época, decoração do sítio, aviso, presente do dia e limite de vídeos |
 
 `node testes/smoke.js web/index.html 600` joga sozinho por 600 rodadas. Rode com `TZ=America/Sao_Paulo`.
 
-**Resultado em 22/12/2026:** 338 verificações passaram, e os dois testes de ações aleatórias terminaram sem erro.
+**Resultado em 22/12/2026:** 376 verificações passaram, e os dois testes de ações aleatórias terminaram sem erro.
 
 O harness lê o script por texto e troca alguns trechos. Se mudar a estrutura do `index.html` ou renomear funções usadas pelos testes, ajuste também o harness.
 

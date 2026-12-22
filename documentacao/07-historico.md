@@ -11,7 +11,8 @@
 | 15/12 | [PR 5](https://github.com/sobreirami/colmeia-feliz/pull/5): capturas e textos novos da loja |
 | 19/12 | Google recusa a 1.0.40, que fechava ao abrir. Corrigido no mesmo dia |
 | 22/12 | **1.0.45 no ar** na Google Play. [PR 6](https://github.com/sobreirami/colmeia-feliz/pull/6): site aponta só para a loja |
-| 22/12 | README, CLAUDE.md, documentação, specs e testes entram no repositório |
+| 22/12 | [PR 7](https://github.com/sobreirami/colmeia-feliz/pull/7): README, CLAUDE.md, documentação, specs e testes entram no repositório |
+| 22/12 | Festas do calendário: Ano Novo, Carnaval, Folclore e Primavera, decoração automática no sítio inteiro, e limite de 5 vídeos para o jogo todo |
 
 ## Erros que ensinaram algo
 
@@ -32,5 +33,6 @@ O jogo desenhava cada pecinha em separado. Juntar as peças com `bake()` cortou 
 ## Estado em 22/12/2026
 
 - Aplicativo publicado, versão 1.0.45.
-- AdMob ligado ao aplicativo e em análise. Até terminar, é normal aparecerem poucos anúncios ou nenhum.
+- AdMob **aprovado** em 22/12. É normal levar um tempo até os anúncios aparecerem sempre.
+- Preparado para a próxima versão: 9 festas no calendário, 12 enfeites novos, decoração automática no sítio inteiro, e o limite de 5 vídeos valendo para o jogo todo.
 - Num teste da 1.0.45, em emulador sobrecarregado, o motor de páginas do Android fechou uma vez. Não se repetiu em 13 aberturas. Vale acompanhar os Android vitals no Play Console.

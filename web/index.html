@@ -575,7 +575,11 @@ function wPart(g,geo,c,x,y,z,sx,sy,sz,rx,ry,rz){const o=mesh(geo,M(c),x,y,z,sx,s
 function wPalm(g,h,c,fan,tk){wPart(g,CYL,tk||0x8a6f4f,0,h/2,0,.11,h,.11);const n=fan?12:7;
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(fan?0:.3);if(fan)wPart(g,SPL,c,Math.cos(a)*.42,h+.38,Math.sin(a)*.42,.62,.05,.2,0,-a,.85);else wPart(g,SPL,c,Math.cos(a)*.72,h-.08,Math.sin(a)*.72,.9,.06,.2,0,-a,-.42)}
   wPart(g,SPL,0x6b4f2f,0,h,0,.17)}
-function decoTree(p,x,z,s,cs){const ty=WD.tree;if(!ty)return decoTree0(p,x,z,s,cs);const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);const q=srnd(0,1),lf=cs||[PAL.lf1,PAL.lf2];
+// copas das árvores do cenário, por ilha: é nelas que os penduricalhos das festas ficam
+const COPA={};let COPI='main';
+function decoTree(p,x,z,s,cs){const n=p.children.length;decoTree1(p,x,z,s,cs);const g=p.children[n];if(!g)return;const L=COPA[COPI]=COPA[COPI]||[];
+  L.push({x,z,b:g.children.filter(o=>(o.geometry===SPH||o.geometry===SPL)&&o.scale.x>.4&&o.scale.y>.25).map(o=>[x+o.position.x*s,o.position.y*s,z+o.position.z*s,o.scale.x*s,o.scale.y*s])})}
+function decoTree1(p,x,z,s,cs){const ty=WD.tree;if(!ty)return decoTree0(p,x,z,s,cs);const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);const q=srnd(0,1),lf=cs||[PAL.lf1,PAL.lf2];
   if(ty==='mata'){if(q<.3)wPalm(g,3.7,0x2f8a3a); // palmito-juçara
     else{wPart(g,CYL,PAL.trunk,0,1.35,0,.17,2.7,.17);[[0,2.95,0,1.05],[.62,3.3,.2,.78],[-.58,3.25,-.15,.78],[.1,3.85,0,.62]].forEach(([a,b,d,r],i)=>wPart(g,SPL,lf[i%2],a,b,d,r,r*.85,r));
       if(q>.72){wPart(g,SPL,0x58a845,.17,1.45,.12,.16,.1,.16);wPart(g,SPL,0xe8452c,.17,1.56,.12,.06,.09,.06)}}} // bromélia no tronco
@@ -599,8 +603,9 @@ function decoTree(p,x,z,s,cs){const ty=WD.tree;if(!ty)return decoTree0(p,x,z,s,c
   p.add(g)}
 function bush(p,x,z,dots=0xff8fb1,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);[[0,.35,0,.5],[.4,.3,.1,.38],[-.4,.28,0,.36]].forEach(([a,b,c,r])=>g.add(mesh(SPH,M(PAL.bu),a,b,c,r)));for(let i=0;i<5;i++)g.add(mesh(SPH,M(dots),srnd(-.6,.6),srnd(.45,.75),srnd(.1,.4),.07));p.add(g);return g}
 // cenário da borda: árvores, moitas e pedras, sempre longe das pontes (as que existem e as que ainda vão existir)
-function scenery(p,id,r,lots){const g=new THREE.Group(),c=ISL(id).c,angs=EDGES.filter(e=>e.a===id||e.b===id).map(e=>{const pt=edgePts(e),q=e.a===id?pt.a:pt.b;return Math.atan2(q.z-c.z,q.x-c.x)});
-  if(id==='main'){for(const q of[TRK_A,TRK_C])angs.push(Math.atan2(q.z,q.x));angs.push(PORT.a)}
+function islAngs(id){const c=ISL(id).c,angs=EDGES.filter(e=>e.a===id||e.b===id).map(e=>{const pt=edgePts(e),q=e.a===id?pt.a:pt.b;return Math.atan2(q.z-c.z,q.x-c.x)});
+  if(id==='main'){for(const q of[TRK_A,TRK_C])angs.push(Math.atan2(q.z,q.x));angs.push(PORT.a)}return angs} // por onde se entra na ilha
+function scenery(p,id,r,lots){const g=new THREE.Group(),angs=islAngs(id);COPI=id;
   const okA=a=>angs.every(b=>{let d=Math.abs(a-b)%(Math.PI*2);if(d>Math.PI)d=Math.PI*2-d;return d>2.8/r});
   RS=7+[...id].reduce((h,ch)=>(h*31+ch.charCodeAt(0))%99991,0);
   const nT=Math.round(r*(lots?1.6:.9)*({mata:1.2,amazonia:1.3,cerrado:.85,pampa:.4,caatinga:.9}[WD.tree]||1));for(let i=0;i<nT;i++){const a=i/nT*Math.PI*2+srnd(-.12,.12);if(!okA(a))continue;const d=srnd(r-2.2,r-1.3);decoTree(g,Math.cos(a)*d,Math.sin(a)*d,srnd(.7,1.1)*(lots?1.15:1),SEAC&&i%4===1?SEAC.c:null)}
@@ -687,6 +692,7 @@ function mkP(g,an){const A=o=>{g.add(o);return o},Y=new V3(0,1,0);const P={o:g,
   c:(c,x,y,z,r,h,r2,n)=>A(mesh(n?cylG(n):CYL,MC(c),x,y,z,r,h,r2==null?r:r2)),
   ct:(c,x,y,z,rt,rb,h,n)=>A(mesh(ctG(rt,rb,n||16),MC(c),x,y,z,1,h,1)),
   s:(c,x,y,z,rx,ry,rz)=>A(mesh(SPH,MC(c),x,y,z,rx,ry==null?rx:ry,rz==null?rx:rz)),
+  kl:(c,x,y,z,r,h,n)=>{const o=A(new THREE.Mesh(coneG(n||16),LM(c)));o.position.set(x,y,z);o.scale.set(r,h,r);return o},
   k:(c,x,y,z,r,h,n)=>A(mesh(coneG(n||16),MC(c),x,y,z,r,h,r)),
   t:(c,x,y,z,R0,tb,arc,rx,ry,rz)=>{const o=A(mesh(torG(R0,tb,arc||Math.PI*2),MC(c),x,y,z));o.rotation.set(rx||0,ry||0,rz||0);return o},
   tl:(c,x,y,z,R0,tb,arc,rx,ry,rz)=>{const o=A(new THREE.Mesh(torG(R0,tb,arc||Math.PI*2),LM(c)));o.position.set(x,y,z);o.rotation.set(rx||0,ry||0,rz||0);return o},
@@ -695,10 +701,11 @@ function mkP(g,an){const A=o=>{g.add(o);return o},Y=new V3(0,1,0);const P={o:g,
   ln:(c,x0,y0,z0,x1,y1,z1,r)=>{const d=new V3(x1-x0,y1-y0,z1-z0),L=d.length(),o=A(mesh(CYL,MC(c),(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,r,L,r));o.quaternion.setFromUnitVectors(Y,d.normalize());return o},
   n:(x,y,z,ry,s)=>{const q=new THREE.Group();q.position.set(x||0,y||0,z||0);q.rotation.y=ry||0;if(s)q.scale.setScalar(s);g.add(q);return mkP(q,an)},
   g:(type,x,y,z,sp,ph)=>{const q=new THREE.Group();q.position.set(x||0,y||0,z||0);q.userData.nb=1;g.add(q);an.push({o:q,t:type,sp:sp||1,ph:ph||0,y:y||0});return mkP(q,an)}};return P}
-function decoMesh(k){const d=DC[k],g=new THREE.Group(),an=[];
+function decoMesh(k,lo){const d=DC[k],g=new THREE.Group(),an=[];
   if(d.old){const o=buildDeco(k);if(d.sc)o.scale.multiplyScalar(d.sc);g.add(o);for(const q in o.userData){const v=o.userData[q];if(v&&v.isObject3D){v.userData.nb=1;if(q==='wheel')v.children.forEach(c=>{if(c.userData.cab)c.userData.nb=1});an.push({o:v,t:'old:'+q,sp:1,ph:0,y:v.position.y})}}}
   else d.f(mkP(g,an));
-  bake(g,'dc'+k);an.forEach((a,i)=>bake(a.o,'dc'+k+'#'+i));g.userData.an=an;return g}
+  const ky=(lo?'dl':'dc')+k;if(lo)g.traverse(o=>{if(o.geometry===SPH)o.geometry=SPL;else if(o.geometry===CYL)o.geometry=cylG(8)}); // lo: cópia leve, para o cenário
+  bake(g,ky);an.forEach((a,i)=>bake(a.o,ky+'#'+i));g.userData.an=an;return g}
 const dpRT={},dpGet=id=>st.dp.find(d=>d.i===id),dpW=d=>{const c=ISL(d.l).c;return new V3(c.x+d.x,0,c.z+d.z)};
 function dpAdd(d,anim){if(dpRT[d.i]||!DC[d.k]||!owned(d.l))return;const g=decoMesh(d.k),p=dpW(d);g.position.copy(p);g.rotation.y=(d.r|0)*Math.PI/2;g.userData.kind='deco';g.userData.id=d.i;S.add(g);dpRT[d.i]={g,an:g.userData.an,p};
   if(anim){g.scale.setScalar(.01);tween(.7,q=>g.scale.setScalar(Math.max(.01,elastic(q))));burst(p.clone().setY(1.2),[0xff6f61,0xffd23f,0x8be37a,0x5ec8ff],20,3)}}
@@ -710,7 +717,7 @@ function dpAnim(time){for(const id in dpRT){const an=dpRT[id].an;for(let i=0;i<a
   case 'old:swing':o.rotation.x=Math.sin(time*2)*.35;break;case 'old:blades':o.rotation.z=time*.8;break;case 'old:float':o.position.y=4+Math.sin(time*.8)*.3;break;case 'old:ducks':o.rotation.y=time*.4;break;
   case 'old:water':o.scale.y=.3+Math.abs(Math.sin(time*3))*.15;break;case 'old:wheel':o.rotation.x=time*.35;o.children.forEach(c=>{if(c.userData.cab)c.rotation.x=-time*.35});break;case 'old:beam':o.rotation.y=time*.9;break;case 'old:flag':o.rotation.y=Math.sin(time*3)*.3;break}}}}
 const decoCount=()=>st.dp.length,decoOwn=k=>st.dp.filter(d=>d.k===k).length+(st.inv[k]|0),decoHas=k=>(k==='castelo'&&!!st.cst)||decoOwn(k==='postes'?'poste':k)>0; // o castelo da ilha conta para a missão
-const fesOn=k=>{const f=FES[k];return !!(f&&f.on(new Date()))};
+const fesOn=k=>{const f=FES[k];return !!(f&&f.on(new Date()))},fesCur=()=>Object.keys(FES).find(fesOn)||''; // festa de agora: a primeira da lista
 // acha um quadrado livre perto de um ponto (primeiro na ilha dele, depois nas mais perto)
 function freeSpot(key,pref){const tg=pref||TGT,L0=islAt(tg),bx=objBoxes(key),order=['main',...Object.keys(LANDS)].filter(owned).sort((a,b)=>(a===L0?-1:b===L0?1:ISL(a).c.distanceTo(tg)-ISL(b).c.distanceTo(tg)));
   for(const L of order){const I=ISL(L),o=L===L0&&Math.hypot(tg.x-I.c.x,tg.z-I.c.z)<I.r-2.4?tg:I.c;for(let r=0;r<=I.r*1.6;r+=.5){const n=Math.max(1,Math.round(r*2*Math.PI/.6));for(let j=0;j<n;j++){const a=j/n*Math.PI*2,p=snapP(new V3(o.x+Math.cos(a)*r,0,o.z+Math.sin(a)*r));if(islAt(p)===L&&canPlace(key,p,bx))return p}}}return null}
@@ -746,7 +753,7 @@ function thumb(k){if(!THREE.WebGLRenderTarget||!R.readRenderTargetPixels)return 
   const cc=R.getClearColor(new THREE.Color()).getHex(),ca=R.getClearAlpha();R.setClearColor(0x000000,0);R.setRenderTarget(thR.rt);R.clear();R.render(thR.sc,thR.cam);R.readRenderTargetPixels(thR.rt,0,0,sz,sz,thR.px);R.setRenderTarget(null);R.setClearColor(cc,ca);thR.sc.remove(g);
   const x=thR.cv.getContext('2d'),im=x.createImageData(sz,sz);for(let y=0;y<sz;y++)im.data.set(thR.px.subarray((sz-1-y)*sz*4,(sz-y)*sz*4),y*sz*4);x.putImageData(im,0,0);return thR.cv.toDataURL()}
 function dIcon(k){if(!(k in THC)){try{THC[k]=thumb(k)}catch(e){THC[k]=''}}const d=DC[k];return THC[k]?`<img class="dth" src="${THC[k]}" alt="">`:`<span style="font-size:30px;width:56px;text-align:center">${(DCAT.find(c=>c[0]===d.c)||['','⭐'])[1]}</span>`}
-let dCat='jardim';
+let dCat=fesCur()?'festa':'jardim'; // na época de uma festa, a loja abre nos enfeites dela
 function decoTabHTML(){const L=lvlOf(st.xp).L;let h=`<div class="intro">${esc(t('dcIntro'))}</div><div class="chips" style="flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;scrollbar-width:none">`;
   for(const id in BEAU)h+=`<span class="chip" style="flex:none">${esc(id==='main'?t('mainIsl'):nm(LANDS[id]))} ${beauStr(BEAU[id].n)}</span>`;
   const nInv=Object.keys(st.inv).reduce((a,k)=>a+(DC[k]?st.inv[k]|0:0),0);
@@ -754,10 +761,12 @@ function decoTabHTML(){const L=lvlOf(st.xp).L;let h=`<div class="intro">${esc(t(
   if(dCat==='inv'){const ks=Object.keys(st.inv).filter(k=>st.inv[k]>0&&DC[k]);if(!ks.length)h+=`<div class="intro">${esc(t('dcInvNone'))}</div>`;
     for(const k of ks)h+=`<div class="row">${dIcon(k)}<div class="tx">${esc(nm(DC[k]))}<div class="sub">${esc(t('have',{n:st.inv[k]}))}</div></div><button class="btn" data-act="dput" data-k="${k}">${esc(t('dcPut'))}</button></div>`;return h}
   const fx=d=>[d.fx?nm({n:CF2.FX[d.fx]}):'',d.seat?nm({n:CF2.FX.seat}):''].filter(Boolean).join(' · ');let lastF=null;
-  for(const k in DC){const d=DC[k];if(d.c!==dCat||(d.w&&d.w!==WID))continue;
+  const fc=fesCur(),ks=Object.keys(DC);if(dCat==='festa')ks.sort((a,b)=>(DC[b].fes===fc)-(DC[a].fes===fc)); // a festa que manda agora vem primeiro
+  for(const k of ks){const d=DC[k];if(d.c!==dCat||(d.w&&d.w!==WID)||(d.fes&&!fesOn(d.fes)))continue; // enfeite de festa só aparece na época
     if(d.fes&&d.fes!==lastF){lastF=d.fes;const on=fesOn(d.fes);h+=`<h3>${FES[d.fes].ic} ${esc(nm(FES[d.fes]))}${on?' · '+esc(t('dcNow')):''}</h3>`}
-    const own=decoOwn(k),lok=L>=d.lv,fok=!d.fes||fesOn(d.fes),ok=lok&&fok&&!d.mus,f=fx(d);
-    h+=`<div class="row${ok?'':' dim'}">${dIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('beauT'))} +${d.b} 🌼${own?' · '+esc(t('have',{n:own})):''}</div>${f?`<div class="sub">✨ ${esc(f)}</div>`:''}</div>${ok?`<button class="btn" data-act="bdeco" data-k="${k}">${COIN}${d.p}</button>`:`<span class="st no">${d.mus?'🏛️ ':LOCK}${esc(d.mus?t('musLock'):!lok?t('lvlN',{n:d.lv}):nm({n:FES[d.fes].w}))}</span>`}</div>`}
+    const own=decoOwn(k),lok=L>=d.lv,ok=lok&&!d.mus,f=fx(d);
+    h+=`<div class="row${ok?'':' dim'}">${dIcon(k)}<div class="tx">${esc(nm(d))}<div class="sub">${esc(t('beauT'))} +${d.b} 🌼${own?' · '+esc(t('have',{n:own})):''}</div>${f?`<div class="sub">✨ ${esc(f)}</div>`:''}</div>${ok?`<button class="btn" data-act="bdeco" data-k="${k}">${COIN}${d.p}</button>`:`<span class="st no">${d.mus?'🏛️ ':LOCK}${esc(d.mus?t('musLock'):t('lvlN',{n:d.lv}))}</span>`}</div>`}
+  if(dCat==='festa'){h+=`<h3>📅 ${esc(t('fesCal'))}</h3><div class="intro">${esc(t('fesCalT'))}</div>`;for(const k in FES)if(!fesOn(k))h+=`<div class="row"><span style="font-size:28px">${FES[k].ic}</span><div class="tx">${esc(nm(FES[k]))}<div class="sub">${esc(nm({n:FES[k].w}))}</div></div></div>`}
   return h}
 // toque num enfeite fora do modo Arrumar
 function decoTap(id){const d=dpGet(id),R=dpRT[id];if(!d||!R)return;squash(R.g,.12);sfx.pop();burst(R.p.clone().setY(1.2),[0xffd23f,0xffffff,0xff8fb1],8,1.4,.06);if(DC[d.k].vila){vilaOpen(DC[d.k].vila);return}
@@ -768,6 +777,37 @@ function buildPort(){const g=new THREE.Group(),R0=WD.R,z1=R0+5.2;g.rotation.y=Ma
   const B=P.n(1.9,0,z1-1,0);B.b(0xff6f61,0,-.05,0,.9,.35,1.8);B.k(0xff6f61,0,-.05,1.15,.45,.5,4).rotation.x=Math.PI/2;B.b(0xfafafa,0,.13,0,.95,.04,1.85);for(const z of[-.4,.4])B.b(0xc98b4f,0,.12,z,.8,.06,.25);
   const sg=P.n(-1.4,0,R0-1.8,0);sg.c(0x8a5a33,0,.6,0,.06,1.2);sg.b(0xc98b4f,0,1.15,0,.9,.45,.06);sg.t(0x3b4a5a,0,1.1,.05,.12,.03,Math.PI,0,0,Math.PI);sg.c(0x3b4a5a,0,1.2,.05,.025,.25);sg.b(0x3b4a5a,0,1.28,.05,.18,.03,.02);
   bake(g,'port');S.add(g)}
+// na época de uma festa, o sítio inteiro se enfeita sozinho: borda e árvores das ilhas, pontes, casas, barraca e porto, mais alguns enfeites dela na borda.
+// É só cenário: não ocupa lugar, não entra no save, não recebe toque e some quando a festa acaba. Uma peça por quadro, para o jogo não travar
+const FSV={k:'',m:{},q:[]},FLO=new THREE.SphereGeometry(1,5,3),FBO=new THREE.SphereGeometry(1,7,5);
+function fesOff(n){const o=FSV.m[n];if(!o)return;if(o.g.parent)o.g.parent.remove(o.g);if(!o.pc)o.g.traverse(m=>{if(m.geometry)m.geometry.dispose()});delete dpRT['f'+n];delete FSV.m[n]}
+function fesWant(k){const L=[],v=FES[k].g,ids=['main',...Object.keys(LANDS)].filter(owned),pcs=Object.keys(DC).filter(q=>DC[q].fes===k).sort((a,b)=>DC[b].p-DC[a].p),add=(n,par,f,pc)=>L.push({n,par,f,pc});
+  const po=(P,x,z,h)=>{P.c(0x8a5a33,x,h/2,z,.06,h);P.s(v.c[0],x,h+.05,z,.12)};
+  add('barraca',shop,P=>{for(const x of[-1.6,1.6])po(P,x,1.05,3.1);CF2.VARAL(P,v,-1.6,1.6,3.05,.35,1.05,6,2.2)});
+  add('porto',S,P=>{P.o.rotation.y=Math.PI/2-PORT.a;const z0=WD.R+.3,z1=WD.R+4.9;for(const x of[-1,1]){for(const z of[z0,z1])po(P,x,z,1.9);CF2.VARAL(P.n(x,0,0,-Math.PI/2),v,z0,z1,1.85,.35,0,6,2.2)}});
+  // varal em roda no laguinho e na frente do Correio
+  add('lago',S,P=>{P.o.position.set(-6,0,-2.6);for(let i=0;i<6;i++){const p=[0,1].map(d=>{const a=(i+d)/6*Math.PI*2;return[Math.cos(a)*1.75,Math.sin(a)*1.75]});po(P,p[0][0],p[0][1],1.5);CF2.VARAL(P.n(p[0][0],0,p[0][1],-Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0])),v,0,1.75,1.45,.25,0,2,2.2)}});
+  add('correio',postG,P=>{CF2.VARAL(P,v,-1,1,1.75,.12,.95,4,2)});
+  ids.forEach((id,n)=>{const I=ISL(id);
+    add('borda-'+id,S,P=>{P.o.position.copy(I.c);const T=Math.PI*2,R0=I.r-.35,gp=2/I.r,A=islAngs(id).map(a=>(a+T)%T).sort((a,b)=>a-b),pt=(a,h)=>[Math.cos(a)*R0,h,Math.sin(a)*R0];
+      A.forEach((a,i)=>{const a0=a+gp,a1=(i+1<A.length?A[i+1]:A[0]+T)-gp,w=a1-a0;if(w<.12)return;const m=Math.max(1,Math.round(w*R0/3.4));
+        for(let j=0;j<=m;j++){const q=pt(a0+w*j/m,0);po(P,q[0],q[2],1.7)}
+        for(let j=0;j<m;j++){const p=pt(a0+w*j/m,0),q=pt(a0+w*(j+1)/m,0),d=Math.hypot(q[0]-p[0],q[2]-p[2]);CF2.VARAL(P.n(p[0],0,p[2],-Math.atan2(q[2]-p[2],q[0]-p[0])),v,0,d,1.65,.35,0,Math.max(2,Math.round(d/.8)),2.5)}})});
+    add('copas-'+id,S,P=>{P.o.position.copy(I.c);let i=0;for(const c of COPA[id]||[])c.b.forEach((b,j)=>{for(let q=0;q<3;q++){const f=FIB[(q*5+j*3+1)%18],e=2.4;CF2.PEND(P.n(b[0]+f.x*b[3]*1.03,b[1]+f.y*b[4]*1.03+.15,b[2]+f.z*b[3]*1.03,Math.atan2(f.x,f.z),e),v,v.c[i%v.c.length],i++)}})});
+    // enfeites da festa na borda: três na ilha principal, um em cada outra
+    const u=islAngs(id).concat((COPA[id]||[]).map(c=>Math.atan2(c.z,c.x)));for(let j=0;j<(n?1:3)&&pcs.length;j++){let best=0,bd=-1;for(let q=0;q<90;q++){const a=q/90*Math.PI*2,d=Math.min(...u.map(b=>{const w=Math.abs(a-b)%(Math.PI*2);return w>Math.PI?Math.PI*2-w:w}));if(d>bd){bd=d;best=a}}u.push(best);
+      add('peca-'+id+j,S,new V3(I.c.x+Math.cos(best)*(I.r-1.3),0,I.c.z+Math.sin(best)*(I.r-1.3)),pcs[(n+j)%pcs.length])}});
+  for(const e of EDGES)if(built(e))add('ponte-'+e.k,S,P=>{const{dir,a,b}=edgePts(e),len=a.distanceTo(b),m=Math.max(1,Math.round(len/4));P.o.position.copy(a);P.o.rotation.y=Math.atan2(dir.x,dir.z);
+    for(const x of[-1.12,1.12]){for(let j=0;j<=m;j++)po(P,x,len*j/m,1.95);const Q=P.n(x,0,0,-Math.PI/2);for(let j=0;j<m;j++)CF2.VARAL(Q,v,len*j/m,len*(j+1)/m,1.9,.35,0,Math.round(len/m/.8),2.3)}});
+  for(const h in HOU)if(HOU[h].g)add('casa-'+h,HOU[h].g,P=>{for(const z of[-1.02,1.02])CF2.VARAL(P,v,-1,1,1.78,.15,z,4,2);CF2.PEND(P.n(0,2.85,0,0,3),v,v.c[0],0)});
+  return L}
+function fesMk(w){const g=w.pc?decoMesh(w.pc,1):new THREE.Group();if(w.pc){g.position.copy(w.f);g.rotation.y=.6;g.scale.setScalar(1.25);dpRT['f'+w.n]={g,an:g.userData.an,p:w.f}}
+  else{w.f(mkP(g,[]));const lo=FES[FSV.k].g.s==='flor'?FLO:FBO;g.traverse(o=>{if(o.geometry===SPH)o.geometry=lo;else if(o.geometry===CYL)o.geometry=cylG(4)});noShadow(bake(g))}
+  g.traverse(o=>o.userData.skip=1);w.par.add(g);FSV.m[w.n]={g,par:w.par,pc:w.pc}}
+function fesVaral(all){const k=fesCur();if(k!==FSV.k){for(const n in FSV.m)fesOff(n);FSV.k=k}
+  const L=k?fesWant(k):[];for(const n in FSV.m)if(!L.some(w=>w.n===n&&w.par===FSV.m[n].par))fesOff(n);FSV.q=L.filter(w=>!FSV.m[w.n]);if(all)while(FSV.q.length)fesMk(FSV.q.shift())}
+// conta uma vez que a festa chegou (st.fsv lembra a última festa avisada)
+function fesHi(){const k=fesCur();if(!k||st.fsv===k)return;st.fsv=k;save();toast(FES[k].ic+' '+t('fesHi',{x:nm(FES[k])}))}
 function upHive(hi){const h=st.hives[hi];if(!h||HT[h.type].pol||(h.lv|0)>=maxStar())return;const psp=HT[h.type].sp,pc=polCost(h);if((st.pl[psp]|0)<pc){sfx.no();toast(t('needPol',{n:pc,x:nm(SP[psp])}));return}if(!pay(upPrice(h)))return;st.pl[psp]-=pc;const wasFull=h.honey>=capOf(h);h.lv=(h.lv|0)+1;if(wasFull)h.honey=capOf(h);hiveLvVis(hi);const o=hiveRT[hi];squash(o.b,.2);burst(o.topW,[0xffd23f,0xffffff],24,3);camGoal={t:o.g.position.clone().setY(.6),z:1.3};closeSheet();sfx.fanfare();ev('upgrade');ui()}
 // encomendas grandes
 const BIGH=24*3600e3;
@@ -1253,8 +1293,8 @@ function openMis(){periods();const m=MAIN[st.main.i];let h=`<h2>${esc(t('mission
   h+=m?qrow(mtxt(m),st.main.p,m.n,rwTxt(m.rw),st.main.p>=m.n?`<button class="btn" data-act="cm">${esc(t('claim'))}</button>`:misAt(m)?`<button class="btn alt" data-act="mgo">${esc(t('goB'))} ➜</button>`:`<button class="btn" data-act="cm" disabled>${esc(t('claim'))}</button>`):`<div class="row">${esc(t('allMain'))}</div>`;
   for(const [L,lab,ck,bk,brw] of [[st.daily,'daily','cd','cdb',{c:dBx()}],[st.weekly,'weekly','cw','cwb',st.owned.includes('coroa')?{c:wBx()}:{item:'coroa'}]]){h+=`<h3>${esc(t(lab))}</h3>`;
     L.list.forEach((q,i)=>{h+=qrow(mtxt(q),q.p,q.n,COIN+(lab==='daily'?dRw():wRw()),q.c?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${ck}" data-i="${i}" ${q.p>=q.n?'':'disabled'}>${esc(t('claim'))}</button>`)});
-    if(lab==='daily'){const g=st.daily.g|0;h+=`<div class="row">${JAR}<div class="tx">${esc(t(g?'giftD2':'giftD'))}<div class="sub">${g?JAR+'+3 · +20 ⭐':JAR+'+3'}</div></div>${g>=2?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${g?'gift2':'gift'}">▶ ${esc(t('watch'))}</button>`}</div>`}
-    const all=L.list.length&&L.list.every(q=>q.c);h+=`<div class="row"><div class="tx">${esc(t(lab==='daily'?'bonusD':'bonusW'))}<div class="sub">${rwTxt(brw)}</div></div>${L.b?(lab==='daily'&&!L.ad?`<button class="btn" data-act="dblchest">▶ ${esc(t('dbl'))}</button>`:`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`):`<button class="btn" data-act="${bk}" ${all?'':'disabled'}>${esc(t('claim'))}</button>`}</div>`}
+    if(lab==='daily'){const g=st.daily.g|0;h+=`<div class="row">${JAR}<div class="tx">${esc(t(g?'giftD2':'giftD'))}<div class="sub">${g?JAR+'+3 · +20 ⭐':JAR+'+3'}</div></div>${g>=2?`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`:`<button class="btn" data-act="${g?'gift2':'gift'}"${adOk()?'':' disabled'}>▶ ${esc(t('watch'))}</button>`}</div>`}
+    const all=L.list.length&&L.list.every(q=>q.c);h+=`<div class="row"><div class="tx">${esc(t(lab==='daily'?'bonusD':'bonusW'))}<div class="sub">${rwTxt(brw)}</div></div>${L.b?(lab==='daily'&&!L.ad?`<button class="btn" data-act="dblchest"${adOk()?'':' disabled'}>▶ ${esc(t('dbl'))}</button>`:`<button class="btn alt" disabled>${esc(t('claimed'))}</button>`):`<button class="btn" data-act="${bk}" ${all?'':'disabled'}>${esc(t('claim'))}</button>`}</div>`}
   h+=bigHTML();openSheet('mis',h+closeBtn())}
 function beeIcon(sp){const d=SP[sp];return `<svg viewBox="0 0 40 40"><ellipse cx="14" cy="12" rx="7" ry="5" fill="#fff" stroke="#4a2c12" stroke-width="1.5"/><ellipse cx="26" cy="12" rx="7" ry="5" fill="#fff" stroke="#4a2c12" stroke-width="1.5"/><ellipse cx="20" cy="24" rx="11" ry="9" fill="${hex(d.c)}" stroke="#4a2c12" stroke-width="2"/>${d.s!==d.c?`<path d="M16 16v16M24 16v16" stroke="${hex(d.s)}" stroke-width="3"/>`:''}<circle cx="13" cy="22" r="2" fill="#1d130b"/></svg>`}
 function hiveIcon(type){const d=HT[type],c=d.box?[d.box,d.box,0xa4693a]:d.cols;return `<svg viewBox="0 0 36 36"><rect x="6" y="6" width="24" height="5" rx="1" fill="#d9774a"/>${c.map((x,k)=>`<rect x="8" y="${11+k*7}" width="20" height="7" fill="${hex(x)}" stroke="#4a2c12" stroke-width="1"/>`).join('')}</svg>`}
@@ -1307,7 +1347,8 @@ function openBees(){const cnt={};st.hives.forEach(x=>{const s=HT[x.type].sp;cnt[
   openSheet('bees',h+closeBtn())}
 function adsToday(){const dk=dkey(new Date());if(!st.ads||st.ads.d!==dk)st.ads={d:dk,n:0};return st.ads}
 let adBusy=false;function playAd(cb){if(adBusy)return;adBusy=true;const done=cb;cb=()=>{adBusy=false;done()};if(window.NativeAds){if(BUS){BUS.mus.gain.value=0;BUS.amb.gain.value=0;BUS.nat.gain.value=0}window.NativeAds.show().then(ok=>{applyVol();if(ok)cb();else{adBusy=false;toast(t('adFail'))}});return}const o=$('#ad');o.classList.add('on');let n=3;$('#adN').textContent=n;const iv=setInterval(()=>{n--;$('#adN').textContent=n;if(n<=0){clearInterval(iv);o.classList.remove('on');cb()}},1000)}
-const ADMAX=5;function openAds(){const a=adsToday(),left=ADMAX-a.n;let h=`<h2>${esc(t('bonus'))}</h2><div class="intro">${esc(t('adsTxt'))} ${esc(left>0?t('adsLeft',{n:left}):t('adsNone'))}</div>`;
+const ADMAX=5,adOk=()=>adsToday().n<ADMAX; // todo vídeo do jogo conta neste limite
+function openAds(){const a=adsToday(),left=ADMAX-a.n;let h=`<h2>${esc(t('bonus'))}</h2><div class="intro">${esc(t('adsTxt'))} ${esc(left>0?t('adsLeft',{n:left}):t('adsNone'))}</div>`;
   for(const k of['rain','fruit','turbo',...(Object.values(st.of||{}).some(O=>O.r&&O.e>now())?['ofic']:[]),...(((st.post&&st.post.list)||[]).some(o=>!o.pk)?['post']:[])])h+=`<div class="row"><div class="tx">${esc(t('b_'+k))}<div class="sub">${esc(t('b_'+k+'T'))}</div></div><button class="btn" data-act="ad" data-k="${k}" ${left>0?'':'disabled'}>▶ ${esc(t('watch'))}</button></div>`;
   openSheet('ads',h+closeBtn())}
 function boost(k){const T=now();if(k==='rain'){RAIN.force=Math.max(RAIN.force,Date.now()+14e3);if(WD.rule==='seca')st.fl=T+10*60e3*tsv()/6;st.plots.forEach(p=>{if(p&&stageF(p)<3)p.at=T-FL[p.t].grow*1000*tsv()});st.trees.forEach(p=>{if(p&&stageT(p)==='muda'){p.at=T-TR[p.t].grow*1000*tsv();p.cyc=T}})}
@@ -1350,8 +1391,8 @@ const sheetClick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)re
   else if(a==='rqgo')rqGo();
   else if(a==='ad'){const ad=adsToday();if(ad.n>=ADMAX)return;b.disabled=true;playAd(()=>{if(ad.n>=ADMAX)return;ad.n++;closeSheet();boost(k);toast(t('b_'+k))})}
   else if(a==='dblaway'){const ad=adsToday();if(ad.n>=ADMAX||b.disabled){closeSheet();return}const amt=Math.max(2,Math.ceil(+k/5));b.disabled=true;playAd(()=>{if(ad.n>=ADMAX)return;ad.n++;const m=giveJars('eu',amt);closeSheet();sfx.honey();toast(m);save();ui()})}
-  else if(a==='gift'||a==='gift2'){b.disabled=true;playAd(()=>{const two=a==='gift2';if((st.daily.g|0)!==(two?1:0))return;st.daily.g=two?2:1;const m=giveJars('eu',3);if(two)ev('gift');sfx.honey();toast(m+(two?' · +20 ⭐':''));save();ui();misUI();if(sheetKind==='mis')openMis()})}
-  else if(a==='dblchest'){if(st.daily.ad)return;b.disabled=true;playAd(()=>{if(st.daily.ad)return;st.daily.ad=true;give({c:dBx()});misUI()})}
+  else if(a==='gift'||a==='gift2'){if(!adOk())return;b.disabled=true;playAd(()=>{const two=a==='gift2';if((st.daily.g|0)!==(two?1:0)||!adOk())return;adsToday().n++;st.daily.g=two?2:1;const m=giveJars('eu',3);if(two)ev('gift');sfx.honey();toast(m+(two?' · +20 ⭐':''));save();ui();misUI();if(sheetKind==='mis')openMis()})}
+  else if(a==='dblchest'){if(st.daily.ad||!adOk())return;b.disabled=true;playAd(()=>{if(st.daily.ad||!adOk())return;adsToday().n++;st.daily.ad=true;give({c:dBx()});misUI()})}
   else if(a==='lockd'){sfx.no();toast(t('needQuest'))}
   else if(a==='bdsp'){if((st.dsp|0)>=DSPMAX||!pay(dspPrice()))return;st.dsp=(st.dsp|0)+1;sfx.fanfare();toast(t('dspUpd',{n:jarCap()}));save();ui();if(sheetKind==='shop')openShop();else openJars()}
   else if(a==='cm')claimMain();
@@ -1607,7 +1648,7 @@ $('#fast').checked=st.fast!==false;$('#fast').addEventListener('change',e=>{st.f
 $('#tstL').addEventListener('change',e=>{const L=+e.target.value;e.target.value='';if(!L)return;let x=0;for(let k=1;k<L;k++)x+=need(k);if(st.xp<x){st.xp=x;st.coins+=30000}save();ui();ac();sfx.fanfare()});
 $('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();st.lang=b.dataset.l;sfx.pop();save();applyLang()});
 $('#play').addEventListener('click',()=>{if(fair){const f=fair;fair=null;setTimeout(()=>{showFair(f);ui()},900);if(offAdd>0){const n=offAdd;setTimeout(()=>toast(t('offline',{n})),3500);offAdd=0}}else if(offAdd>0){const n=offAdd;setTimeout(()=>showAway(n),900);offAdd=0}ac();startBuzz();sfx.fanfare();started=true;$('#start').classList.add('hidden');tapHold=performance.now()+1200;setTimeout(()=>{trkKey='';misUI()},1500); // a missão aparece grande logo que o jogo abre
-  setTimeout(()=>{const e=todayEv();if(e)toast(e.ic+' '+t('evToday',{x:nm(e),b:Math.round(e.b*100)}))},2500);$('#game').classList.remove('hidden');camGoal={t:new V3(0,.6,.4),z:1}});
+  setTimeout(fesHi,4000);setTimeout(()=>{const e=todayEv();if(e)toast(e.ic+' '+t('evToday',{x:nm(e),b:Math.round(e.b*100)}))},2500);$('#game').classList.remove('hidden');camGoal={t:new V3(0,.6,.4),z:1}});
 function homeView(){camGoal={t:new V3(0,.6,.4),z:1};const d=((theta-.6)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;if(Math.abs(d)>.01)thGoal=theta-d}
 $('#bHome').addEventListener('click',()=>{ac();sfx.pop();homeView()});
 // menu ⋯: guarda-roupa, meus recursos, arrumar e som ficam aqui para a coluna da direita ficar curta
@@ -1795,7 +1836,7 @@ function rainTick(dt,time){const n0=Date.now();if(!st.rn&&started&&time>240&&!RA
   if(RAIN.bow>0)RAIN.bow=Math.max(0,RAIN.bow-dt);const bk=RAIN.bow>0?Math.min(1,RAIN.bow/6,(55-RAIN.bow)/4):0;if(bk>0)bowPlace();if(Math.abs(bk-RAIN.bk)>.02||(!bk&&RAIN.bk)){RAIN.bk=bk;const e=$('#bow');if(e)e.style.opacity=(bk*.85).toFixed(2)}}
 const bowV=new V3();function bowPlace(){const e=$('#bow');if(!e)return;bowV.copy(MAINI.c).project(cam);const R=MAINI.r*1.3*innerHeight*cam.zoom/(2*VB),cx=(bowV.x*.5+.5)*innerWidth,cy=(-bowV.y*.5+.5)*innerHeight;
   e.style.transform=`translate(${(cx-R).toFixed(1)}px,${(cy-R).toFixed(1)}px) scale(${(R/200).toFixed(4)})`}
-function ambTick(dt,time){skyT-=dt;if(skyT<=0){skyT=4;skyTick();ambQ()}rainTick(dt,time);ffTick(dt,time);bflyTick(dt,time);birdTick(dt,time);humTick(dt,time);wildTick(dt,time)}
+function ambTick(dt,time){skyT-=dt;if(skyT<=0){skyT=4;skyTick();fesVaral();ambQ()}if(FSV.q.length)fesMk(FSV.q.shift());rainTick(dt,time);ffTick(dt,time);bflyTick(dt,time);birdTick(dt,time);humTick(dt,time);wildTick(dt,time)}
 skyTick();
 // ---------- Fase 3: a Vila — estações, presente do dia, área dos pais, Seu Bento, museu, projetos, oficinas e feira ----------
 const VV=CF2.V,VILAL=4;Object.assign(XP,{prod:4,proj:40,mus:3,psell:1,fe:10});
@@ -1830,8 +1871,8 @@ const vilaAt=k=>{const d=st.dp.find(q=>q.k===k);return d&&dpRT[d.i]?dpRT[d.i]:nu
 
 // ---------- presente do dia (sem sequência e sem sorteio: a mesma roda de presentes, um por dia) ----------
 const giftDue=()=>lvlOf(st.xp).L>=2&&st.gd!==dkey(new Date());
-function giftWhat(){const n=todayN(),L=lvlOf(st.xp).L,fes=Object.keys(FES).find(k=>fesOn(k));
-  if(fes){const ks=Object.keys(DC).filter(k=>DC[k].fes===fes).sort((a,b)=>DC[a].p-DC[b].p),k=ks.find(q=>!decoOwn(q))||ks[n%ks.length];if(k)return {d:k}}
+function giftWhat(){const n=todayN(),L=lvlOf(st.xp).L,fes=fesCur();
+  if(fes){const ks=Object.keys(DC).filter(k=>DC[k].fes===fes).sort((a,b)=>DC[a].p-DC[b].p),k=ks.find(q=>!decoOwn(q));if(k)return {d:k}} // quem já tem todos da festa volta para a roda de presentes
   const kind=VV.GIFT[n%VV.GIFT.length];
   if(kind==='seed'){const fl=Object.keys(FL).filter(k=>unl(k)&&!FL[k].orq&&!FL[k].w);return {s:fl[n%fl.length]||'margarida',n:5}}
   if(kind==='coin')return {c:30+L*4};

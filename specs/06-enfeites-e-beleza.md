@@ -4,7 +4,7 @@
 
 ## Catálogo
 
-131 enfeites: parquinho 10, jardim 17, luz e noite 8, água 8, bichos 11, abelhas 9, gigantes 8, festas 17, do mundo 35, e 8 que só vêm de outras partes do jogo, como o museu.
+143 enfeites: parquinho 10, jardim 17, luz e noite 8, água 8, bichos 11, abelhas 9, gigantes 8, festas 29, do mundo 35, e 8 que só vêm de outras partes do jogo, como o museu.
 
 - Podem ser comprados quantas vezes a criança quiser. O limite é o espaço.
 - Guardar devolve à caixa de enfeites, sem perda.
@@ -12,13 +12,29 @@
 
 ## Festas
 
-| Festa | Vende |
-|---|---|
-| Natal | 1/12 a 6/1 |
-| Festa Junina | junho e julho |
-| Páscoa | de 21 dias antes a 7 dias depois |
-| Dia das Abelhas | 10 a 31 de maio |
-| Dia das Crianças | 1 a 20 de outubro |
+Os enfeites de festa só aparecem na loja durante a época. O que a criança já tem continua dela o ano todo.
+
+| Festa | Quando | Penduricalho |
+|---|---|---|
+| Ano Novo | 26/12 a 10/1 | Estrelas |
+| Natal | 15/11 a 6/1 | Luzinhas |
+| Carnaval | de 61 a 46 dias antes da Páscoa (do começo da semana anterior até a Quarta-feira de Cinzas) | Bandeirinhas |
+| Festa Junina | junho e julho | Bandeirinhas |
+| Páscoa | de 21 dias antes a 7 dias depois | Ovinhos |
+| Dia Mundial das Abelhas | 10 a 31 de maio | Bandeirinhas amarelas e pretas |
+| Mês do Folclore | agosto | Bandeirinhas |
+| Festa da Primavera | 15 a 30 de setembro | Flores |
+| Dia das Crianças | 1 a 20 de outubro | Balões |
+
+Durante a festa, tudo pelo relógio do aparelho:
+
+- **Decoração do sítio:** tudo se enfeita sozinho (`fesVaral()`), em qualquer mundo, sem a criança escolher nada: borda e árvores de cada ilha dela, pontes, casas dos ajudantes, Correio, laguinho, barraca e porto. Três enfeites da festa aparecem na borda da ilha principal e um em cada outra ilha.
+- **Só cenário:** a decoração não entra no save, não ocupa espaço, não conta beleza e não recebe toque. Ilha, ponte ou casa nova é enfeitada em segundos. Quando a festa acaba, tudo sai.
+- **Peso:** as peças entram uma por quadro e são juntadas com `bake()`. Medido no computador com as 11 ilhas e a festa mais pesada (Primavera): cerca de 23% mais triângulos e 24 chamadas de desenho a mais.
+- **Aviso:** um recado curto ao entrar no jogo, uma vez por festa (`st.fsv`).
+- **Loja:** a aba de enfeites abre em "Festas do ano". No fim dela, o calendário mostra todas as festas e a época de cada uma, sem contagem regressiva.
+- **Presente do dia:** traz um enfeite da festa até a criança ter todos. Depois volta à ordem normal.
+- **Duas festas juntas** (Natal e Ano Novo): as duas vendem. A primeira de `CF2.FES` decide a decoração e o aviso.
 
 ## Efeitos
 

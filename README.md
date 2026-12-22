@@ -42,7 +42,7 @@ As mesmas imagens existem em [inglês](docs/loja/en) e [espanhol](docs/loja/es).
 | **Mundos** | Sítio, Mata Atlântica, Caatinga, Amazônia, Cerrado, Pantanal e Pampa, cada bioma com uma regra própria |
 | **Abelhas** | 17 espécies, a maioria nativa do Brasil, com 19 tipos de caixa |
 | **Plantas** | 14 flores e 27 árvores |
-| **Enfeites** | 131, colocados livremente em qualquer ilha |
+| **Enfeites** | 143, colocados livremente em qualquer ilha. 29 são de festas e só aparecem na época |
 | **Progresso** | 120 níveis, 39 missões principais no Sítio e mais 18 nos biomas |
 | **Vila** | oficinas, projetos, museu, visitantes e feira de domingo |
 | **Idiomas** | português, inglês e espanhol |

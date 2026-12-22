@@ -25,7 +25,7 @@ Aprovadas pelo dono do projeto em dezembro de 2026. Mudar uma delas é decisão 
 9. Oficinas que transformam mel em produtos.
 10. Sem competição online, chat ou ranking.
 11. Voltar todo dia sem castigo: presente sem sequência, avisos só se os pais ligarem, flores que não murcham pelo relógio.
-12. Até 5 vídeos premiados por dia. Hoje os da tela de Missões ficam fora dessa conta; veja a [spec 08](../specs/08-interface-pais-e-anuncios.md#vídeos-premiados).
+12. Até 5 vídeos premiados por dia, somando todos os lugares do jogo; veja a [spec 08](../specs/08-interface-pais-e-anuncios.md#vídeos-premiados).
 
 ## O que nunca entra
 

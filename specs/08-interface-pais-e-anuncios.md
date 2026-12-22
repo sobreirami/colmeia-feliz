@@ -39,7 +39,7 @@ Compartilhar também pede a continha. O cartão mostra só o personagem e o link
 
 ## Vídeos premiados
 
-Sempre por escolha da criança. O limite decidido é de **5 por dia** (`ADMAX`).
+Sempre por escolha da criança. O limite é de **5 por dia** (`ADMAX`), somando todos os lugares da tabela. Depois do quinto, os botões de vídeo ficam desligados até o dia seguinte.
 
 | Onde | Troca |
 |---|---|
@@ -48,8 +48,6 @@ Sempre por escolha da criança. O limite decidido é de **5 por dia** (`ADMAX`).
 | Missões: presente em vídeo (2 por dia) e baú das diárias (1 por dia) | Potes ou moedas |
 | Oficina | Termina o produto |
 | Correio | Mais 15 minutos |
-
-**Diferença conhecida:** os 3 vídeos da tela de Missões têm contagem própria e **não entram nos 5**. Na prática, uma criança pode ver até 8 por dia. Está no topo da [lista de ideias](backlog.md).
 
 Regras: modo infantil, sem personalização, classificação livre. O prêmio é mostrado **antes**. Se o vídeo falha, o jogo avisa e nada é gasto. Nenhum personagem sugere ver vídeo.
 

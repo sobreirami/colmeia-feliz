@@ -6,9 +6,7 @@ O que ainda não foi feito. A ordem dentro de cada grupo é uma sugestão. Para 
 
 | Item | Por quê |
 |---|---|
-| **Limite de vídeos por dia** | O combinado são 5, mas os 3 da tela de Missões (`gift`, `gift2` e `dblchest`) não contam, e o total pode chegar a 8. Decidir se entram na conta |
 | **Avisar quando o salário é pago** | A criança vê os potes diminuírem sem saber o motivo |
-| **Data do Natal na loja** | O texto diz "nov. a jan.", mas os enfeites só aparecem em 1º de dezembro. Acertar o texto ou a data (`FES.natal` em `enfeites.js`) |
 | **Fonte dentro do aplicativo** | A Fredoka vem do Google Fonts. Sem internet na primeira vez, o visual muda. Trazê-la para o aplicativo também evita um acesso externo |
 | **Vídeo sem querer** | No teste, a criança de 5 anos abriu vídeos sem entender. Avaliar um aviso visual antes |
 | **Missão nova no Sítio** | Acrescentar em `MAIN` desloca as missões dos biomas. Guardar a missão por id resolve de vez |
