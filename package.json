@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-web.js",
-    "sync": "npm run build && npx cap sync android"
+    "sync": "npm run build && npx cap sync android",
+    "test": "node testes/rodar.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "^9.0.0",
