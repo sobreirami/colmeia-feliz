@@ -4,7 +4,7 @@
 
 ## Presente do dia
 
-Um por dia, ao abrir a Vila. **Sem sequência e sem sorteio:** a ordem é fixa e igual para todos (sementes, moedas, enfeite, pólen, sementes, moedas, própolis). Em época de festa, vem um enfeite dela. Perder um dia não custa nada.
+Um por dia, ao abrir a Vila. **Sem sequência e sem sorteio:** a ordem é fixa e igual para todos (sementes, moedas, enfeite, pólen, sementes, moedas, própolis). Em época de festa, vem um enfeite dela, até a criança ter todos. Perder um dia não custa nada.
 
 ## Seu Bento, botânico
 

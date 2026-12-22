@@ -49,6 +49,14 @@ meuBanco: {
 
 O enfeite aparece sozinho na loja, com miniatura desenhada pelo próprio jogo.
 
+### Enfeite de festa
+
+Use `c: 'festa'` e `fes: 'natal'` (ou outra festa de `CF2.FES`). Ele só será vendido naquela época.
+
+### Festa nova
+
+Acrescente em `C.FES`, em `enfeites.js`: `ic` ícone, `n` nome, `w` época em texto, `g` varal (`c` cores e `s` forma: `luz`, `star`, `flag`, `ovo`, `flor` ou `bola`) e `on`, que recebe a data e diz se é época. `md(d)` devolve mês e dia, com **janeiro valendo 0** (15 de novembro é `1015`). `pas(d)` devolve os dias desde a Páscoa. Se duas festas coincidem, a que vem primeiro na lista manda no varal. Acrescente a data nova em `t13_festas.js` e crie pelo menos 3 enfeites.
+
 ## Expansão de ilha
 
 Acrescente **no fim** de `CF2.EXP2` (`dados2.js`): `id`, `l` ilha, `p` preço, `at` placa, e os lugares novos em `pl` (canteiros), `tr` (árvores) ou `hv` (caixas). Nunca no meio.

@@ -33,6 +33,7 @@ Ao abrir: usa o principal; se estiver estragado, a cópia. Depois consulta o And
 | `of`, `pj`, `pjd`, `mu`, `mur`, `bt`, `gd`, `fe`, `rs` | Vila: oficinas, projeto atual e feitos, museu e prêmios, Seu Bento, presente, feira, restaurante |
 | `rq`, `rqn` | Pedido da Rainha e contagem |
 | `par`, `ptm`, `vol`, `ads` | Pais (avisos e limite), tempo jogado no dia, som, vídeos do dia |
+| `fsv` | Última festa avisada, para não repetir o recado |
 | `W`, `worlds`, `wl`, `wv`, `spx` | Mundo atual, mundos guardados, hora da saída, mundos visitados, espécies conhecidas |
 
 **Valem para o mundo atual** e viajam para `st.worlds` na mudança (lista `WL` no código):
