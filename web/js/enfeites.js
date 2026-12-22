@@ -86,18 +86,19 @@
     primavera: { ic: '🌸', n: ['Festa da Primavera', 'Spring Festival', 'Fiesta de la Primavera'], w: ['fim de setembro', 'late September', 'fin de septiembre'], g: { c: [PNK, YEL, PUR, WHT], s: 'flor' }, on: d => md(d) >= 815 && md(d) <= 830 },
     criancas: { ic: '🎈', n: ['Dia das Crianças', "Children's Day", 'Día del Niño'], w: ['outubro', 'October', 'octubre'], g: { c: [RED, BLU, YEL, LGR, PNK], s: 'bola' }, on: d => md(d) >= 901 && md(d) <= 920 }
   };
-  // varal da festa: penduricalhos entre x0 e x1, na altura y (g vem de FES, e é o tamanho deles)
+  // um penduricalho da festa pendurado em (0, 0, 0); c é a cor
+  C.PEND = (Q, g, c, i) => {
+    if (g.s === 'luz') Q.l(c, 0, -.09, 0, .07, .09, .07);
+    else if (g.s === 'star') Q.st(c, 0, -.14, 0, .12, .04, 1);
+    else if (g.s === 'ovo') Q.s(c, 0, -.14, 0, .09, .13, .09);
+    else if (g.s === 'bola') Q.s(c, 0, .12, 0, .12, .15, .12).rotation.z = i % 2 ? .15 : -.15;
+    else if (g.s === 'flor') { for (let j = 0; j < 5; j++) { const q = j / 5 * PI * 2; Q.s(c, Math.cos(q) * .07, -.11 + Math.sin(q) * .07, 0, .055, .055, .03) } Q.s(ORG, 0, -.11, .03, .04) }
+    else { const f = Q.kl(c, 0, -.13, 0, .13, .22, 3); f.rotation.x = PI; f.scale.z *= .15 }
+  };
+  // varal da festa: n penduricalhos entre x0 e x1, na altura y (g vem de FES, e é o tamanho deles)
   C.VARAL = (P, g, x0, x1, y, sag, z, n, e) => {
-    rope(P, 0xe8d2a0, x0, x1, y, sag, z); e = e || 1;
-    for (let i = 0; i < n; i++) {
-      const k = (i + .5) / n, c = g.c[i % g.c.length], Q = P.n(x0 + (x1 - x0) * k, y - Math.sin(k * PI) * sag, z, 0, e);
-      if (g.s === 'luz') Q.l(c, 0, -.09, 0, .07, .09, .07);
-      else if (g.s === 'star') Q.st(c, 0, -.14, 0, .12, .04, 1);
-      else if (g.s === 'ovo') Q.s(c, 0, -.14, 0, .09, .13, .09);
-      else if (g.s === 'bola') Q.s(c, 0, .12, 0, .12, .15, .12).rotation.z = i % 2 ? .15 : -.15;
-      else if (g.s === 'flor') { for (let j = 0; j < 5; j++) { const q = j / 5 * PI * 2; Q.s(c, Math.cos(q) * .07, -.11 + Math.sin(q) * .07, 0, .055, .055, .03) } Q.s(ORG, 0, -.11, .03, .04) }
-      else { const f = Q.kl(c, 0, -.13, 0, .13, .22, 3); f.rotation.x = PI; f.scale.z *= .15 }
-    }
+    rope(P, 0xe8d2a0, x0, x1, y, sag, z);
+    for (let i = 0; i < n; i++) { const k = (i + .5) / n; C.PEND(P.n(x0 + (x1 - x0) * k, y - Math.sin(k * PI) * sag, z, 0, e || 1), g, g.c[i % g.c.length], i) }
   };
   C.FX = {
     bird: ['Atrai passarinhos', 'Attracts birds', 'Atrae pajaritos'],

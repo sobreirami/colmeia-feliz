@@ -11,8 +11,11 @@ for(const [d,f,k] of casos){const G=dia(d);G.step(5);const F=window.CF2.FES,D=wi
   const n0=G.st.inv[k]|0,p0=G.st.dp.length;G.buyDeco(k);ok((G.st.inv[k]|0)+G.st.dp.length>n0+p0,d+': compra '+k)}
 {const G=dia('2027-01-20',{inv:{arvoreNatal:1},dp:[{i:1,k:'noel',l:'main',x:0,z:5,r:0}],dpn:1});G.step(5);G.dCat='festa';const c=G.st.coins;
   ok(!G.fesCur()&&!/data-act="bdeco"/.test(G.decoTabHTML()),'sem festa, nada de festa à venda');G.buyDeco('noel');ok(G.st.coins===c,'fora da época não compra nem gasta');
-  ok(G.st.inv.arvoreNatal===1&&G.st.dp.some(d=>d.k==='noel'),'passada a festa, o que a criança tem continua dela');ok(G.FSV.gs.length===0,'sem varal fora de festa')}
-{const G=dia('2027-07-31');G.step(5);const a=G.FSV.k;G.skip(24*3600);G.step(5);ok(a==='junina'&&G.FSV.k==='folclore'&&G.FSV.gs.length===2,'o varal troca sozinho quando a festa muda com o jogo aberto')}
+  ok(G.st.inv.arvoreNatal===1&&G.st.dp.some(d=>d.k==='noel'),'passada a festa, o que a criança tem continua dela');ok(!Object.keys(G.FSV.m).length&&!G.FSV.q.length,'sem varal fora de festa')}
+{const G=dia('2027-07-31');G.step(5);const a=G.FSV.k;G.skip(24*3600);G.step(5);ok(a==='junina'&&G.FSV.k==='folclore'&&!!G.FSV.m.barraca&&!!G.FSV.m['borda-main'],'o varal troca sozinho quando a festa muda com o jogo aberto')}
+{const L=Object.fromEntries(Object.keys(window.CF2.W.sitio.lands).map(k=>[k,true])),G=dia('2027-02-05',{land:L});G.step(12);const m=Object.keys(G.FSV.m),de=q=>m.filter(n=>n.startsWith(q)).length;
+  ok(!G.FSV.q.length&&de('borda-')===11&&de('copas-')===11&&de('peca-')===13&&de('ponte-')>=10&&m.includes('porto'),'festa enfeita sozinha as 11 ilhas, as pontes, as árvores e o porto');
+  ok(!JSON.stringify(G.st).includes('borda-')&&!G.st.dp.some(d=>window.CF2.D[d.k].fes),'a decoração não entra no save')}
 {const G=dia('2027-08-10');G.fesHi();G.fesHi();ok(G.log.filter(l=>/Folclore/.test(l.msg)).length===1&&G.st.fsv==='folclore','avisa a festa uma vez só')}
 {const G=dia('2027-08-10');const g=G.giftWhat();ok(g.d&&window.CF2.D[g.d].fes==='folclore','presente do dia é da festa');G.st.inv={saci:1,boitata:1,iara:1};const h=G.giftWhat();ok(!h.d||window.CF2.D[h.d].fes!=='folclore','com todos da festa, volta para a roda de presentes')}
 // vídeos: todos entram nos 5 do dia

@@ -14,7 +14,7 @@
 
 Os enfeites de festa só aparecem na loja durante a época. O que a criança já tem continua dela o ano todo.
 
-| Festa | Quando | Varal |
+| Festa | Quando | Penduricalho |
 |---|---|---|
 | Ano Novo | 26/12 a 10/1 | Estrelas |
 | Natal | 15/11 a 6/1 | Luzinhas |
@@ -28,11 +28,13 @@ Os enfeites de festa só aparecem na loja durante a época. O que a criança já
 
 Durante a festa, tudo pelo relógio do aparelho:
 
-- **Varal:** a barraca e o porto se enfeitam sozinhos (`fesVaral()`), em qualquer mundo. É só cenário: não entra no save, não ocupa espaço e não atrapalha o toque.
+- **Decoração do sítio:** tudo se enfeita sozinho (`fesVaral()`), em qualquer mundo, sem a criança escolher nada: borda e árvores de cada ilha dela, pontes, casas dos ajudantes, Correio, laguinho, barraca e porto. Três enfeites da festa aparecem na borda da ilha principal e um em cada outra ilha.
+- **Só cenário:** a decoração não entra no save, não ocupa espaço, não conta beleza e não recebe toque. Ilha, ponte ou casa nova é enfeitada em segundos. Quando a festa acaba, tudo sai.
+- **Peso:** as peças entram uma por quadro e são juntadas com `bake()`. Medido no computador com as 11 ilhas e a festa mais pesada (Primavera): cerca de 23% mais triângulos e 24 chamadas de desenho a mais.
 - **Aviso:** um recado curto ao entrar no jogo, uma vez por festa (`st.fsv`).
 - **Loja:** a aba de enfeites abre em "Festas do ano". No fim dela, o calendário mostra todas as festas e a época de cada uma, sem contagem regressiva.
 - **Presente do dia:** traz um enfeite da festa até a criança ter todos. Depois volta à ordem normal.
-- **Duas festas juntas** (Natal e Ano Novo): as duas vendem. A primeira de `CF2.FES` decide o varal e o aviso.
+- **Duas festas juntas** (Natal e Ano Novo): as duas vendem. A primeira de `CF2.FES` decide a decoração e o aviso.
 
 ## Efeitos
 
