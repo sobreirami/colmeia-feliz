@@ -22,6 +22,6 @@ for(const [d,f,k] of casos){const G=dia(d);G.step(5);const F=window.CF2.FES,D=wi
 {const G=dia('2027-07-05');let n=0;window.NativeAds={show:()=>({then:f=>{n++;f(true)}})};
   G.click('gift');G.click('gift2');G.st.daily.b=true;G.click('dblchest');G.click('ad','rain');G.click('ad','turbo');ok(n===5&&G.st.ads.n===5,'5 vídeos de lugares diferentes somam 5');
   G.click('ad','rain');G.click('dblaway','20');G.st.daily.g=0;G.click('gift');G.st.daily.ad=false;G.click('dblchest');ok(n===5&&G.st.ads.n===5,'o sexto não abre em nenhum lugar');
-  G.skip(24*3600);G.step(1);G.click('gift');ok(n===6&&G.st.ads.n===1,'no outro dia volta a contar do começo');delete window.NativeAds}
+  G.skip(24*3600);G.step(1);G.click('gift');ok(n===6&&G.st.ads.n===1,'no outro dia volta a contar do começo');ok(G.log.filter(e=>e.type==='adAsk').length===n,'toda oferta mostra o aviso de anúncio antes');delete window.NativeAds}
 // textos
 {const {FES,D}=window.CF2,r=[];for(const k in FES)for(const c of ['n','w'])if(FES[k][c].length!==3||FES[k][c].some(x=>!x))r.push(k);for(const k in D)if(D[k].n.length!==3)r.push(k);ok(!r.length,'nomes nos 3 idiomas '+r)}
